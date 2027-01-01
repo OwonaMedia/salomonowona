@@ -219,6 +219,40 @@ def test_banner():
                 </div>"""
 
 
+def trust_strip():
+    """Vertrauens-Leiste: Annahme-Marken aller Zahlungsarten, die dieser Shop
+    wirklich akzeptiert (Stripe-Karten/Wallets + MTN/Orange Money via NotchPay,
+    serverseitig aktiv: MOMO_ENABLED=1, SO_SHOP_ENABLED=1, Live-Katalog
+    checkoutEnabled). Logo-Dateien unverändert aus offiziellen Quellen,
+    Herkunft: docs/payment-logos.md. Apple Pay + Link als Text-Chip, weil die
+    offiziellen Marken-Dateien nur in zugangsbeschränkten Paketen liegen.
+    Das Label trägt den i18n-Schlüssel des kommenden Sprach-Systems
+    (tools/shop_i18n.json: ui.secure_payment_with)."""
+    logos = [
+        ("visa.png", "Visa"),
+        ("mastercard.svg", "Mastercard"),
+        ("amex.svg", "American Express"),
+        ("discover.svg", "Discover"),
+        ("google-pay.png", "Google Pay"),
+        ("mtn-momo.svg", "MTN Mobile Money"),
+        ("orange.svg", "Orange Money"),
+    ]
+    chips = "".join(
+        f'\n                        <span class="pl-chip"><img src="/shop/pay-logos/{f}" alt="{a}" loading="lazy"></span>'
+        for f, a in logos
+    )
+    return (
+        '\n                <div class="pay-trust">'
+        '\n                    <span class="pay-trust-label" data-i18n="ui.secure_payment_with">Sichere Zahlung mit</span>'
+        '\n                    <div class="pay-logos">'
+        + chips
+        + '\n                        <span class="pl-chip pl-text">Apple&nbsp;Pay</span>'
+        + '\n                        <span class="pl-chip pl-text">Link</span>'
+        + "\n                    </div>"
+        + "\n                </div>"
+    )
+
+
 def chips(active=None):
     bits = []
     ac = ' aria-current="page"' if not active else ""
@@ -614,6 +648,7 @@ def page_cart():
             + '\n                <p class="shop-crumbs"><a href="/shop/">Shop</a> · Warenkorb</p>\n'
             + "                <h1>Warenkorb</h1>\n"
             + '                <div id="cart-root"></div>'
+            + trust_strip()
         )
         + footer()
     )
@@ -679,6 +714,7 @@ def page_checkout():
                   + '                    <p class="shop-muted">Es wird keine Zahlung ausgeführt. Der echte Verkauf bleibt ausgeschaltet, bis der Shop freigegeben ist und die Zahlungswege auf dem Server für diese Marke eingerichtet sind.</p>\n'
             )
             + "                </form>"
+            + trust_strip()
         )
         + footer()
     )

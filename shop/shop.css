@@ -230,3 +230,12 @@ a.contact-btn + button.contact-btn {
 
 .shop-summary { margin: 0 0 1.5rem; padding: 0; list-style: none; }
 .shop-summary li { margin: 0.35rem 0; color: var(--text-main); }
+
+/* Vertrauens-Leiste: Annahme-Marken der akzeptierten Zahlungsarten.
+   Helle Chips, damit alle Marken auf ihrem bevorzugten hellen Grund stehen. */
+.pay-trust { margin: 1.75rem 0 0.5rem; }
+.pay-trust-label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+.pay-logos { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.pl-chip { background: #fff; border-radius: 6px; height: 34px; padding: 0 0.55rem; display: inline-flex; align-items: center; justify-content: center; }
+.pl-chip img { height: 20px; width: auto; max-width: 92px; display: block; }
+.pl-chip.pl-text { color: #111; font-weight: 600; font-size: 0.85rem; }
