@@ -13,6 +13,7 @@
     <link rel="alternate" hreflang="x-default" href="https://salomonowona.com/">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3" integrity="sha384-aJ9rL4k6lF+91guGvUFVSkpIcge7Zd9EiI4TQDLoK9kFaFJgKHgjEXVvG/qA5COj" crossorigin="anonymous"></script>
     <style id="page-style">
+        /* shell:tokens */
         :root {
             --bg-body: #0f1115;
             --bg-surface: #1a1d23;
@@ -25,6 +26,7 @@
             --font-main: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
             --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
         }
+        /* /shell:tokens */
         body {
             background-color: var(--bg-body);
             color: var(--text-main);
@@ -569,6 +571,7 @@
 </head>
 <body>
 <div id="site-root">
+    <!-- shell:header -->
     <header>
         <div class="nav-inner">
             <a href="#home" class="logo">Salomon Owona</a>
@@ -584,6 +587,8 @@
             </button>
         </div>
     </header>
+    <!-- /shell:header -->
+    <!-- shell:nav -->
     <div class="overlay" id="overlay"></div>
     <div class="sidebar" id="sidebar">
         <nav class="sidebar-nav">
@@ -595,6 +600,7 @@
             <a href="#buecher">Vitabu</a>
             <a href="#contact">Mawasiliano</a>
             <a href="/shop/">Duka (Kidachi)</a>
+            <a href="/weltlage/">Unapozidi kuchimba …</a>
             <div class="lang-switcher">
                 <button type="button" class="lang-btn active" onclick="switchLanguage('sw')" aria-label="SW" aria-current="true">SW</button>
                 <button type="button" class="lang-btn" onclick="switchLanguage('de')" aria-label="DE">DE</button>
@@ -603,6 +609,7 @@
             </div>
         </nav>
     </div>
+    <!-- /shell:nav -->
     <main>
         <!-- 1. Startseite -->
         <section id="home">
@@ -1001,6 +1008,7 @@
             </div>
         </section>
     </main>
+    <!-- shell:footer -->
     <footer>
         <div class="container-shifted">
             <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
@@ -1037,6 +1045,7 @@
             </div>
         </div>
     </footer>
+    <!-- /shell:footer -->
 </div>
     <audio id="liveRadioPlayer" preload="none" playsinline style="display: none;"></audio>
     <script src="/radio-persist.js" defer></script>

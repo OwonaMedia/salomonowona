@@ -1,0 +1,12 @@
+:root {
+    --bg-body: #0f1115;
+    --bg-surface: #1a1d23;
+    --bg-surface-hover: #252932;
+    --text-main: #e0e0e0;
+    --text-muted: #9ca3af;
+    --accent: #d4a373;
+    --accent-dim: rgba(212, 163, 115, 0.1);
+    --border: #333842;
+    --font-main: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+}
