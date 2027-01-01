@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Generate static SEO shop pages for salomonowona.com from shop/products.json."""
+"""Generate static SEO shop pages for salomonowona.com from shop/products.json.
+
+Kopfzeile, Sidebar und Fußzeile kommen aus shell/ (header/nav/footer.de.html) —
+derselben einen Quelle wie die Hauptseiten (siehe tools/build_shell.py). Der
+Shop leitet seine Fassung mechanisch daraus ab (Anker auf /de#…, Logo auf
+/de#home, eigener Warenkorb-Eintrag, AGB/Widerruf in der Fußzeile). Nach jeder
+Änderung an shell/ diesen Generator neu laufen lassen, damit der Shop die
+aktuelle Navigation erhält — keine Nav-Kopie mehr hier im Code pflegen.
+"""
 from __future__ import annotations
 
 import json
@@ -123,104 +131,84 @@ def head(title, desc, canonical, *, og_type="website", image=None, schema=None, 
 """
 
 
+SHELL = ROOT / "shell"
+
+
+def _shell_block(name):
+    """Einen Gerüst-Baustein aus shell/ lesen (die eine Quelle für alle Seiten)."""
+    return (SHELL / name).read_text(encoding="utf-8").rstrip("\n")
+
+
+def _shop_nav(current):
+    """Sidebar aus shell/nav.de.html ableiten — keine eigene Kopie.
+
+    Ableitungen für den Shop als Unterseite: Die Startseiten-Anker zeigen auf
+    /de#… statt #…, der Shop-Link trägt bei current="shop" aria-current, und
+    der Shop ergänzt seinen Warenkorb-Eintrag (mit Zähler für shop.js) als
+    letzten Bereichs-Eintrag vor dem Sprachumschalter. Alles andere — Einträge,
+    Reihenfolge, Schließen-Knopf, Sprachumschalter — kommt unverändert aus
+    der Quelle, inklusive des „Je tiefer du gräbst …"-Eintrags (/weltlage/).
+    """
+    nav = _shell_block("nav.de.html")
+    nav = nav.replace('href="#', 'href="/de#')
+    if current == "shop":
+        nav = nav.replace(
+            '<a href="/shop/">Shop</a>',
+            '<a href="/shop/" aria-current="page">Shop</a>',
+            1,
+        )
+    cur = ' aria-current="page"' if current == "cart" else ""
+    cart = (
+        f'            <a href="/shop/warenkorb"{cur}>'
+        'Warenkorb (<span data-cart-count>0</span>)</a>\n'
+    )
+    marker = '            <div class="lang-switcher">'
+    if marker not in nav:
+        raise RuntimeError("shell/nav.de.html: lang-switcher nicht gefunden")
+    nav = nav.replace(marker, cart + marker, 1)
+    return nav
+
+
 def header(current="shop"):
-    def cur(name):
-        return ' aria-current="page"' if current == name else ""
-
-    # Exact same header, sidebar, language switcher and radio as de.html.
-    # Section links point at /de#… so the shop stays inside the same site.
-    return f"""<body>
-<div id="site-root">
-    <header>
-        <div class="nav-inner">
-            <a href="/de#home" class="logo">Salomon Owona</a>
-
-            <div class="audio-controls">
-                <button type="button" class="play-btn" onclick="toggleArchiveRadio()" id="playIcon" aria-label="Salomon Radio abspielen" aria-pressed="false" data-label-play="Salomon Radio abspielen" data-label-pause="Salomon Radio pausieren">▶</button>
-                <div class="track-info" id="trackName">Salomon Radio</div>
-            </div>
-            <button type="button" class="hamburger" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="sidebar" data-label-open="Menü öffnen" data-label-close="Menü schließen">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
-    <div class="overlay" id="overlay"></div>
-    <div class="sidebar" id="sidebar">
-        <nav class="sidebar-nav">
-            <a href="/de#home">Home</a>
-            <a href="/de#about">Über mich</a>
-            <a href="/de#doing">Was ich tue</a>
-            <a href="/de#values">Werte</a>
-            <a href="/de#projects">Projekte</a>
-            <a href="/de#buecher">Bücher</a>
-            <a href="/de#contact">Kontakt</a>
-            <a href="/shop/"{cur("shop")}>Shop</a>
-            <a href="/shop/warenkorb"{cur("cart")}>Warenkorb (<span data-cart-count>0</span>)</a>
-            <div class="lang-switcher">
-                <button type="button" class="lang-btn" onclick="switchLanguage('sw')" aria-label="SW">SW</button>
-                <button type="button" class="lang-btn active" onclick="switchLanguage('de')" aria-label="DE" aria-current="true">DE</button>
-                <button type="button" class="lang-btn" onclick="switchLanguage('en')" aria-label="EN">EN</button>
-                <button type="button" class="lang-btn" onclick="switchLanguage('fr')" aria-label="FR">FR</button>
-            </div>
-        </nav>
-    </div>
-    <main>
-"""
+    # Kopfzeile + Sidebar aus shell/ (gleiche Quelle wie die Hauptseiten);
+    # nur das Logo zeigt von Unterseiten aus auf /de#home statt #home.
+    head = _shell_block("header.de.html").replace('href="#home"', 'href="/de#home"', 1)
+    return (
+        "<body>\n"
+        '<div id="site-root">\n'
+        + head
+        + "\n"
+        + _shop_nav(current)
+        + "\n"
+        + "    <main>\n"
+    )
 
 
 def footer():
-    # Exact de.html footer (Patreon, social, legal), plus AGB/Widerruf for the shop,
-    # then the same radio player, radio-persist.js and GoatCounter.
-    return f"""    </main>
-    <footer>
-        <div class="container-shifted">
-            <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
-                <!-- Patreon Widget -->
-                <div class="patreon-widget">
-                    <iframe src="https://patreon.com/SalomonO" frameborder="0" width="100%" height="200" style="border-radius: 8px;"></iframe>
-                </div>
-
-                <!-- Social Media Icons -->
-                <div class="social-icons">
-                    <a href="https://www.tiktok.com/@salomon.rocks" class="social-icon tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
-                        <span class="social-text">📱</span>
-                    </a>
-                    <a href="https://www.facebook.com/share/19bWcdUGQK/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
-                        <span class="social-text">📘</span>
-                    </a>
-                    <a href="https://www.instagram.com/salomon.rocks/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" title="Instagram">
-                        <span class="social-text">📷</span>
-                    </a>
-                    <a href="https://www.youtube.com/@salomonowona" class="social-icon youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
-                        <span class="social-text">📺</span>
-                    </a>
-                    <a href="https://www.amazon.de/s?i=stripbooks&rh=p_27%3ASalomon%2BOwona&s=relevancerank&text=Salomon+Owona&ref=dp_byline_sr_book_1" class="social-icon amazon" target="_blank" rel="noopener noreferrer" title="E-Books">
-                        <span class="social-text">📦</span>
-                    </a>
-                </div>
-
-                <nav class="legal-links" aria-label="Rechtliches" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1rem;font-size:0.9rem;">
-                    <a href="/shop/" style="color:var(--accent);">Shop</a>
-                    <a href="/impressum" style="color:var(--accent);">Impressum</a>
-                    <a href="/datenschutz" style="color:var(--accent);">Datenschutz</a>
-                    <a href="/shop/agb" style="color:var(--accent);">AGB</a>
-                    <a href="/shop/widerruf" style="color:var(--accent);">Widerruf</a>
-                </nav>
-                <p>&copy; 1981-2026 Salomon Firmin Owona. Zwischen Welten.</p>
-            </div>
-        </div>
-    </footer>
-</div>
-    <audio id="liveRadioPlayer" preload="none" playsinline style="display: none;"></audio>
-    <script src="/radio-persist.js" defer></script>
-    <script src="/shop/shop.js" defer></script>
-{GOAT}
-</body>
-</html>
-"""
-
+    # Fußzeile aus shell/footer.de.html (gleiche Quelle wie die Hauptseiten);
+    # der Shop ergänzt nur seine Rechts-Links (AGB/Widerruf) in der Legal-Nav.
+    # Danach wie bisher: Radio-Player, radio-persist.js, shop.js, GoatCounter.
+    foot = _shell_block("footer.de.html")
+    ds = '<a href="/datenschutz" style="color:var(--accent);">Datenschutz</a>'
+    if ds not in foot:
+        raise RuntimeError("shell/footer.de.html: Datenschutz-Link nicht gefunden")
+    foot = foot.replace(
+        ds,
+        ds
+        + '\n                    <a href="/shop/agb" style="color:var(--accent);">AGB</a>'
+        + '\n                    <a href="/shop/widerruf" style="color:var(--accent);">Widerruf</a>',
+        1,
+    )
+    return (
+        "    </main>\n"
+        + foot
+        + "\n</div>\n"
+        + '    <audio id="liveRadioPlayer" preload="none" playsinline style="display: none;"></audio>\n'
+        + '    <script src="/radio-persist.js" defer></script>\n'
+        + '    <script src="/shop/shop.js" defer></script>\n'
+        + GOAT
+        + "\n</body>\n</html>\n"
+    )
 
 def test_banner():
     if is_live():
