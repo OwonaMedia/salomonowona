@@ -10,3 +10,26 @@
     --font-main: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
 }
+/* Schließen-Knopf in der Sidebar: Der Menü-Knopf steckt im Kopfzeilen-
+   Stapel (z-index 1000) und wird von der geöffneten Sidebar (1050)
+   verdeckt – der Knopf in der Sidebar selbst bleibt immer erreichbar. */
+.sidebar-close {
+    position: absolute;
+    top: 11px;
+    right: 1.5rem;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+.sidebar-close:hover { color: var(--accent); border-color: var(--accent); }
+.sidebar-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
