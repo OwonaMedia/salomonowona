@@ -215,7 +215,7 @@
   <div class="app-main">
     <div class="appbar">
       <div>
-        <div class="brand"><span id="pageClaim">Unapozidi kuchimba …</span> <span>· World History &amp; Live Globe</span></div>
+        <div class="brand"><span id="pageClaim">Unapozidi kuchimba …</span> <span id="pageBrandSub">· Historia ya dunia &amp; globu ya moja kwa moja</span></div>
         <div class="sub" id="pageSub"></div>
       </div>
       <div class="spacer"></div>
@@ -657,6 +657,7 @@
 const I18N = {
   sw: {
     name: "Unapozidi kuchimba …",
+    brand_sub: "Historia ya dunia & globu ya moja kwa moja",
     subtitle: "Hifadhidata ya historia ya Watu Weusi na diaspora + tabaka za dunia za moja kwa moja — buruta ili kuzungusha globu",
     layers: "Tabaka",
     layer_history: "Historia ya Watu Weusi (Hifadhidata)",
@@ -709,6 +710,7 @@ const I18N = {
   },
   de: {
     name: "Je tiefer du gräbst …",
+    brand_sub: "Weltgeschichte & Live-Globus",
     subtitle: "Wissensdatenbank zu Schwarzer Geschichte und Diaspora + Live-Ebenen der Welt — ziehen, um den Globus zu drehen",
     layers: "Ebenen",
     layer_history: "Schwarze Geschichte (Datenbank)",
@@ -761,6 +763,7 @@ const I18N = {
   },
   en: {
     name: "The deeper you dig …",
+    brand_sub: "World History & Live Globe",
     subtitle: "Black history & diaspora knowledge database + live world layers — drag to spin the globe",
     layers: "Layers",
     layer_history: "Black History (Database)",
@@ -813,6 +816,7 @@ const I18N = {
   },
   fr: {
     name: "Plus tu creuses …",
+    brand_sub: "Histoire du monde & globe en direct",
     subtitle: "Base de connaissances sur l’histoire noire et la diaspora + couches mondiales en direct — faites glisser pour faire tourner le globe",
     layers: "Couches",
     layer_history: "Histoire noire (base de données)",
@@ -1035,12 +1039,70 @@ function refreshPoints(){
   if ($("tg-sats").checked) all.push(...sets.sats);
   world.pointsData(all);
 }
+/* ---------- Daten-Werte (Epoche/Kategorie) in der Oberflächen-Sprache ----------
+   Die GeoJSON-Daten bleiben unverändert; übersetzt wird nur die Anzeige
+   im Detail-Fenster. Bekannte Epochen-Werte sind vollständig abgebildet,
+   bei der Kategorie (Quell-Pfad der Datenbank) die wiederkehrenden
+   allgemeinen Segmente + gängigen Länder-/Regionsnamen. Unbekannte Werte
+   bzw. Segmente laufen unverändert durch (Unterstriche werden dabei nur
+   typografisch zu Leerzeichen) – es wird nichts erfunden. */
+const ERA_I18N = {
+  "Antike / alte Welt": { de: "Antike / alte Welt", en: "Antiquity / ancient world", fr: "Antiquité / monde ancien", sw: "Zamani za kale / ulimwengu wa kale" },
+  "vor 1500": { de: "vor 1500", en: "before 1500", fr: "avant 1500", sw: "kabla ya 1500" }
+};
+const CATSEG_I18N = {
+  "world_history": { de: "Weltgeschichte", en: "World history", fr: "Histoire du monde", sw: "Historia ya dunia" },
+  "ancient": { de: "Antike", en: "Ancient world", fr: "Monde ancien", sw: "Ulimwengu wa kale" },
+  "Misc": { de: "Verschiedenes", en: "Miscellaneous", fr: "Divers", sw: "Mbalimbali" },
+  "Egypt": { de: "Ägypten", en: "Egypt", fr: "Égypte", sw: "Misri" },
+  "Data": { de: "Daten", en: "Data", fr: "Données", sw: "Data" },
+  "Sumer": { de: "Sumer", en: "Sumer", fr: "Sumer", sw: "Sumeri" },
+  "Crests": { de: "Wappen", en: "Crests", fr: "Blasons", sw: "Nembo" },
+  "Meso_additional": { de: "Mesoamerika (weitere)", en: "Mesoamerica (more)", fr: "Mésoamérique (autres)", sw: "Mesoamerika (zaidi)" },
+  "Americas": { de: "Amerika", en: "The Americas", fr: "Amériques", sw: "Amerika" },
+  "Common": { de: "Allgemeines", en: "General", fr: "Généralités", sw: "Kwa ujumla" },
+  "Stele": { de: "Stelen", en: "Stelae", fr: "Stèles", sw: "Nguzo za mawe" },
+  "Arab_texts": { de: "Arabische Texte", en: "Arabic texts", fr: "Textes arabes", sw: "Maandishi ya Kiarabu" },
+  "India": { de: "Indien", en: "India", fr: "Inde", sw: "Uhindi" },
+  "Elam": { de: "Elam", en: "Elam", fr: "Élam", sw: "Elamu" },
+  "Population": { de: "Bevölkerung", en: "Population", fr: "Population", sw: "Idadi ya watu" },
+  "Sumer_additional": { de: "Sumer (weitere)", en: "Sumer (more)", fr: "Sumer (autres)", sw: "Sumeri (zaidi)" },
+  "Assorted": { de: "Vermischtes", en: "Assorted", fr: "Assortis", sw: "Mchanganyiko" },
+  "Various": { de: "Verschiedenes", en: "Various", fr: "Divers", sw: "Mbalimbali" },
+  "Art": { de: "Kunst", en: "Art", fr: "Art", sw: "Sanaa" },
+  "Mayan_Murals": { de: "Maya-Wandmalereien", en: "Mayan murals", fr: "Peintures murales mayas", sw: "Michoro ya ukutani ya Wamaya" },
+  "Indigenous_Peoples": { de: "Indigene Völker", en: "Indigenous peoples", fr: "Peuples autochtones", sw: "Watu wa asili" },
+  "Prehistoric_Art": { de: "Prähistorische Kunst", en: "Prehistoric art", fr: "Art préhistorique", sw: "Sanaa ya kale" },
+  "Canaan": { de: "Kanaan", en: "Canaan", fr: "Canaan", sw: "Kanaani" },
+  "Headlines": { de: "Schlagzeilen", en: "Headlines", fr: "Titres", sw: "Vichwa vya habari" },
+  "Mummies": { de: "Mumien", en: "Mummies", fr: "Momies", sw: "Maiti zilizohifadhiwa" },
+  "Writing": { de: "Schrift", en: "Writing", fr: "Écriture", sw: "Uandishi" },
+  "Mediterranean": { de: "Mittelmeer", en: "Mediterranean", fr: "Méditerranée", sw: "Bahari ya Mediterania" },
+  "Egyptian_mummies": { de: "Ägyptische Mumien", en: "Egyptian mummies", fr: "Momies égyptiennes", sw: "Maiti zilizohifadhiwa za Misri" },
+  "Images_Egypt": { de: "Bilder: Ägypten", en: "Images: Egypt", fr: "Images : Égypte", sw: "Picha: Misri" },
+  "Images_Elam": { de: "Bilder: Elam", en: "Images: Elam", fr: "Images : Élam", sw: "Picha: Elamu" },
+  "Images_Olmec": { de: "Bilder: Olmeken", en: "Images: Olmecs", fr: "Images : Olmèques", sw: "Picha: Waolmeki" },
+  "Russia": { de: "Russland", en: "Russia", fr: "Russie", sw: "Urusi" },
+  "Whites": { de: "Weiße", en: "Whites", fr: "Blancs", sw: "Wazungu" }
+};
+function eraText(v){
+  if (!v) return "";
+  const m = ERA_I18N[v];
+  return (m && (m[WL.lang] || m.en)) || v;
+}
+function catText(v){
+  if (!v) return "";
+  return v.split("/").map(seg => {
+    const m = CATSEG_I18N[seg];
+    return (m && (m[WL.lang] || m.en)) || seg.replace(/_/g, " ");
+  }).join(" / ");
+}
 function pointPopup(d){
   if (d._type === "history"){
     const facts = esc(d.summary || "").slice(0, 320);
     showPop('<h3>' + esc(d.title) + '</h3>' +
       '<div class="place">' + esc(d.place) + (d.region ? " · " + esc(d.region) : "") + '</div>' +
-      '<div class="era">' + esc(d.era || "") + (d.category ? " · " + esc(d.category) : "") + '</div>' +
+      '<div class="era">' + esc(eraText(d.era)) + (d.category ? " · " + esc(catText(d.category)) : "") + '</div>' +
       (facts ? "<p>" + facts + (d.summary && d.summary.length > 320 ? "…" : "") + "</p>" : "") +
       (d.modern_note ? "<p><em>" + esc(WL.t("today")) + esc(d.modern_note) + "</em></p>" : "") +
       '<p><a href="' + esc(d.source_url) + '" target="_blank" rel="noopener">' + esc(WL.t("open_source")) + '</a></p>' +
@@ -1475,6 +1537,7 @@ const SAT_GROUPS = [
 ];
 function applyLang(){
   $("pageClaim").textContent = WL.t("name");
+  $("pageBrandSub").textContent = "· " + WL.t("brand_sub");
   $("pageSub").textContent = WL.t("subtitle");
   $("clock").setAttribute("aria-label", WL.t("clock_aria"));
   $("globe").setAttribute("aria-label", WL.t("globe_aria"));
