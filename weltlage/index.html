@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unapozidi kuchimba … | Salomon Owona</title>
+<meta name="description" content="Interactive 3D globe: 565 places of Black history and the African diaspora from our knowledge database, plus live layers — flights, satellites, earthquakes, weather radar, day/night and world headlines.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  /* shell:tokens */
+  :root {
+      --bg-body: #0f1115;
+      --bg-surface: #1a1d23;
+      --bg-surface-hover: #252932;
+      --text-main: #e0e0e0;
+      --text-muted: #9ca3af;
+      --accent: #d4a373;
+      --accent-dim: rgba(212, 163, 115, 0.1);
+      --border: #333842;
+      --font-main: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+  }
+  /* Schließen-Knopf in der Sidebar: Der Menü-Knopf steckt im Kopfzeilen-
+     Stapel (z-index 1000) und wird von der geöffneten Sidebar (1050)
+     verdeckt – der Knopf in der Sidebar selbst bleibt immer erreichbar. */
+  .sidebar-close {
+      position: absolute;
+      top: 11px;
+      right: 1.5rem;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+  }
+  .sidebar-close:hover { color: var(--accent); border-color: var(--accent); }
+  .sidebar-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* /shell:tokens */
+  :root{
+    --accent2:#3fa7ff; --danger:#ff5d5d; --ok:#43d17c;
+    --data-flights:#3fa7ff; --data-sats:#b48cff; --data-quakes:#ff5d5d;
+    --data-radar:#43d17c; --data-daynight:#f5d76e; --data-news:#ff9f43;
+    --panel-bg:rgba(26,29,35,.96); --pop-bg:rgba(37,41,50,.97);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg-body);color:var(--text-main);font-family:var(--font-main);
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  /* ----- Shell-Layout (gleiche Regeln wie auf den Hauptseiten) ----- */
+  header{position:fixed;top:0;left:0;width:100%;background:rgba(15,17,21,0.85);
+    backdrop-filter:blur(12px);z-index:1000;border-bottom:1px solid var(--border);
+    height:70px;display:flex;align-items:center}
+  .nav-inner{display:flex;justify-content:space-between;align-items:center;width:100%;
+    max-width:1400px;margin:0 auto;padding:0 1.5rem}
+  .logo{font-weight:800;letter-spacing:1px;text-decoration:none;color:#fff;
+    font-size:0.8rem;text-transform:uppercase}
+  .audio-controls{display:flex;align-items:center;background:var(--bg-surface);
+    padding:4px 12px;border-radius:99px;border:1px solid var(--border);
+    margin:0 1rem;max-width:350px;flex:1;overflow:hidden}
+  .play-btn{background:var(--accent);border:none;width:32px;height:32px;border-radius:50%;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:0.7rem;flex-shrink:0;transition:transform 0.2s}
+  .play-btn:hover{transform:scale(1.1)}
+  .track-info{font-size:0.75rem;margin-left:10px;white-space:nowrap;color:var(--text-muted)}
+  .hamburger{width:32px;height:32px;padding:6px 1px;display:flex;flex-direction:column;
+    justify-content:space-between;cursor:pointer;z-index:1100;background:none;
+    border:none;color:inherit}
+  .hamburger span{display:block;height:2px;width:100%;background:#fff;transition:0.3s}
+  .hamburger.active span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+  .hamburger.active span:nth-child(2){opacity:0}
+  .hamburger.active span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+  .sidebar{position:fixed;top:0;right:-100%;width:100%;max-width:400px;height:100vh;
+    background:var(--bg-surface);z-index:1050;transition:0.4s cubic-bezier(0.23,1,0.32,1);
+    padding:100px 2rem 2rem;display:flex;flex-direction:column;
+    border-left:1px solid var(--border)}
+  .sidebar.active{right:0}
+  .sidebar-nav a{display:block;font-size:1.5rem;font-weight:600;color:#fff;
+    text-decoration:none;margin-bottom:1.5rem;transition:color 0.2s}
+  .sidebar-nav a:hover{color:var(--accent)}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);
+    z-index:1040;opacity:0;visibility:hidden;transition:0.3s}
+  .overlay.active{opacity:1;visibility:visible}
+  .lang-switcher{display:flex;gap:0.5rem;margin-top:1.5rem;padding-top:1rem;
+    border-top:1px solid var(--border)}
+  .lang-btn{background:transparent;border:1px solid var(--border);color:var(--text-muted);
+    padding:5px 10px;font-size:0.7rem;cursor:pointer;border-radius:4px}
+  .lang-btn.active{background:var(--accent);color:#000;border-color:var(--accent)}
+  .patreon-widget{max-width:400px;width:100%;background:var(--bg-surface);
+    border-radius:8px;overflow:hidden}
+  .social-icons{display:flex;gap:1rem;align-items:center}
+  .social-icon{display:inline-flex;align-items:center;justify-content:center;width:40px;
+    height:40px;border-radius:50%;background:var(--bg-surface);border:1px solid var(--border);
+    text-decoration:none;transition:all 0.3s ease;position:relative;overflow:hidden;color:#fff}
+  .social-icon::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+    border-radius:50%;border:1px solid transparent;transition:all 0.3s ease}
+  .social-icon:hover::before{transform:scale(1.1);border-color:var(--accent);
+    box-shadow:0 4px 12px rgba(212,163,115,0.3)}
+  .social-icon:hover{transform:translateY(-2px);color:var(--accent)}
+  .social-text{font-size:1.2rem;z-index:1;position:relative}
+  .container-shifted{max-width:900px;margin-left:15%;margin-right:auto}
+  @media (max-width:640px){
+    .audio-controls{max-width:140px;margin:0 0.5rem}
+    .track-info{display:none}
+    .logo{font-size:0.65rem}
+    .container-shifted{margin-left:1rem;margin-right:1rem}
+  }
+  .play-btn:focus-visible,.hamburger:focus-visible,.lang-btn:focus-visible,
+  .sidebar-nav a:focus-visible,.social-icon:focus-visible{
+    outline:2px solid var(--accent);outline-offset:3px}
+  /* ----- App ----- */
+  #app{padding-top:70px}
+  .app-main{display:flex;flex-direction:column;height:calc(100dvh - 70px);min-height:520px}
+  .appbar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg-surface);
+    border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .appbar .brand{font-weight:700;font-size:17px;letter-spacing:.2px;color:#fff}
+  .appbar .brand span{color:var(--accent)}
+  .appbar .sub{color:var(--text-muted);font-size:12.5px}
+  .appbar .spacer{flex:1}
+  #clock{color:var(--text-muted);font-variant-numeric:tabular-nums;font-size:13px}
+  #mapwrap{position:relative;flex:1;min-height:0;background:#02030a}
+  #globe{position:absolute;inset:0}
+  #globe canvas{display:block}
+  #flatwrap{position:absolute;inset:0;display:none}
+  #flatmap{position:absolute;inset:0;background:#05070a}
+  .leaflet-container{font:inherit}
+  /* layer panel */
+  #panel{position:absolute;top:12px;right:12px;width:308px;max-width:calc(100vw - 24px);
+    background:var(--panel-bg);border:1px solid var(--border);border-radius:14px;
+    z-index:900;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #panel h2{margin:0;padding:12px 14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--text-muted);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+  .layerrow{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid #1b2130;min-height:52px}
+  .layerrow:last-child{border-bottom:none}
+  .layerrow .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .layerrow .meta{flex:1;min-width:0}
+  .layerrow .name{font-size:14.5px;font-weight:600}
+  .layerrow .status{font-size:11.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .layerrow .status.err{color:var(--danger)}
+  .switch{position:relative;width:52px;height:32px;flex:none}
+  .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+  .switch .track{position:absolute;inset:0;background:#2a3247;border-radius:999px;transition:.15s;pointer-events:none}
+  .switch .track:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#cfd8ea;transition:.15s}
+  .switch input:checked + .track{background:var(--accent)}
+  .switch input:checked + .track:after{transform:translateX(20px);background:#14100a}
+  .switch input:focus-visible + .track{outline:2px solid var(--accent2);outline-offset:2px}
+  .subctl{padding:2px 12px 10px 33px;display:none}
+  .subctl.on{display:block}
+  .subctl select{background:var(--bg-surface-hover);color:var(--text-main);border:1px solid var(--border);
+    border-radius:8px;min-height:44px;padding:6px 8px;font-size:14px;width:100%}
+  #panelToggle{display:none}
+  /* headlines */
+  #news{position:absolute;left:12px;bottom:12px;width:360px;max-width:calc(100vw - 24px);
+    max-height:38%;overflow:auto;background:var(--panel-bg);border:1px solid var(--border);
+    border-radius:14px;z-index:900;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #news h2{margin:0;padding:10px 14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);
+    border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg-surface)}
+  #news ul{list-style:none;margin:0;padding:6px 0}
+  #news li{border-bottom:1px solid #1b2130}
+  #news li:last-child{border-bottom:none}
+  #news a{color:var(--text-main);text-decoration:none;font-size:13.5px;line-height:1.35;
+    display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:9px 14px}
+  #news a:hover{color:var(--accent)}
+  #news .hl-static{font-size:13.5px;line-height:1.35;display:flex;flex-direction:column;
+    justify-content:center;min-height:48px;padding:9px 14px}
+  /* overlays capture taps only on their own boxes, never on the globe around them */
+  #panel,#news,#pop,#panelToggle{pointer-events:auto}
+  #news .src{color:var(--text-muted);font-size:11.5px;margin-top:2px}
+  #news .note{padding:8px 14px;color:var(--text-muted);font-size:12px}
+  /* sources strip (data attribution, above the shell footer) */
+  #sources{padding:10px 14px;background:var(--bg-surface);border-top:1px solid var(--border);
+    color:var(--text-muted);font-size:12px;line-height:1.5}
+  #sources a{color:var(--accent2);text-decoration:none}
+  /* point popup card (globe) + leaflet popups (flat view) */
+  #pop{position:absolute;left:12px;bottom:12px;width:330px;max-width:calc(100vw - 24px);
+    background:var(--pop-bg);border:1px solid var(--border);border-radius:14px;
+    z-index:950;box-shadow:0 10px 30px rgba(0,0,0,.55);padding:14px 16px;display:none}
+  #pop.open{display:block}
+  #popClose{position:absolute;top:6px;right:6px;width:44px;height:44px;border:none;border-radius:50%;
+    background:transparent;color:var(--text-muted);font-size:20px;cursor:pointer}
+  .leaflet-popup-content-wrapper{background:var(--bg-surface-hover);color:var(--text-main);border-radius:12px}
+  .leaflet-popup-tip{background:var(--bg-surface-hover)}
+  .leaflet-popup-content{margin:12px 14px;font-size:13.5px;line-height:1.45;max-width:280px}
+  .pop h3{margin:0 24px 4px 0;font-size:15px}
+  .pop .place{color:var(--accent);font-weight:600}
+  .pop .era{color:var(--text-muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  .pop p{margin:6px 0;font-size:13.5px;line-height:1.45}
+  .pop .badge{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid var(--border);
+    border-radius:999px;color:var(--text-muted);font-size:11px}
+  .pop a{color:var(--accent2)}
+  @media (max-width:760px){
+    #panel{top:auto;bottom:12px;right:12px;left:12px;width:auto;display:none}
+    #panel.open{display:block}
+    #news{left:12px;right:12px;bottom:76px;width:auto;max-height:42%}
+    #pop{bottom:76px}
+    #panelToggle{display:flex;position:absolute;right:12px;bottom:12px;z-index:950;
+      align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;
+      background:var(--accent);color:#14100a;border:none;font-size:15px;font-weight:700;
+      box-shadow:0 8px 22px rgba(0,0,0,.5);cursor:pointer}
+    #panel.open + #panelToggle{bottom:auto;top:12px}
+  }
+</style>
+</head>
+<body>
+<div id="shellHeaderMount"></div>
+<div id="shellNavMount"></div>
+<div id="app">
+  <div class="app-main">
+    <div class="appbar">
+      <div>
+        <div class="brand"><span id="pageClaim">Unapozidi kuchimba …</span> <span>· World History &amp; Live Globe</span></div>
+        <div class="sub" id="pageSub"></div>
+      </div>
+      <div class="spacer"></div>
+      <div id="clock" aria-label="UTC time"></div>
+    </div>
+
+    <div id="mapwrap">
+      <div id="globe" role="application" aria-label="Interactive 3D world globe"></div>
+      <div id="flatwrap"><div id="flatmap" aria-label="Flat weather radar view"></div></div>
+
+      <section id="panel" aria-label="Map layers">
+        <h2><span id="panelTitle">Tabaka</span> <span id="layerCount"></span></h2>
+
+        <div class="layerrow">
+          <span class="dot" style="background:var(--accent)"></span>
+          <div class="meta"><div class="name" id="name-history">Historia ya Watu Weusi (Hifadhidata)</div>
+            <div class="status" id="st-history">…</div></div>
+          <label class="switch"><input type="checkbox" id="tg-history" checked><span class="track"></span></label>
+        </div>
+
+        <div class="layerrow">
+          <span class="dot" style="background:var(--data-flights)"></span>
+          <div class="meta"><div class="name" id="name-flights">Ndege za moja kwa moja</div>
+            <div class="status" id="st-flights">…</div></div>
+          <label class="switch"><input type="checkbox" id="tg-flights"><span class="track"></span></label>
+        </div>
+
+        <div class="layerrow">
+          <span class="dot" style="background:var(--data-sats)"></span>
+          <div class="meta"><div class="name" id="name-sats">Satelaiti</div>
+            <div class="status" id="st-sats">…</div></div>
+          <label class="switch"><input type="checkbox" id="tg-sats"><span class="track"></span></label>
+        </div>
+        <div class="subctl" id="sub-sats">
+          <select id="satGroup" aria-label="Satellite category"></select>
+        </div>
+
+        <div class="layerrow">
+          <span class="dot" style="background:var(--data-quakes)"></span>
+          <div class="meta"><div class="name" id="name-quakes">Mitetemeko ya ardhi (saa 24)</div>
+            <div class="status" id="st-quakes">…</div></div>
+          <label class="switch"><input type="checkbox" id="tg-quakes"><span class="track"></span></label>
+        </div>
+
+        <div class="layerrow">
+          <span class="dot" style="background:var(--data-radar)"></span>
+          <div class="meta"><div class="name" id="name-radar">Rada ya hali ya hewa (mwonekano bapa)</div>
+            <div class="status" id="st-radar">…</div></div>
+          <label class="switch"><input type="checkbox" id="tg-radar"><span class="track"></span></label>
+        </div>
+
+        <div class="layerrow">
+          <span class="dot" style="background:var(--data-daynight)"></span>
+          <div class="meta"><div class="name" id="name-daynight">Mchana / Usiku</div>
+            <div class="status" id="st-daynight">…</div></div>
+          <label class="switch"><input type="checkbox" id="tg-daynight"><span class="track"></span></label>
+        </div>
+
+        <div class="layerrow">
+          <span class="dot" style="background:var(--accent)"></span>
+          <div class="meta"><div class="name" id="name-rotate">Kuzungusha globu (kiotomatiki)</div>
+            <div class="status" id="st-rotate">…</div></div>
+          <label class="switch"><input type="checkbox" id="tg-rotate" checked><span class="track"></span></label>
+        </div>
+
+        <div class="layerrow">
+          <span class="dot" style="background:var(--data-news)"></span>
+          <div class="meta"><div class="name" id="name-news">Habari za dunia (GDELT)</div>
+            <div class="status" id="st-news">…</div></div>
+          <label class="switch"><input type="checkbox" id="tg-news" checked><span class="track"></span></label>
+        </div>
+      </section>
+      <button id="panelToggle" aria-controls="panel">☰ <span id="panelToggleText">Tabaka</span></button>
+
+      <div id="pop" class="pop" role="dialog" aria-label="Place details">
+        <button id="popClose" aria-label="Close details">✕</button>
+        <div id="popBody"></div>
+      </div>
+
+      <aside id="news" aria-label="World headlines">
+        <h2 id="newsHeading">Habari za dunia · GDELT</h2>
+        <div class="note" id="newsSrcNote" hidden></div>
+        <div class="note" id="newsNote"></div>
+        <ul id="newsList"></ul>
+      </aside>
+    </div>
+  </div>
+</div>
+<section id="sources" aria-label="Sources"></section>
+<div id="shellFooterMount"></div>
+<audio id="liveRadioPlayer" preload="none" playsinline style="display: none;"></audio>
+
+<template data-shell="header" data-lang="sw">
+    <!-- shell:header:sw -->
+    <header>
+        <div class="nav-inner">
+            <a href="/" class="logo">Salomon Owona</a>
+
+            <div class="audio-controls">
+                <button type="button" class="play-btn" onclick="toggleArchiveRadio()" id="playIcon" aria-label="Cheza Salomon Radio" aria-pressed="false" data-label-play="Cheza Salomon Radio" data-label-pause="Simamisha Salomon Radio">▶</button>
+                <div class="track-info" id="trackName">Salomon Radio</div>
+            </div>
+            <button type="button" class="hamburger" id="navToggle" aria-label="Fungua menyu" aria-expanded="false" aria-controls="sidebar" data-label-open="Fungua menyu" data-label-close="Funga menyu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <!-- /shell:header:sw -->
+</template>
+<template data-shell="header" data-lang="de">
+    <!-- shell:header:de -->
+    <header>
+        <div class="nav-inner">
+            <a href="/de" class="logo">Salomon Owona</a>
+
+            <div class="audio-controls">
+                <button type="button" class="play-btn" onclick="toggleArchiveRadio()" id="playIcon" aria-label="Salomon Radio abspielen" aria-pressed="false" data-label-play="Salomon Radio abspielen" data-label-pause="Salomon Radio pausieren">▶</button>
+                <div class="track-info" id="trackName">Salomon Radio</div>
+            </div>
+            <button type="button" class="hamburger" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="sidebar" data-label-open="Menü öffnen" data-label-close="Menü schließen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <!-- /shell:header:de -->
+</template>
+<template data-shell="header" data-lang="en">
+    <!-- shell:header:en -->
+    <header>
+        <div class="nav-inner">
+            <a href="/en" class="logo">Salomon Owona</a>
+
+            <div class="audio-controls">
+                <button type="button" class="play-btn" onclick="toggleArchiveRadio()" id="playIcon" aria-label="Play Salomon Radio" aria-pressed="false" data-label-play="Play Salomon Radio" data-label-pause="Pause Salomon Radio">▶</button>
+                <div class="track-info" id="trackName">Salomon Radio</div>
+            </div>
+            <button type="button" class="hamburger" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar" data-label-open="Open menu" data-label-close="Close menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <!-- /shell:header:en -->
+</template>
+<template data-shell="header" data-lang="fr">
+    <!-- shell:header:fr -->
+    <header>
+        <div class="nav-inner">
+            <a href="/fr" class="logo">Salomon Owona</a>
+
+            <div class="audio-controls">
+                <button type="button" class="play-btn" onclick="toggleArchiveRadio()" id="playIcon" aria-label="Lire Salomon Radio" aria-pressed="false" data-label-play="Lire Salomon Radio" data-label-pause="Mettre Salomon Radio en pause">▶</button>
+                <div class="track-info" id="trackName">Salomon Radio</div>
+            </div>
+            <button type="button" class="hamburger" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar" data-label-open="Ouvrir le menu" data-label-close="Fermer le menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <!-- /shell:header:fr -->
+</template>
+<template data-shell="nav" data-lang="sw">
+    <!-- shell:nav:sw -->
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" onclick="document.getElementById('navToggle').click()" aria-label="Funga menyu">&times;</button>
+        <nav class="sidebar-nav">
+            <a href="/#home">Home</a>
+            <a href="/#about">Kuhusu mimi</a>
+            <a href="/#doing">Nafanya nini</a>
+            <a href="/#values">Maadili</a>
+            <a href="/#projects">Miradi</a>
+            <a href="/#buecher">Vitabu</a>
+            <a href="/#contact">Mawasiliano</a>
+            <a href="/shop/">Duka (Kidachi)</a>
+            <a href="/weltlage/?lang=sw">Unapozidi kuchimba …</a>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn active" onclick="setLang('sw')" aria-label="SW" aria-current="true">SW</button>
+                <button type="button" class="lang-btn" onclick="setLang('de')" aria-label="DE">DE</button>
+                <button type="button" class="lang-btn" onclick="setLang('en')" aria-label="EN">EN</button>
+                <button type="button" class="lang-btn" onclick="setLang('fr')" aria-label="FR">FR</button>
+            </div>
+        </nav>
+    </div>
+    <!-- /shell:nav:sw -->
+</template>
+<template data-shell="nav" data-lang="de">
+    <!-- shell:nav:de -->
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" onclick="document.getElementById('navToggle').click()" aria-label="Menü schließen">&times;</button>
+        <nav class="sidebar-nav">
+            <a href="/de#home">Home</a>
+            <a href="/de#about">Über mich</a>
+            <a href="/de#doing">Was ich tue</a>
+            <a href="/de#values">Werte</a>
+            <a href="/de#projects">Projekte</a>
+            <a href="/de#buecher">Bücher</a>
+            <a href="/de#contact">Kontakt</a>
+            <a href="/shop/">Shop</a>
+            <a href="/weltlage/?lang=de">Je tiefer du gräbst …</a>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn" onclick="setLang('sw')" aria-label="SW">SW</button>
+                <button type="button" class="lang-btn active" onclick="setLang('de')" aria-label="DE" aria-current="true">DE</button>
+                <button type="button" class="lang-btn" onclick="setLang('en')" aria-label="EN">EN</button>
+                <button type="button" class="lang-btn" onclick="setLang('fr')" aria-label="FR">FR</button>
+            </div>
+        </nav>
+    </div>
+    <!-- /shell:nav:de -->
+</template>
+<template data-shell="nav" data-lang="en">
+    <!-- shell:nav:en -->
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" onclick="document.getElementById('navToggle').click()" aria-label="Close menu">&times;</button>
+        <nav class="sidebar-nav">
+            <a href="/en#home">Home</a>
+            <a href="/en#about">About me</a>
+            <a href="/en#doing">What I do</a>
+                    <a href="/en#values">Values</a>
+                    <a href="/en#projects">Projects</a>
+                    <a href="/en#buecher">Books</a>
+                    <a href="/en#contact">Contact</a>
+            <a href="/shop/">Shop (German)</a>
+            <a href="/weltlage/?lang=en">The deeper you dig …</a>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn" onclick="setLang('sw')" aria-label="SW">SW</button>
+                <button type="button" class="lang-btn" onclick="setLang('de')" aria-label="DE">DE</button>
+                <button type="button" class="lang-btn active" onclick="setLang('en')" aria-label="EN" aria-current="true">EN</button>
+                <button type="button" class="lang-btn" onclick="setLang('fr')" aria-label="FR">FR</button>
+            </div>
+            </nav>
+        </div>
+    <!-- /shell:nav:en -->
+</template>
+<template data-shell="nav" data-lang="fr">
+    <!-- shell:nav:fr -->
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" onclick="document.getElementById('navToggle').click()" aria-label="Fermer le menu">&times;</button>
+        <nav class="sidebar-nav">
+            <a href="/fr#home">Home</a>
+            <a href="/fr#about">À propos de moi</a>
+                    <a href="/fr#doing">Ce que je fais</a>
+                    <a href="/fr#values">Valeurs</a>
+                    <a href="/fr#projects">Projets</a>
+                    <a href="/fr#buecher">Livres</a>
+                    <a href="/fr#contact">Contact</a>
+            <a href="/shop/">Boutique (en allemand)</a>
+            <a href="/weltlage/?lang=fr">Plus tu creuses …</a>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn" onclick="setLang('sw')" aria-label="SW">SW</button>
+                <button type="button" class="lang-btn" onclick="setLang('de')" aria-label="DE">DE</button>
+                <button type="button" class="lang-btn" onclick="setLang('en')" aria-label="EN">EN</button>
+                <button type="button" class="lang-btn active" onclick="setLang('fr')" aria-label="FR" aria-current="true">FR</button>
+            </div>
+            </nav>
+        </div>
+    <!-- /shell:nav:fr -->
+</template>
+<template data-shell="footer" data-lang="sw">
+    <!-- shell:footer:sw -->
+    <footer>
+        <div class="container-shifted">
+            <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
+                <!-- Patreon Widget -->
+                <div class="patreon-widget">
+                    <iframe src="https://patreon.com/SalomonO" frameborder="0" width="100%" height="200" style="border-radius: 8px;"></iframe>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="social-icons">
+                    <a href="https://www.tiktok.com/@salomon.rocks" class="social-icon tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
+                        <span class="social-text">📱</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/19bWcdUGQK/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <span class="social-text">📘</span>
+                    </a>
+                    <a href="https://www.instagram.com/salomon.rocks/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <span class="social-text">📷</span>
+                    </a>
+                    <a href="https://www.youtube.com/@salomonowona" class="social-icon youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
+                        <span class="social-text">📺</span>
+                    </a>
+                    <a href="https://www.amazon.de/s?i=stripbooks&rh=p_27%3ASalomon%2BOwona&s=relevancerank&text=Salomon+Owona&ref=dp_byline_sr_book_1" class="social-icon amazon" target="_blank" rel="noopener noreferrer" title="E-Books">
+                        <span class="social-text">📦</span>
+                    </a>
+                </div>
+
+                <nav class="legal-links" aria-label="Kisheria" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1rem;font-size:0.9rem;">
+                    <a href="/shop/" style="color:var(--accent);">Duka</a>
+                    <a href="/ilani-kisheria" style="color:var(--accent);">Ilani</a>
+                    <a href="/faragha" style="color:var(--accent);">Faragha</a>
+                </nav>
+                <p>&copy; 1981-2026 Salomon Firmin Owona. Kati ya Ulimwengu Mbili.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- /shell:footer:sw -->
+</template>
+<template data-shell="footer" data-lang="de">
+    <!-- shell:footer:de -->
+    <footer>
+        <div class="container-shifted">
+            <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
+                <!-- Patreon Widget -->
+                <div class="patreon-widget">
+                    <iframe src="https://patreon.com/SalomonO" frameborder="0" width="100%" height="200" style="border-radius: 8px;"></iframe>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="social-icons">
+                    <a href="https://www.tiktok.com/@salomon.rocks" class="social-icon tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
+                        <span class="social-text">📱</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/19bWcdUGQK/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <span class="social-text">📘</span>
+                    </a>
+                    <a href="https://www.instagram.com/salomon.rocks/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <span class="social-text">📷</span>
+                    </a>
+                    <a href="https://www.youtube.com/@salomonowona" class="social-icon youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
+                        <span class="social-text">📺</span>
+                    </a>
+                    <a href="https://www.amazon.de/s?i=stripbooks&rh=p_27%3ASalomon%2BOwona&s=relevancerank&text=Salomon+Owona&ref=dp_byline_sr_book_1" class="social-icon amazon" target="_blank" rel="noopener noreferrer" title="E-Books">
+                        <span class="social-text">📦</span>
+                    </a>
+                </div>
+
+                <nav class="legal-links" aria-label="Rechtliches" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1rem;font-size:0.9rem;">
+                    <a href="/shop/" style="color:var(--accent);">Shop</a>
+                    <a href="/impressum" style="color:var(--accent);">Impressum</a>
+                    <a href="/datenschutz" style="color:var(--accent);">Datenschutz</a>
+                </nav>
+                <p>&copy; 1981-2026 Salomon Firmin Owona. Zwischen Welten.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- /shell:footer:de -->
+</template>
+<template data-shell="footer" data-lang="en">
+    <!-- shell:footer:en -->
+    <footer>
+        <div class="container-shifted">
+            <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
+                <!-- Patreon Widget -->
+                <div class="patreon-widget">
+                    <iframe src="https://patreon.com/SalomonO" frameborder="0" width="100%" height="200" style="border-radius: 8px;"></iframe>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="social-icons">
+                    <a href="https://www.tiktok.com/@salomon.rocks" class="social-icon tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
+                        <span class="social-text">📱</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/19bWcdUGQK/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <span class="social-text">📘</span>
+                    </a>
+                    <a href="https://www.instagram.com/salomon.rocks/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <span class="social-text">📷</span>
+                    </a>
+                    <a href="https://www.youtube.com/@salomonowona" class="social-icon youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
+                        <span class="social-text">📺</span>
+                    </a>
+                    <a href="https://www.amazon.de/s?i=stripbooks&rh=p_27%3ASalomon%2BOwona&s=relevancerank&text=Salomon+Owona&ref=dp_byline_sr_book_1" class="social-icon amazon" target="_blank" rel="noopener noreferrer" title="E-Books">
+                        <span class="social-text">📦</span>
+                    </a>
+                </div>
+
+                <nav class="legal-links" aria-label="Legal" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1rem;font-size:0.9rem;">
+                    <a href="/shop/" style="color:var(--accent);">Shop</a>
+                    <a href="/en/legal-notice" style="color:var(--accent);">Legal notice</a>
+                    <a href="/en/privacy" style="color:var(--accent);">Privacy</a>
+                </nav>
+                <p>&copy; 1981-2026 Salomon Firmin Owona. Between Worlds.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- /shell:footer:en -->
+</template>
+<template data-shell="footer" data-lang="fr">
+    <!-- shell:footer:fr -->
+    <footer>
+        <div class="container-shifted">
+            <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
+                <!-- Patreon Widget -->
+                <div class="patreon-widget">
+                    <iframe src="https://patreon.com/SalomonO" frameborder="0" width="100%" height="200" style="border-radius: 8px;"></iframe>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="social-icons">
+                    <a href="https://www.tiktok.com/@salomon.rocks" class="social-icon tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
+                        <span class="social-text">📱</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/19bWcdUGQK/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <span class="social-text">📘</span>
+                    </a>
+                    <a href="https://www.instagram.com/salomon.rocks/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <span class="social-text">📷</span>
+                    </a>
+                    <a href="https://www.youtube.com/@salomonowona" class="social-icon youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
+                        <span class="social-text">📺</span>
+                    </a>
+                    <a href="https://www.amazon.de/s?i=stripbooks&rh=p_27%3ASalomon%2BOwona&s=relevancerank&text=Salomon+Owona&ref=dp_byline_sr_book_1" class="social-icon amazon" target="_blank" rel="noopener noreferrer" title="E-Books">
+                        <span class="social-text">📦</span>
+                    </a>
+                </div>
+
+                <nav class="legal-links" aria-label="Mentions légales" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1rem;font-size:0.9rem;">
+                    <a href="/shop/" style="color:var(--accent);">Boutique</a>
+                    <a href="/fr/mentions-legales" style="color:var(--accent);">Mentions légales</a>
+                    <a href="/fr/confidentialite" style="color:var(--accent);">Confidentialité</a>
+                </nav>
+                <p>&copy; 1981-2026 Salomon Firmin Owona. Entre deux mondes.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- /shell:footer:fr -->
+</template>
+
+<script>
+"use strict";
+/* ===== Sprache + Shell (Konzept Schritt 4) =====
+   Die Shell-Bausteine (header/nav/footer) stehen oben als <template> je
+   Sprache in der Seite (vom Generator aus shell/ eingesetzt). Beim Laden
+   wird die Vorlage der aktiven Sprache in die Halterungen geklont – so
+   steht immer nur eine Variante im DOM und die IDs (navToggle, sidebar,
+   overlay, playIcon) bleiben eindeutig für /radio-persist.js.
+   Sprache: ?lang= aus den Shell-Links > gemerkte Auswahl > Standard sw. */
+const I18N = {
+  sw: {
+    name: "Unapozidi kuchimba …",
+    subtitle: "Hifadhidata ya historia ya Watu Weusi na diaspora + tabaka za dunia za moja kwa moja — buruta ili kuzungusha globu",
+    layers: "Tabaka",
+    layer_history: "Historia ya Watu Weusi (Hifadhidata)",
+    layer_flights: "Ndege za moja kwa moja",
+    layer_sats: "Satelaiti",
+    layer_quakes: "Mitetemeko ya ardhi (saa 24)",
+    layer_radar: "Rada ya hali ya hewa (mwonekano bapa)",
+    layer_daynight: "Mchana / Usiku",
+    layer_rotate: "Kuzungusha globu (kiotomatiki)",
+    layer_news: "Habari za dunia (GDELT)",
+    news_heading: "Habari za dunia · GDELT",
+    sat_stations: "Vituo vya anga", sat_weather: "Satelaiti za hali ya hewa",
+    sat_gps: "Satelaiti za GPS", sat_galileo: "Satelaiti za Galileo",
+    sat_science: "Satelaiti za sayansi", sat_aria: "Aina ya satelaiti",
+    status_off: "imezimwa", status_on: "imewashwa",
+    loading: "inapakia…", loading_tle: "inapakia data za mzingo…",
+    places_database: "Maeneo {n} · hifadhidata",
+    quakes_status: "Mitetemeko {n} · {time}",
+    aircraft_status: "Ndege {n} · {source} · picha ya {time} ({age})",
+    sats_status: "Satelaiti {n} · {time}",
+    radar_status: "Rada {time} · RainViewer · mwonekano bapa",
+    headlines_status: "Habari {n} · picha ya {time} ({age})",
+    stale_suffix: " — picha ya zamani, sasisho lijalo linasubiri",
+    age_justnow: "sasa hivi", age_min: "dakika {n} zilizopita",
+    err_globe_lib: "maktaba ya globu haipatikani",
+    err_db: "faili ya hifadhidata haipatikani",
+    err_usgs: "USGS haipatikani kwa sasa",
+    err_flights: "picha ya ndege haipatikani",
+    err_celestrak: "CelesTrak haipatikani kwa sasa",
+    err_rainviewer: "RainViewer haipatikani kwa sasa",
+    err_news_status: "picha ya habari haipatikani",
+    news_note: "Habari za dunia za hivi punde (picha ya seva {time}, {age}). GDELT husasisha fahirisi yake kila dakika 15; seva yetu huchukua picha kila dakika 15. Kumbuka: huduma ya ramani ya GDELT (GEO) ilisitishwa na GDELT — habari zinaonyeshwa kama orodha.",
+    news_note_empty: "Hakuna habari katika picha ya sasa.",
+    news_note_loading: "Inapakia habari za hivi punde…",
+    news_unreachable: "Picha ya habari haipatikani kwa sasa. Tafadhali jaribu tena baada ya dakika chache.",
+    src_note: "Maandishi ya chanzo kwa Kiingereza",
+    pop_close: "Funga maelezo", pop_details: "Maelezo ya mahali",
+    open_source: "Fungua ukurasa wa chanzo →",
+    badge_history: "Chanzo: Real History World Wide — haijathibitishwa",
+    badge_usgs: "Chanzo: USGS", badge_celestrak: "Chanzo: CelesTrak",
+    badge_source: "Chanzo: {source}",
+    today: "Leo: ", quake_depth: "Kina", usgs_details: "Maelezo ya USGS →",
+    flight_country: "Nchi", flight_alt: "Urefu", flight_speed: "Kasi",
+    flight_heading: "Mwelekeo", aircraft_fallback: "Ndege", sat_alt: "Urefu",
+    globe_aria: "Globu ya dunia ya 3D inayoingiliana",
+    flatmap_aria: "Mwonekano bapa wa rada ya hali ya hewa",
+    panel_aria: "Tabaka za ramani", news_aria: "Habari za dunia",
+    clock_aria: "Saa za UTC", sources_label: "Vyanzo",
+    sources_html: "Pointi za historia — hifadhidata yetu ya maarifa, kwa msingi wa <a href=\"https://realhistoryww.com\" target=\"_blank\" rel=\"noopener\">Real History World Wide</a> (haijathibitishwa, angalia madirisha ya pointi) · Ndege — <a href=\"https://opensky-network.org\" target=\"_blank\" rel=\"noopener\">OpenSky Network</a> / adsb.lol (picha ya seva, husasishwa kila dakika 10) · Satelaiti — <a href=\"https://celestrak.org\" target=\"_blank\" rel=\"noopener\">CelesTrak</a> · Mitetemeko — <a href=\"https://earthquake.usgs.gov\" target=\"_blank\" rel=\"noopener\">USGS</a> · Rada — <a href=\"https://www.rainviewer.com\" target=\"_blank\" rel=\"noopener\">RainViewer</a> (mwonekano bapa — vigae vya rada havina umbo la globu) · Habari — <a href=\"https://www.gdeltproject.org\" target=\"_blank\" rel=\"noopener\">GDELT</a> (picha ya seva, husasishwa kila dakika 15) · Globu — <a href=\"https://github.com/vasturiano/globe.gl\" target=\"_blank\" rel=\"noopener\">globe.gl</a> / Three.js, maandishi ya uso: NASA Blue Marble na topografia (three-globe, kupitia jsDelivr) · Ramani ya msingi ya mwonekano bapa © Esri, Maxar, Earthstar Geographics"
+  },
+  de: {
+    name: "Je tiefer du gräbst …",
+    subtitle: "Wissensdatenbank zu Schwarzer Geschichte und Diaspora + Live-Ebenen der Welt — ziehen, um den Globus zu drehen",
+    layers: "Ebenen",
+    layer_history: "Schwarze Geschichte (Datenbank)",
+    layer_flights: "Live-Flüge",
+    layer_sats: "Satelliten",
+    layer_quakes: "Erdbeben (24 h)",
+    layer_radar: "Wetterradar (flache Ansicht)",
+    layer_daynight: "Tag / Nacht",
+    layer_rotate: "Globus-Drehung (automatisch)",
+    layer_news: "Weltschlagzeilen (GDELT)",
+    news_heading: "Weltschlagzeilen · GDELT",
+    sat_stations: "Raumstationen", sat_weather: "Wettersatelliten",
+    sat_gps: "GPS-Satelliten", sat_galileo: "Galileo-Satelliten",
+    sat_science: "Forschungssatelliten", sat_aria: "Satelliten-Kategorie",
+    status_off: "aus", status_on: "an",
+    loading: "lädt …", loading_tle: "lädt Bahndaten …",
+    places_database: "{n} Orte · Datenbank",
+    quakes_status: "{n} Beben · {time}",
+    aircraft_status: "{n} Flugzeuge · {source} · Stand {time} ({age})",
+    sats_status: "{n} Satelliten · {time}",
+    radar_status: "Radar {time} · RainViewer · flache Ansicht",
+    headlines_status: "{n} Schlagzeilen · Stand {time} ({age})",
+    stale_suffix: " — alter Stand, nächste Aktualisierung ausstehend",
+    age_justnow: "gerade eben", age_min: "vor {n} Min.",
+    err_globe_lib: "Globus-Bibliothek nicht erreichbar",
+    err_db: "Datenbank-Datei nicht erreichbar",
+    err_usgs: "USGS gerade nicht erreichbar",
+    err_flights: "Flug-Stand nicht erreichbar",
+    err_celestrak: "CelesTrak gerade nicht erreichbar",
+    err_rainviewer: "RainViewer gerade nicht erreichbar",
+    err_news_status: "Schlagzeilen-Stand nicht erreichbar",
+    news_note: "Aktuelle Weltschlagzeilen (Server-Stand {time}, {age}). GDELT aktualisiert seinen Index alle 15 Minuten; unser Server holt alle 15 Minuten einen Stand. Hinweis: Der Karten-Dienst (GEO) von GDELT wurde von GDELT eingestellt — die Schlagzeilen werden als Liste gezeigt.",
+    news_note_empty: "Keine Schlagzeilen im aktuellen Stand.",
+    news_note_loading: "Lade aktuelle Schlagzeilen …",
+    news_unreachable: "Der Schlagzeilen-Stand ist gerade nicht erreichbar. Bitte in ein paar Minuten erneut versuchen.",
+    src_note: "Quelltexte auf Englisch",
+    pop_close: "Details schließen", pop_details: "Orts-Details",
+    open_source: "Quellseite öffnen →",
+    badge_history: "Quelle: Real History World Wide — ungeprüft",
+    badge_usgs: "Quelle: USGS", badge_celestrak: "Quelle: CelesTrak",
+    badge_source: "Quelle: {source}",
+    today: "Heute: ", quake_depth: "Tiefe", usgs_details: "USGS-Details →",
+    flight_country: "Land", flight_alt: "Höhe", flight_speed: "Geschwindigkeit",
+    flight_heading: "Kurs", aircraft_fallback: "Flugzeug", sat_alt: "Höhe",
+    globe_aria: "Interaktiver 3D-Weltglobus",
+    flatmap_aria: "Flache Wetterradar-Ansicht",
+    panel_aria: "Karten-Ebenen", news_aria: "Weltschlagzeilen",
+    clock_aria: "UTC-Zeit", sources_label: "Quellen",
+    sources_html: "Geschichts-Punkte — unsere Wissensdatenbank auf Basis von <a href=\"https://realhistoryww.com\" target=\"_blank\" rel=\"noopener\">Real History World Wide</a> (ungeprüft, siehe Punkt-Fenster) · Flüge — <a href=\"https://opensky-network.org\" target=\"_blank\" rel=\"noopener\">OpenSky Network</a> / adsb.lol (Server-Stand, alle 10 Min. aktualisiert) · Satelliten — <a href=\"https://celestrak.org\" target=\"_blank\" rel=\"noopener\">CelesTrak</a> · Erdbeben — <a href=\"https://earthquake.usgs.gov\" target=\"_blank\" rel=\"noopener\">USGS</a> · Radar — <a href=\"https://www.rainviewer.com\" target=\"_blank\" rel=\"noopener\">RainViewer</a> (flache Ansicht — Radar-Kacheln haben keine Globus-Form) · Schlagzeilen — <a href=\"https://www.gdeltproject.org\" target=\"_blank\" rel=\"noopener\">GDELT</a> (Server-Stand, alle 15 Min. aktualisiert) · Globus — <a href=\"https://github.com/vasturiano/globe.gl\" target=\"_blank\" rel=\"noopener\">globe.gl</a> / Three.js, Texturen: NASA Blue Marble &amp; Topografie (three-globe, via jsDelivr) · Basiskarte der flachen Ansicht © Esri, Maxar, Earthstar Geographics"
+  },
+  en: {
+    name: "The deeper you dig …",
+    subtitle: "Black history & diaspora knowledge database + live world layers — drag to spin the globe",
+    layers: "Layers",
+    layer_history: "Black History (Database)",
+    layer_flights: "Live Flights",
+    layer_sats: "Satellites",
+    layer_quakes: "Earthquakes (24 h)",
+    layer_radar: "Weather Radar (flat view)",
+    layer_daynight: "Day / Night",
+    layer_rotate: "Auto-rotate globe",
+    layer_news: "World Headlines (GDELT)",
+    news_heading: "World Headlines · GDELT",
+    sat_stations: "Space stations", sat_weather: "Weather satellites",
+    sat_gps: "GPS satellites", sat_galileo: "Galileo satellites",
+    sat_science: "Science satellites", sat_aria: "Satellite category",
+    status_off: "off", status_on: "on",
+    loading: "loading…", loading_tle: "loading TLE…",
+    places_database: "{n} places · database",
+    quakes_status: "{n} quakes · {time}",
+    aircraft_status: "{n} aircraft · {source} · snapshot {time} ({age})",
+    sats_status: "{n} satellites · {time}",
+    radar_status: "radar {time} · RainViewer · flat view",
+    headlines_status: "{n} headlines · snapshot {time} ({age})",
+    stale_suffix: " — old snapshot, next update pending",
+    age_justnow: "just now", age_min: "{n} min old",
+    err_globe_lib: "globe library unreachable",
+    err_db: "database file unreachable",
+    err_usgs: "USGS currently unreachable",
+    err_flights: "flight snapshot unreachable",
+    err_celestrak: "CelesTrak currently unreachable",
+    err_rainviewer: "RainViewer currently unreachable",
+    err_news_status: "headlines snapshot unreachable",
+    news_note: "Latest worldwide headlines (server snapshot {time}, {age}). GDELT updates its index every 15 minutes; our server fetches a snapshot every 15 minutes. Note: GDELT's map (GEO) service was discontinued by GDELT — headlines are shown as a list.",
+    news_note_empty: "No headlines in the current snapshot.",
+    news_note_loading: "Loading latest headlines…",
+    news_unreachable: "The headlines snapshot is currently unreachable. Please try again in a few minutes.",
+    src_note: "Source texts in English",
+    pop_close: "Close details", pop_details: "Place details",
+    open_source: "Open source page →",
+    badge_history: "Source: Real History World Wide — unverified",
+    badge_usgs: "Source: USGS", badge_celestrak: "Source: CelesTrak",
+    badge_source: "Source: {source}",
+    today: "Today: ", quake_depth: "Depth", usgs_details: "USGS details →",
+    flight_country: "Country", flight_alt: "Altitude", flight_speed: "Speed",
+    flight_heading: "Heading", aircraft_fallback: "Aircraft", sat_alt: "Altitude",
+    globe_aria: "Interactive 3D world globe",
+    flatmap_aria: "Flat weather radar view",
+    panel_aria: "Map layers", news_aria: "World headlines",
+    clock_aria: "UTC time", sources_label: "Sources",
+    sources_html: "History points — our knowledge database, based on <a href=\"https://realhistoryww.com\" target=\"_blank\" rel=\"noopener\">Real History World Wide</a> (unverified, see point popups) · Flights — <a href=\"https://opensky-network.org\" target=\"_blank\" rel=\"noopener\">OpenSky Network</a> / adsb.lol (server snapshot, updated every 10 min) · Satellites — <a href=\"https://celestrak.org\" target=\"_blank\" rel=\"noopener\">CelesTrak</a> · Earthquakes — <a href=\"https://earthquake.usgs.gov\" target=\"_blank\" rel=\"noopener\">USGS</a> · Radar — <a href=\"https://www.rainviewer.com\" target=\"_blank\" rel=\"noopener\">RainViewer</a> (flat view — radar tiles have no globe form) · Headlines — <a href=\"https://www.gdeltproject.org\" target=\"_blank\" rel=\"noopener\">GDELT</a> (server snapshot, updated every 15 min) · Globe — <a href=\"https://github.com/vasturiano/globe.gl\" target=\"_blank\" rel=\"noopener\">globe.gl</a> / Three.js, textures: NASA Blue Marble &amp; topography (three-globe, via jsDelivr) · Flat-view basemap © Esri, Maxar, Earthstar Geographics"
+  },
+  fr: {
+    name: "Plus tu creuses …",
+    subtitle: "Base de connaissances sur l’histoire noire et la diaspora + couches mondiales en direct — faites glisser pour faire tourner le globe",
+    layers: "Couches",
+    layer_history: "Histoire noire (base de données)",
+    layer_flights: "Vols en direct",
+    layer_sats: "Satellites",
+    layer_quakes: "Séismes (24 h)",
+    layer_radar: "Radar météo (vue plane)",
+    layer_daynight: "Jour / Nuit",
+    layer_rotate: "Rotation automatique du globe",
+    layer_news: "Titres mondiaux (GDELT)",
+    news_heading: "Titres mondiaux · GDELT",
+    sat_stations: "Stations spatiales", sat_weather: "Satellites météo",
+    sat_gps: "Satellites GPS", sat_galileo: "Satellites Galileo",
+    sat_science: "Satellites scientifiques", sat_aria: "Catégorie de satellites",
+    status_off: "désactivé", status_on: "activé",
+    loading: "chargement…", loading_tle: "chargement des TLE…",
+    places_database: "{n} lieux · base de données",
+    quakes_status: "{n} séismes · {time}",
+    aircraft_status: "{n} avions · {source} · instantané {time} ({age})",
+    sats_status: "{n} satellites · {time}",
+    radar_status: "radar {time} · RainViewer · vue plane",
+    headlines_status: "{n} titres · instantané {time} ({age})",
+    stale_suffix: " — ancien instantané, prochaine mise à jour en attente",
+    age_justnow: "à l’instant", age_min: "il y a {n} min",
+    err_globe_lib: "bibliothèque du globe inaccessible",
+    err_db: "fichier de base de données inaccessible",
+    err_usgs: "USGS inaccessible pour le moment",
+    err_flights: "instantané des vols inaccessible",
+    err_celestrak: "CelesTrak inaccessible pour le moment",
+    err_rainviewer: "RainViewer inaccessible pour le moment",
+    err_news_status: "instantané des titres inaccessible",
+    news_note: "Derniers titres mondiaux (instantané serveur {time}, {age}). GDELT met à jour son index toutes les 15 minutes ; notre serveur récupère un instantané toutes les 15 minutes. Remarque : le service cartographique (GEO) de GDELT a été arrêté par GDELT — les titres sont affichés en liste.",
+    news_note_empty: "Aucun titre dans l’instantané actuel.",
+    news_note_loading: "Chargement des derniers titres…",
+    news_unreachable: "L’instantané des titres est actuellement inaccessible. Veuillez réessayer dans quelques minutes.",
+    src_note: "Textes sources en anglais",
+    pop_close: "Fermer les détails", pop_details: "Détails du lieu",
+    open_source: "Ouvrir la page source →",
+    badge_history: "Source : Real History World Wide — non vérifié",
+    badge_usgs: "Source : USGS", badge_celestrak: "Source : CelesTrak",
+    badge_source: "Source : {source}",
+    today: "Aujourd’hui : ", quake_depth: "Profondeur", usgs_details: "Détails USGS →",
+    flight_country: "Pays", flight_alt: "Altitude", flight_speed: "Vitesse",
+    flight_heading: "Cap", aircraft_fallback: "Avion", sat_alt: "Altitude",
+    globe_aria: "Globe mondial 3D interactif",
+    flatmap_aria: "Vue plane du radar météo",
+    panel_aria: "Couches de la carte", news_aria: "Titres mondiaux",
+    clock_aria: "Heure UTC", sources_label: "Sources",
+    sources_html: "Points d’histoire — notre base de connaissances, d’après <a href=\"https://realhistoryww.com\" target=\"_blank\" rel=\"noopener\">Real History World Wide</a> (non vérifié, voir les fenêtres des points) · Vols — <a href=\"https://opensky-network.org\" target=\"_blank\" rel=\"noopener\">OpenSky Network</a> / adsb.lol (instantané serveur, mis à jour toutes les 10 min) · Satellites — <a href=\"https://celestrak.org\" target=\"_blank\" rel=\"noopener\">CelesTrak</a> · Séismes — <a href=\"https://earthquake.usgs.gov\" target=\"_blank\" rel=\"noopener\">USGS</a> · Radar — <a href=\"https://www.rainviewer.com\" target=\"_blank\" rel=\"noopener\">RainViewer</a> (vue plane — les tuiles radar n’ont pas de forme de globe) · Titres — <a href=\"https://www.gdeltproject.org\" target=\"_blank\" rel=\"noopener\">GDELT</a> (instantané serveur, mis à jour toutes les 15 min) · Globe — <a href=\"https://github.com/vasturiano/globe.gl\" target=\"_blank\" rel=\"noopener\">globe.gl</a> / Three.js, textures : NASA Blue Marble et topographie (three-globe, via jsDelivr) · Fond de carte de la vue plane © Esri, Maxar, Earthstar Geographics"
+  }
+};
+const WL_LANGS = ["sw", "de", "en", "fr"];
+function wlResolveLang(){
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q && WL_LANGS.includes(q)) return q;
+    const s = localStorage.getItem("weltlage-lang");
+    if (s && WL_LANGS.includes(s)) return s;
+  } catch (e) { /* ignore */ }
+  return "sw";
+}
+let wlLang = wlResolveLang();
+const wlListeners = [];
+function wlT(key, params){
+  let s = (I18N[wlLang] && I18N[wlLang][key]) || I18N.en[key] || key;
+  if (params) for (const k in params) s = s.split("{" + k + "}").join(String(params[k]));
+  return s;
+}
+function wlRenderShell(){
+  [["header", "shellHeaderMount"], ["nav", "shellNavMount"], ["footer", "shellFooterMount"]]
+  .forEach(([region, mountId]) => {
+    const tpl = document.querySelector('template[data-shell="' + region + '"][data-lang="' + wlLang + '"]');
+    const mount = document.getElementById(mountId);
+    if (!tpl || !mount) return;
+    mount.innerHTML = "";
+    mount.appendChild(tpl.content.cloneNode(true));
+  });
+}
+function wlRebindMenu(){
+  const tg = document.getElementById("navToggle");
+  const ov = document.getElementById("overlay");
+  if (tg) tg.onclick = function(){ if (window.toggleMenu) window.toggleMenu(); };
+  if (ov) ov.onclick = function(){ if (window.toggleMenu) window.toggleMenu(true); };
+}
+function wlSetLang(l){
+  if (!WL_LANGS.includes(l)) return;
+  const changed = l !== wlLang;
+  wlLang = l;
+  try { localStorage.setItem("weltlage-lang", l); } catch (e) { /* ignore */ }
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("lang", l);
+    history.replaceState(null, "", u);
+  } catch (e) { /* ignore */ }
+  document.documentElement.lang = l;
+  document.title = wlT("name") + " | Salomon Owona";
+  if (changed) { wlRenderShell(); wlRebindMenu(); }
+  wlListeners.forEach(f => { try { f(l); } catch (e) { /* ignore */ } });
+}
+window.WL = {
+  t: wlT,
+  setLang: wlSetLang,
+  onLang: f => wlListeners.push(f),
+  get lang(){ return wlLang; }
+};
+window.setLang = wlSetLang; /* Ziel der Shell-Sprachknöpfe (Generator-Anpassung) */
+/* Erstbefüllung vor dem Init von /radio-persist.js (defer): dessen
+   bindMenu() findet so genau eine Shell-Variante im DOM. */
+document.documentElement.lang = wlLang;
+document.title = wlT("name") + " | Salomon Owona";
+wlRenderShell();
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape"){
+    const sb = document.getElementById("sidebar");
+    if (sb && sb.classList.contains("active") && window.toggleMenu) window.toggleMenu(true);
+  }
+});
+</script>
+<script src="/radio-persist.js" defer></script>
+
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.31.0/dist/globe.gl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/satellite.js@4.1.3/dist/satellite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setStatus(id, text, isErr){
+  const el = $(id); if(!el) return;
+  el.textContent = text; el.classList.toggle("err", !!isErr);
+}
+function hhmmss(d){ return d.toISOString().slice(11,19) + " UTC"; }
+function hhmm(d){ return d.toISOString().slice(11,16) + " UTC"; }
+function ageText(epoch){
+  const mins = Math.max(0, Math.round((Date.now()/1000 - epoch) / 60));
+  if (mins < 1) return WL.t("age_justnow");
+  return WL.t("age_min", { n: mins });
+}
+
+/* ---------- layer status state (rendered via i18n) ---------- */
+const S = {
+  history: { mode: "loading" },
+  quakes: { mode: "off" },
+  flights: { mode: "off" },
+  sats: { mode: "off" },
+  radar: { mode: "off" },
+  daynight: { mode: "off" },
+  rotate: { mode: "on" },
+  news: { mode: "loading" },
+  newsPayload: null
+};
+function renderStatus(){
+  const H = S.history;
+  if (H.mode === "count") setStatus("st-history", WL.t("places_database", { n: H.n }));
+  else if (H.mode === "off") setStatus("st-history", WL.t("status_off"));
+  else if (H.mode === "error") setStatus("st-history", WL.t("err_db"), true);
+  else setStatus("st-history", WL.t("loading"));
+
+  const Q = S.quakes;
+  if (Q.mode === "count") setStatus("st-quakes", WL.t("quakes_status", { n: Q.n, time: hhmmss(Q.time) }));
+  else if (Q.mode === "error") setStatus("st-quakes", WL.t("err_usgs"), true);
+  else if (Q.mode === "loading") setStatus("st-quakes", WL.t("loading"));
+  else setStatus("st-quakes", WL.t("status_off"));
+
+  const F = S.flights;
+  if (F.mode === "count") setStatus("st-flights",
+    WL.t("aircraft_status", { n: F.n, source: F.source, time: hhmm(new Date(F.fetched_at * 1000)), age: ageText(F.fetched_at) })
+    + (F.stale ? WL.t("stale_suffix") : ""), F.stale);
+  else if (F.mode === "error") setStatus("st-flights", WL.t("err_flights"), true);
+  else if (F.mode === "loading") setStatus("st-flights", WL.t("loading"));
+  else setStatus("st-flights", WL.t("status_off"));
+
+  const SA = S.sats;
+  if (SA.mode === "count") setStatus("st-sats", WL.t("sats_status", { n: SA.n, time: hhmmss(SA.time) }));
+  else if (SA.mode === "error") setStatus("st-sats", WL.t("err_celestrak"), true);
+  else if (SA.mode === "loading") setStatus("st-sats", WL.t("loading_tle"));
+  else setStatus("st-sats", WL.t("status_off"));
+
+  const R = S.radar;
+  if (R.mode === "count") setStatus("st-radar", WL.t("radar_status", { time: R.time }));
+  else if (R.mode === "error") setStatus("st-radar", WL.t("err_rainviewer"), true);
+  else if (R.mode === "loading") setStatus("st-radar", WL.t("loading"));
+  else setStatus("st-radar", WL.t("status_off"));
+
+  setStatus("st-daynight", WL.t(S.daynight.mode === "on" ? "status_on" : "status_off"));
+  setStatus("st-rotate", WL.t(S.rotate.mode === "on" ? "status_on" : "status_off"));
+
+  const N = S.news;
+  if (N.mode === "count") setStatus("st-news",
+    WL.t("headlines_status", { n: N.n, time: hhmm(new Date(N.fetched_at * 1000)), age: ageText(N.fetched_at) })
+    + (N.stale ? WL.t("stale_suffix") : ""), N.stale);
+  else if (N.mode === "error") setStatus("st-news", WL.t("err_news_status"), true);
+  else if (N.mode === "loading") setStatus("st-news", WL.t("loading"));
+  else setStatus("st-news", WL.t("status_off"));
+}
+
+/* ---------- clock ---------- */
+setInterval(() => { $("clock").textContent = hhmmss(new Date()); }, 1000);
+$("clock").textContent = hhmmss(new Date());
+
+/* ---------- point popup card ---------- */
+function showPop(html){
+  $("popBody").innerHTML = html;
+  $("pop").classList.add("open");
+}
+$("popClose").addEventListener("click", () => $("pop").classList.remove("open"));
+
+/* ---------- globe ---------- */
+const TEX = "https://cdn.jsdelivr.net/npm/three-globe/example/img/";
+let world = null;
+const sets = { history: [], quakes: [], flights: [], sats: [] };
+function refreshPoints(){
+  if (!world) return;
+  const all = [];
+  if ($("tg-history").checked) all.push(...sets.history);
+  if ($("tg-quakes").checked) all.push(...sets.quakes);
+  if ($("tg-flights").checked) all.push(...sets.flights);
+  if ($("tg-sats").checked) all.push(...sets.sats);
+  world.pointsData(all);
+}
+function pointPopup(d){
+  if (d._type === "history"){
+    const facts = esc(d.summary || "").slice(0, 320);
+    showPop('<h3>' + esc(d.title) + '</h3>' +
+      '<div class="place">' + esc(d.place) + (d.region ? " · " + esc(d.region) : "") + '</div>' +
+      '<div class="era">' + esc(d.era || "") + (d.category ? " · " + esc(d.category) : "") + '</div>' +
+      (facts ? "<p>" + facts + (d.summary && d.summary.length > 320 ? "…" : "") + "</p>" : "") +
+      (d.modern_note ? "<p><em>" + esc(WL.t("today")) + esc(d.modern_note) + "</em></p>" : "") +
+      '<p><a href="' + esc(d.source_url) + '" target="_blank" rel="noopener">' + esc(WL.t("open_source")) + '</a></p>' +
+      '<span class="badge">' + esc(WL.t("badge_history")) + '</span>' +
+      (WL.lang !== "en" ? ' <span class="badge">' + esc(WL.t("src_note")) + '</span>' : ''));
+  } else if (d._type === "quake"){
+    showPop('<h3>M ' + esc(d.mag) + ' — ' + esc(d.place) + '</h3>' +
+      "<p>" + esc(new Date(d.time).toISOString().replace("T"," ").slice(0,19)) + " UTC<br>" +
+      esc(WL.t("quake_depth")) + ": " +
+      (d.depth != null ? Math.round(d.depth) + " km" : "—") + "</p>" +
+      '<p><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(WL.t("usgs_details")) + '</a></p>' +
+      '<span class="badge">' + esc(WL.t("badge_usgs")) + '</span>');
+  } else if (d._type === "flight"){
+    showPop('<h3>✈ ' + esc(d.callsign || d.icao || WL.t("aircraft_fallback")) + "</h3>" +
+      "<p>" + esc(WL.t("flight_country")) + ": " + esc(d.country || "—") + "<br>" +
+      esc(WL.t("flight_alt")) + ": " +
+      (d.altm != null ? Math.round(d.altm) + " m" : "—") + "<br>" +
+      esc(WL.t("flight_speed")) + ": " +
+      (d.vel != null ? Math.round(d.vel * 3.6) + " km/h" : "—") + "<br>" +
+      esc(WL.t("flight_heading")) + ": " +
+      (d.hdg != null ? Math.round(d.hdg) + "°" : "—") + "</p>" +
+      '<span class="badge">' + esc(WL.t("badge_source", { source: d.sourceLabel || "" })) + '</span>');
+  } else if (d._type === "sat"){
+    showPop('<h3>🛰 ' + esc(d.name) + "</h3><p>" + esc(WL.t("sat_alt")) + ": " + Math.round(d.altKm) + " km</p>" +
+      '<span class="badge">' + esc(WL.t("badge_celestrak")) + '</span>');
+  }
+}
+if (typeof Globe === "undefined"){
+  S.history = { mode: "error" };
+  setStatus("st-history", WL.t("err_globe_lib"), true);
+} else {
+  world = Globe()($("globe"))
+    .globeImageUrl(TEX + "earth-blue-marble.jpg")
+    .bumpImageUrl(TEX + "earth-topology.png")
+    .backgroundImageUrl(TEX + "night-sky.png")
+    .showAtmosphere(true)
+    .atmosphereColor("#3fa7ff")
+    .atmosphereAltitude(0.18)
+    .pointLat("lat").pointLng("lng")
+    .pointColor("color").pointRadius("radius").pointAltitude("alt")
+    .pointResolution(2)
+    .onPointClick(pointPopup)
+    .polygonsData([])
+    .polygonCapColor(() => "rgba(3,6,26,0.45)")
+    .polygonSideColor(() => "rgba(3,6,26,0.25)")
+    .polygonStrokeColor(() => "rgba(120,150,255,0.35)")
+    .polygonAltitude(0.006);
+  world.pointOfView({ lat: 20, lng: 12, altitude: 2.1 }, 0);
+  const ctrls = world.controls();
+  ctrls.autoRotate = true;
+  ctrls.autoRotateSpeed = 0.45;
+  ctrls.enableDamping = true;
+  /* Auto-Rotation stoppt bei der ersten Interaktion dauerhaft;
+     per Schalter (tg-rotate) wieder aktivierbar. */
+  ctrls.addEventListener("start", () => {
+    if (ctrls.autoRotate){
+      ctrls.autoRotate = false;
+      $("tg-rotate").checked = false;
+      S.rotate = { mode: "off" };
+      renderStatus();
+    }
+  });
+  const sizeGlobe = () => {
+    const w = $("mapwrap").clientWidth, h = $("mapwrap").clientHeight;
+    world.width(w).height(h);
+  };
+  sizeGlobe();
+  window.addEventListener("resize", sizeGlobe);
+}
+$("tg-rotate").addEventListener("change", e => {
+  if (world) world.controls().autoRotate = e.target.checked;
+  S.rotate = { mode: e.target.checked ? "on" : "off" };
+  renderStatus();
+});
+
+/* ---------- generous tap target for globe points ----------
+   globe.gl's own raycast needs a near pixel-exact hit on the small point
+   discs, which fails on touch screens. Instead, a tap (press + release
+   without dragging) selects the nearest visible point within 44 px. */
+if (world){
+  let tapStart = null;
+  const globeEl = $("globe");
+  globeEl.addEventListener("pointerdown", e => {
+    tapStart = { x: e.clientX, y: e.clientY, t: Date.now() };
+  });
+  globeEl.addEventListener("pointerup", e => {
+    if (!tapStart) return;
+    const dx = e.clientX - tapStart.x, dy = e.clientY - tapStart.y;
+    const dt = Date.now() - tapStart.t; tapStart = null;
+    if (dx * dx + dy * dy > 100 || dt > 600) return; // a drag, not a tap
+    const rect = globeEl.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    const tapGeo = world.toGlobeCoords(x, y);
+    if (!tapGeo) return; // tapped the space around the globe
+    const all = [];
+    if ($("tg-history").checked) all.push(...sets.history);
+    if ($("tg-quakes").checked) all.push(...sets.quakes);
+    if ($("tg-flights").checked) all.push(...sets.flights);
+    if ($("tg-sats").checked) all.push(...sets.sats);
+    let best = null, bestScore = 44; // px tolerance
+    for (const d of all){
+      // skip points on the far side of the globe (> ~8.6° from the tap)
+      const dLat = (d.lat - tapGeo.lat) * Math.PI / 180;
+      const dLng = (d.lng - tapGeo.lng) * Math.PI / 180;
+      const h = Math.sin(dLat / 2) ** 2 +
+        Math.cos(tapGeo.lat * Math.PI / 180) * Math.cos(d.lat * Math.PI / 180) *
+        Math.sin(dLng / 2) ** 2;
+      if (2 * Math.asin(Math.sqrt(h)) > 0.15) continue;
+      const c = world.getScreenCoords(d.lat, d.lng, d.alt || 0);
+      let dist = Math.hypot(c.x - x, c.y - y);
+      if (d._type === "history") dist *= 0.7; // history wins near-ties
+      if (dist < bestScore){ bestScore = dist; best = d; }
+    }
+    if (best) pointPopup(best);
+  });
+}
+
+/* ---------- layer: Black History (database) ---------- */
+let historyGeo = null;
+fetch("data/geschichte.geojson")
+  .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(gj => {
+    historyGeo = gj;
+    sets.history = gj.features.map(f => ({
+      _type: "history",
+      lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0],
+      color: "#d4a373", radius: 0.62, alt: 0.02,
+      title: f.properties.title, place: f.properties.place, region: f.properties.region,
+      era: f.properties.era, category: f.properties.category,
+      summary: f.properties.summary, modern_note: f.properties.modern_note,
+      source_url: f.properties.source_url
+    }));
+    if ($("tg-history").checked) S.history = { mode: "count", n: gj.features.length };
+    renderStatus();
+    refreshPoints();
+  })
+  .catch(() => { S.history = { mode: "error" }; renderStatus(); });
+$("tg-history").addEventListener("change", e => {
+  if (!e.target.checked) S.history = { mode: "off" };
+  else if (sets.history.length) S.history = { mode: "count", n: sets.history.length };
+  renderStatus();
+  refreshPoints();
+});
+
+/* ---------- layer: Earthquakes (USGS) ---------- */
+function loadQuakes(){
+  S.quakes = { mode: "loading" }; renderStatus();
+  fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson")
+    .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(gj => {
+      sets.quakes = (gj.features || []).map(f => ({
+        _type: "quake",
+        lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0],
+        depth: f.geometry.coordinates[2],
+        color: "#ff5d5d",
+        radius: 0.16 + Math.max(0, f.properties.mag || 0) * 0.07,
+        alt: 0.004 + Math.max(0, f.properties.mag || 0) * 0.004,
+        mag: f.properties.mag, place: f.properties.place,
+        time: f.properties.time, url: f.properties.url
+      }));
+      if ($("tg-quakes").checked) S.quakes = { mode: "count", n: sets.quakes.length, time: new Date() };
+      renderStatus();
+      refreshPoints();
+    })
+    .catch(() => { if ($("tg-quakes").checked) S.quakes = { mode: "error" }; renderStatus(); });
+}
+if (document.getElementById("tg-quakes").checked) loadQuakes();
+setInterval(() => { if ($("tg-quakes").checked) loadQuakes(); }, 5 * 60 * 1000);
+$("tg-quakes").addEventListener("change", e => {
+  if (!e.target.checked) { S.quakes = { mode: "off" }; renderStatus(); } else loadQuakes();
+  refreshPoints();
+});
+
+/* ---------- layer: Live flights (server snapshot) ---------- */
+let flightTimer = null;
+function loadFlights(){
+  fetch("data/flights.json", { cache: "no-store" })
+    .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(j => {
+      sets.flights = (j.aircraft || []).map(a => ({
+        _type: "flight", lat: a.la, lng: a.lo,
+        color: "#3fa7ff", radius: 0.15, alt: 0.012,
+        icao: a.i, callsign: a.c, country: a.o,
+        alt_m: a.a, vel: a.v, hdg: a.h, sourceLabel: j.source
+      }));
+      /* popup uses alt for altitude in metres under its own key */
+      sets.flights.forEach(f => { f.altm = f.alt_m; });
+      if ($("tg-flights").checked) S.flights = {
+        mode: "count", n: sets.flights.length, source: j.source,
+        fetched_at: j.fetched_at,
+        stale: (Date.now()/1000 - j.fetched_at) > 25 * 60
+      };
+      renderStatus();
+      refreshPoints();
+    })
+    .catch(() => { if ($("tg-flights").checked) S.flights = { mode: "error" }; renderStatus(); });
+}
+$("tg-flights").addEventListener("change", e => {
+  if (e.target.checked) {
+    S.flights = { mode: "loading" }; renderStatus();
+    loadFlights();
+    flightTimer = setInterval(loadFlights, 60 * 1000);
+  } else {
+    S.flights = { mode: "off" }; renderStatus();
+    if (flightTimer) clearInterval(flightTimer);
+  }
+  refreshPoints();
+});
+
+/* ---------- layer: Satellites (CelesTrak + satellite.js) ---------- */
+let satRecs = [], satTimer = null;
+function propagateSats(){
+  if (!satRecs.length || typeof satellite === "undefined") return;
+  const now = new Date();
+  const out = [];
+  satRecs.forEach(rec => {
+    try {
+      const pv = satellite.propagate(rec.satrec, now);
+      if (!pv || !pv.position || typeof pv.position === "boolean") return;
+      const gmst = satellite.gstime(now);
+      const geo = satellite.eciToGeodetic(pv.position, gmst);
+      const lat = satellite.degreesLat(geo.latitude);
+      const lon = satellite.degreesLong(geo.longitude);
+      if (isNaN(lat) || isNaN(lon)) return;
+      out.push({ _type: "sat", lat, lng: lon, color: "#b48cff", radius: 0.22, alt: 0.02,
+                 name: rec.name, altKm: geo.height });
+    } catch (err) { /* skip decayed objects */ }
+  });
+  sets.sats = out;
+  if ($("tg-sats").checked) S.sats = { mode: "count", n: out.length, time: new Date() };
+  renderStatus();
+  refreshPoints();
+}
+function loadSats(){
+  const group = $("satGroup").value;
+  S.sats = { mode: "loading" }; renderStatus();
+  fetch("https://celestrak.org/NORAD/elements/gp.php?GROUP=" + encodeURIComponent(group) + "&FORMAT=tle")
+    .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(txt => {
+      const lines = txt.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      satRecs = [];
+      for (let i = 0; i + 2 < lines.length + 1; i += 3) {
+        if (!lines[i+1] || !lines[i+2]) break;
+        try {
+          satRecs.push({ name: lines[i], satrec: satellite.twoline2satrec(lines[i+1], lines[i+2]) });
+        } catch (err) { /* skip malformed */ }
+      }
+      if (!satRecs.length) throw new Error("no TLE");
+      propagateSats();
+    })
+    .catch(() => { if ($("tg-sats").checked) S.sats = { mode: "error" }; renderStatus(); });
+}
+$("tg-sats").addEventListener("change", e => {
+  $("sub-sats").classList.toggle("on", e.target.checked);
+  if (e.target.checked) {
+    loadSats();
+    satTimer = setInterval(propagateSats, 4000);
+  } else {
+    S.sats = { mode: "off" }; renderStatus();
+    if (satTimer) clearInterval(satTimer);
+  }
+  refreshPoints();
+});
+$("satGroup").addEventListener("change", () => { if ($("tg-sats").checked) loadSats(); });
+
+/* ---------- layer: Day / Night (terminator as night cap on the globe) ---------- */
+function sunPos(date){
+  const rad = Math.PI / 180;
+  const jd = date.getTime() / 86400000 + 2440587.5;
+  const n = jd - 2451545.0;
+  const L = (280.460 + 0.9856474 * n) % 360;
+  const g = ((357.528 + 0.9856003 * n) % 360) * rad;
+  const lambda = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;
+  const eps = (23.439 - 0.0000004 * n) * rad;
+  const decl = Math.asin(Math.sin(eps) * Math.sin(lambda)) / rad;
+  const utcH = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
+  const subLon = -((utcH - 12) * 15); /* approx, equation of time ignored */
+  return { decl, subLon };
+}
+function nightRing(date){
+  /* polygon ring at 90 deg around the anti-solar point (= night hemisphere) */
+  const { decl, subLon } = sunPos(date);
+  const rad = Math.PI / 180;
+  let cLat = -decl, cLng = subLon + 180;
+  if (cLng > 180) cLng -= 360;
+  const phi1 = cLat * rad, lam1 = cLng * rad, d = Math.PI / 2;
+  const ring = [];
+  for (let brg = 0; brg <= 360; brg += 4){
+    const th = brg * rad;
+    const phi2 = Math.asin(Math.sin(phi1) * Math.cos(d) + Math.cos(phi1) * Math.sin(d) * Math.cos(th));
+    const lam2 = lam1 + Math.atan2(Math.sin(th) * Math.sin(d) * Math.cos(phi1),
+                                  Math.cos(d) - Math.sin(phi1) * Math.sin(phi2));
+    let lng = lam2 / rad;
+    if (lng > 180) lng -= 360; if (lng < -180) lng += 360;
+    ring.push([lng, phi2 / rad]);
+  }
+  return [ring];
+}
+function drawNight(){
+  if (!world) return;
+  world.polygonsData($("tg-daynight").checked ? nightRing(new Date()) : []);
+}
+drawNight();
+setInterval(drawNight, 60 * 1000);
+$("tg-daynight").addEventListener("change", e => {
+  S.daynight = { mode: e.target.checked ? "on" : "off" };
+  renderStatus();
+  drawNight();
+});
+
+/* ---------- layer: Weather radar (flat view — RainViewer tiles are flat) ---------- */
+let flatMap = null, radarObj = null, flatHistoryLayer = null;
+function flatHistoryPopup(f){
+  const p = f.properties || {};
+  return '<div class="pop"><h3>' + esc(p.title) + '</h3>' +
+    '<div class="place">' + esc(p.place) + '</div>' +
+    '<p><a href="' + esc(p.source_url) + '" target="_blank" rel="noopener">' + esc(WL.t("open_source")) + '</a></p>' +
+    '<span class="badge">' + esc(WL.t("badge_history")) + '</span>' +
+    (WL.lang !== "en" ? ' <span class="badge">' + esc(WL.t("src_note")) + '</span>' : '') + '</div>';
+}
+function makeFlatHistory(){
+  return L.geoJSON(historyGeo, {
+    pointToLayer: (f, latlng) => L.circleMarker(latlng, {
+      radius: 5, color: "#14100a", weight: 1, fillColor: "#d4a373", fillOpacity: .9
+    }),
+    onEachFeature: (f, layer) => layer.bindPopup(flatHistoryPopup(f))
+  });
+}
+function initFlat(){
+  if (flatMap || typeof L === "undefined") return;
+  flatMap = L.map("flatmap", { worldCopyJump: true, minZoom: 2, maxZoom: 10 }).setView([18, 8], 2);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "Esri, Maxar, Earthstar Geographics", maxZoom: 18
+  }).addTo(flatMap);
+  if (historyGeo){
+    flatHistoryLayer = makeFlatHistory().addTo(flatMap);
+  }
+}
+function loadRadar(){
+  S.radar = { mode: "loading" }; renderStatus();
+  fetch("https://api.rainviewer.com/public/weather-maps.json")
+    .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(j => {
+      const frames = (j.radar && j.radar.past) || [];
+      if (!frames.length) throw new Error("no frames");
+      const last = frames[frames.length - 1];
+      if (radarObj && flatMap) flatMap.removeLayer(radarObj);
+      radarObj = L.tileLayer(j.host + last.path + "/256/{z}/{x}/{y}/2/1_1.png", { opacity: .65, zIndex: 400 });
+      if (flatMap && $("tg-radar").checked) radarObj.addTo(flatMap);
+      if ($("tg-radar").checked) S.radar = { mode: "count", time: new Date(last.time * 1000).toISOString().slice(11,16) + " UTC" };
+      renderStatus();
+    })
+    .catch(() => { if ($("tg-radar").checked) S.radar = { mode: "error" }; renderStatus(); });
+}
+$("tg-radar").addEventListener("change", e => {
+  const on = e.target.checked;
+  $("flatwrap").style.display = on ? "" : "none";
+  $("globe").style.display = on ? "none" : "";
+  if (on) {
+    initFlat();
+    if (flatMap) setTimeout(() => flatMap.invalidateSize(), 60);
+    loadRadar();
+  } else {
+    S.radar = { mode: "off" }; renderStatus();
+  }
+});
+setInterval(() => { if ($("tg-radar").checked) loadRadar(); }, 10 * 60 * 1000);
+
+/* ---------- headlines (GDELT server snapshot) ---------- */
+function renderNews(){
+  const j = S.newsPayload;
+  const ul = $("newsList"); ul.innerHTML = "";
+  if (j){
+    (j.articles || []).forEach(a => {
+      const li = document.createElement("li");
+      const hasUrl = a.url && /^https?:\/\//i.test(a.url);
+      const link = document.createElement(hasUrl ? "a" : "span");
+      if (hasUrl){ link.href = a.url; link.target = "_blank"; link.rel = "noopener"; }
+      else link.className = "hl-static";
+      link.textContent = a.title || "(untitled)";
+      const src = document.createElement("div");
+      src.className = "src";
+      src.textContent = (a.domain || "") + (a.seendate ? " · " + a.seendate.slice(0,4) + "-" +
+        a.seendate.slice(4,6) + "-" + a.seendate.slice(6,8) : "");
+      link.appendChild(src); li.appendChild(link); ul.appendChild(li);
+    });
+  }
+  if (S.news.mode === "error") $("newsNote").textContent = WL.t("news_unreachable");
+  else if (S.news.mode === "loading") $("newsNote").textContent = WL.t("news_note_loading");
+  else if (j && (j.articles || []).length)
+    $("newsNote").textContent = WL.t("news_note", {
+      time: hhmm(new Date(j.fetched_at * 1000)), age: ageText(j.fetched_at) });
+  else if (j) $("newsNote").textContent = WL.t("news_note_empty");
+}
+function loadNews(){
+  fetch("data/headlines.json", { cache: "no-store" })
+    .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(j => {
+      S.newsPayload = j;
+      if ($("tg-news").checked) S.news = {
+        mode: "count", n: (j.articles || []).length, fetched_at: j.fetched_at,
+        stale: (Date.now()/1000 - j.fetched_at) > 35 * 60
+      };
+      renderNews();
+      renderStatus();
+    })
+    .catch(() => {
+      S.newsPayload = null;
+      if ($("tg-news").checked) S.news = { mode: "error" };
+      renderNews();
+      renderStatus();
+    });
+}
+$("news").style.display = $("tg-news").checked ? "block" : "none";
+if ($("tg-news").checked) loadNews();
+setInterval(() => { if ($("tg-news").checked) loadNews(); }, 5 * 60 * 1000);
+$("tg-news").addEventListener("change", e => {
+  $("news").style.display = e.target.checked ? "block" : "none";
+  if (e.target.checked) { S.news = { mode: "loading" }; renderStatus(); renderNews(); loadNews(); }
+  else { S.news = { mode: "off" }; renderStatus(); }
+});
+
+/* ---------- mobile panel toggle ---------- */
+$("panelToggle").addEventListener("click", () => {
+  $("panel").classList.toggle("open");
+});
+
+/* ---------- language: static texts + re-render on switch ---------- */
+const SAT_GROUPS = [
+  ["stations", "sat_stations"], ["weather", "sat_weather"], ["gps-ops", "sat_gps"],
+  ["galileo", "sat_galileo"], ["science", "sat_science"]
+];
+function applyLang(){
+  $("pageClaim").textContent = WL.t("name");
+  $("pageSub").textContent = WL.t("subtitle");
+  $("clock").setAttribute("aria-label", WL.t("clock_aria"));
+  $("globe").setAttribute("aria-label", WL.t("globe_aria"));
+  $("flatmap").setAttribute("aria-label", WL.t("flatmap_aria"));
+  $("panel").setAttribute("aria-label", WL.t("panel_aria"));
+  $("news").setAttribute("aria-label", WL.t("news_aria"));
+  $("panelTitle").textContent = WL.t("layers");
+  $("panelToggleText").textContent = WL.t("layers");
+  $("name-history").textContent = WL.t("layer_history");
+  $("name-flights").textContent = WL.t("layer_flights");
+  $("name-sats").textContent = WL.t("layer_sats");
+  $("name-quakes").textContent = WL.t("layer_quakes");
+  $("name-radar").textContent = WL.t("layer_radar");
+  $("name-daynight").textContent = WL.t("layer_daynight");
+  $("name-rotate").textContent = WL.t("layer_rotate");
+  $("name-news").textContent = WL.t("layer_news");
+  $("newsHeading").textContent = WL.t("news_heading");
+  const sel = $("satGroup");
+  const cur = sel.value || "stations";
+  sel.innerHTML = "";
+  SAT_GROUPS.forEach(([val, key]) => {
+    const o = document.createElement("option");
+    o.value = val; o.textContent = WL.t(key);
+    sel.appendChild(o);
+  });
+  sel.value = cur;
+  sel.setAttribute("aria-label", WL.t("sat_aria"));
+  $("popClose").setAttribute("aria-label", WL.t("pop_close"));
+  $("pop").setAttribute("aria-label", WL.t("pop_details"));
+  $("pop").classList.remove("open");
+  const note = $("newsSrcNote");
+  note.hidden = WL.lang === "en";
+  note.textContent = WL.lang === "en" ? "" : WL.t("src_note");
+  $("sources").innerHTML = "<strong>" + esc(WL.t("sources_label")) + ":</strong> " + WL.t("sources_html");
+  if (flatMap && flatHistoryLayer && historyGeo){
+    flatMap.removeLayer(flatHistoryLayer);
+    flatHistoryLayer = makeFlatHistory().addTo(flatMap);
+  }
+  renderStatus();
+  renderNews();
+}
+WL.onLang(applyLang);
+applyLang();
+</script>
+</body>
+</html>
