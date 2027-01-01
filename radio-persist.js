@@ -200,8 +200,28 @@
     return true;
   }
 
+  function isShopPath(pathname) {
+    return pathname === '/shop' || pathname.indexOf('/shop/') === 0;
+  }
+
   function softNavigate(url, replace) {
     if (navigating) return Promise.resolve();
+
+    // Shop pages carry their own scripts/config outside #site-root
+    // (window.SO_SHOP, /shop/shop.js, /shop/shop.css). A soft swap would
+    // silently drop them and leave a dead cart, so any navigation to or
+    // from a shop page must be a full page load.
+    var targetPath;
+    try {
+      targetPath = new URL(url, location.href).pathname;
+    } catch (e) {
+      targetPath = '';
+    }
+    if (isShopPath(targetPath) || isShopPath(location.pathname)) {
+      location.href = url;
+      return Promise.resolve();
+    }
+
     navigating = true;
     toggleMenu(true);
 
