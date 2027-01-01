@@ -26,3 +26,26 @@ Die Seiten bleiben vollständige HTML-Dateien; der Generator ist nur das
 Werkzeug, das die markierten Bereiche aus dieser Quelle speist. Wer eine
 Seite von Hand im markierten Bereich ändert, wird beim nächsten
 `build`/`check` darauf hingewiesen (die Quelle gewinnt).
+
+## Globus-Seite `weltlage/index.html` (Konzept Schritt 4)
+
+Die Globus-Seite wird aus derselben Quelle versorgt, aber anders als die
+Hauptseiten: Sie ist eine App mit Laufzeit-Sprachumschaltung (eine Datei,
+vier Oberflächen DE/EN/FR/SW). Der Generator setzt je Bereich und Sprache
+eine `<template>`-Vorlage in die Seite ein (Marker `<!-- shell:nav:de -->`);
+die Seite klont beim Laden die Vorlage der aktiven Sprache in ihre
+Halterungen (nur eine Variante im DOM, IDs bleiben eindeutig). Beim
+Einsetzen passt der Generator die Bausteine an (`adapt_for_weltlage`):
+
+* Logo- und Anker-Links zeigen auf die Startseite der Sprache
+  (`#about` → `/de#about`, bei SW `/#about`),
+* der Sprachumschalter ruft `setLang('<lang>')` der Seite (nur Oberfläche,
+  kein Seitenwechsel); die Auswahl wird gemerkt (`localStorage`),
+  `?lang=` aus den Nav-Links der Hauptseiten hat Vorrang,
+* der Nav-Eintrag der Globus-Seite trägt in der Quelle `?lang=<lang>`.
+
+Die Oberflächen-Texte der App stehen als Textsatz je Sprache in der Seite
+selbst (`I18N`); die Daten-Inhalte (Datenbank-Fakten, GDELT-Schlagzeilen)
+bleiben Englisch und sind ehrlich gekennzeichnet („Quelltexte auf
+Englisch" u. a.). Die Design-Tokens kommen wie bei den Hauptseiten aus
+`tokens.css` (eigene Marker-Einrückung der Seite).
