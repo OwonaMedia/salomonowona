@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Musik &amp; Beats | Shop | Salomon Owona</title>
     <meta name="description" content="Afrikanische Rhythmen, Trap, Produktion mit MC-707 und MPC.">
+    <meta name="so-page" content="kategorie-musik-beats">
     <link rel="canonical" href="https://salomonowona.com/shop/kategorie/musik-beats">
     <meta name="robots" content="index,follow">
     <meta property="og:type" content="website">
@@ -644,15 +645,22 @@
         </nav>
     </div>
     <main>
+        <div class="shop-langbar" role="group" aria-label="Sprache">
+            <span data-i18n="ui.lang_label">Sprache</span>
+            <button type="button" class="lang-btn" data-setlang="sw">SW</button>
+            <button type="button" class="lang-btn" data-setlang="de">DE</button>
+            <button type="button" class="lang-btn" data-setlang="en">EN</button>
+            <button type="button" class="lang-btn" data-setlang="fr">FR</button>
+        </div>
         <section>
             <div class="container-shifted">
                 
-                <p class="shop-crumbs"><a href="/de">Start</a> · <a href="/shop/">Shop</a> · Musik &amp; Beats</p>
-                <h1>Musik &amp; Beats</h1>
-                <p class="bio-text">Afrikanische Rhythmen, Trap, Produktion mit MC-707 und MPC.</p>
-                <nav class="shop-cats" aria-label="Kategorien"><a href="/shop/">Alle</a><a href="/shop/kategorie/herkunft-migration">Herkunft</a><a href="/shop/kategorie/musik-beats" aria-current="page">Musik</a><a href="/shop/kategorie/liebe-familie">Liebe</a><a href="/shop/kategorie/e-commerce">E-Commerce</a><a href="/shop/kategorie/krypto">Krypto</a><a href="/shop/kategorie/vibe-coding">Vibe Coding</a><a href="/shop/kategorie/geschichte-rassismus">Geschichte</a><a href="/shop/kategorie/afro-mythologie">Mythologie</a></nav>
+                <p class="shop-crumbs"><a href="/de" data-i18n-href="home" data-i18n="ui.home_crumb">Start</a> · <a href="/shop/" data-i18n="ui.shop">Shop</a> · <span data-i18n="cat.musik-beats.name">Musik &amp; Beats</span></p>
+                <h1 data-i18n="cat.musik-beats.name">Musik &amp; Beats</h1>
+                <p class="bio-text" data-i18n="cat.musik-beats.desc">Afrikanische Rhythmen, Trap, Produktion mit MC-707 und MPC.</p>
+                <nav class="shop-cats" aria-label="Kategorien" data-i18n-aria="ui.categories_label"><a href="/shop/" data-i18n="ui.all">Alle</a><a href="/shop/kategorie/herkunft-migration" data-i18n="cat.herkunft-migration.short">Herkunft</a><a href="/shop/kategorie/musik-beats" aria-current="page" data-i18n="cat.musik-beats.short">Musik</a><a href="/shop/kategorie/liebe-familie" data-i18n="cat.liebe-familie.short">Liebe</a><a href="/shop/kategorie/e-commerce" data-i18n="cat.e-commerce.short">E-Commerce</a><a href="/shop/kategorie/krypto" data-i18n="cat.krypto.short">Krypto</a><a href="/shop/kategorie/vibe-coding" data-i18n="cat.vibe-coding.short">Vibe Coding</a><a href="/shop/kategorie/geschichte-rassismus" data-i18n="cat.geschichte-rassismus.short">Geschichte</a><a href="/shop/kategorie/afro-mythologie" data-i18n="cat.afro-mythologie.short">Mythologie</a></nav>
                 <div class="values-box">
-                    <p>In <strong>Musik &amp; Beats</strong> sind noch keine eigenen Titel im Katalog. Weitere Bücher sind in Vorbereitung und erscheinen hier, sobald eine lektorierte deutsche Fassung vorliegt.</p>
+                    <p data-i18n-html="catempty.musik-beats">In <strong>Musik &amp; Beats</strong> sind noch keine eigenen Titel im Katalog. Weitere Bücher sind in Vorbereitung und erscheinen hier, sobald eine lektorierte deutsche Fassung vorliegt.</p>
                 </div>
                 
             </div>
@@ -697,8 +705,256 @@
         </div>
     </footer>
 </div>
+<template data-shell="header" data-lang="en">
+    <header>
+        <div class="nav-inner">
+            <a href="/en#home" class="logo">Salomon Owona</a>
+
+            <div class="audio-controls">
+                <button type="button" class="play-btn" onclick="toggleArchiveRadio()" id="playIcon" aria-label="Play Salomon Radio" aria-pressed="false" data-label-play="Play Salomon Radio" data-label-pause="Pause Salomon Radio">▶</button>
+                <div class="track-info" id="trackName">Salomon Radio</div>
+            </div>
+            <button type="button" class="hamburger" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar" data-label-open="Open menu" data-label-close="Close menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+</template>
+<template data-shell="nav" data-lang="en">
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" onclick="document.getElementById('navToggle').click()" aria-label="Close menu">&times;</button>
+        <nav class="sidebar-nav">
+            <a href="/en#home">Home</a>
+            <a href="/en#about">About me</a>
+            <a href="/en#doing">What I do</a>
+                    <a href="/en#values">Values</a>
+                    <a href="/en#projects">Projects</a>
+                    <a href="/en#buecher">Books</a>
+                    <a href="/en#contact">Contact</a>
+            <a href="/shop/?lang=en" aria-current="page">Shop</a>
+            <a href="/weltlage/?lang=en">The deeper you dig …</a>
+            <a href="/shop/warenkorb">Cart (<span data-cart-count>0</span>)</a>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn" onclick="switchLanguage('sw')" aria-label="SW">SW</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('de')" aria-label="DE">DE</button>
+                <button type="button" class="lang-btn active" onclick="switchLanguage('en')" aria-label="EN" aria-current="true">EN</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('fr')" aria-label="FR">FR</button>
+            </div>
+            </nav>
+        </div>
+</template>
+<template data-shell="footer" data-lang="en">
+    <footer>
+        <div class="container-shifted">
+            <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
+                <!-- Patreon Widget -->
+                <div class="patreon-widget">
+                    <iframe src="https://patreon.com/SalomonO" frameborder="0" width="100%" height="200" style="border-radius: 8px;"></iframe>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="social-icons">
+                    <a href="https://www.tiktok.com/@salomon.rocks" class="social-icon tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
+                        <span class="social-text">📱</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/19bWcdUGQK/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <span class="social-text">📘</span>
+                    </a>
+                    <a href="https://www.instagram.com/salomon.rocks/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <span class="social-text">📷</span>
+                    </a>
+                    <a href="https://www.youtube.com/@salomonowona" class="social-icon youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
+                        <span class="social-text">📺</span>
+                    </a>
+                    <a href="https://www.amazon.de/s?i=stripbooks&rh=p_27%3ASalomon%2BOwona&s=relevancerank&text=Salomon+Owona&ref=dp_byline_sr_book_1" class="social-icon amazon" target="_blank" rel="noopener noreferrer" title="E-Books">
+                        <span class="social-text">📦</span>
+                    </a>
+                </div>
+
+                <nav class="legal-links" aria-label="Legal" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1rem;font-size:0.9rem;">
+                    <a href="/shop/?lang=en" style="color:var(--accent);">Shop</a>
+                    <a href="/en/legal-notice" style="color:var(--accent);">Legal notice</a>
+                    <a href="/en/privacy" style="color:var(--accent);">Privacy</a>
+                
+                    <a href="/shop/agb" style="color:var(--accent);">Terms and Conditions</a>
+                    <a href="/shop/widerruf" style="color:var(--accent);">Withdrawal</a>
+                </nav>
+                <p>&copy; 1981-2026 Salomon Firmin Owona. Between Worlds.</p>
+            </div>
+        </div>
+    </footer>
+</template>
+<template data-shell="header" data-lang="fr">
+    <header>
+        <div class="nav-inner">
+            <a href="/fr#home" class="logo">Salomon Owona</a>
+
+            <div class="audio-controls">
+                <button type="button" class="play-btn" onclick="toggleArchiveRadio()" id="playIcon" aria-label="Lire Salomon Radio" aria-pressed="false" data-label-play="Lire Salomon Radio" data-label-pause="Mettre Salomon Radio en pause">▶</button>
+                <div class="track-info" id="trackName">Salomon Radio</div>
+            </div>
+            <button type="button" class="hamburger" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar" data-label-open="Ouvrir le menu" data-label-close="Fermer le menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+</template>
+<template data-shell="nav" data-lang="fr">
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" onclick="document.getElementById('navToggle').click()" aria-label="Fermer le menu">&times;</button>
+        <nav class="sidebar-nav">
+            <a href="/fr#home">Home</a>
+            <a href="/fr#about">À propos de moi</a>
+                    <a href="/fr#doing">Ce que je fais</a>
+                    <a href="/fr#values">Valeurs</a>
+                    <a href="/fr#projects">Projets</a>
+                    <a href="/fr#buecher">Livres</a>
+                    <a href="/fr#contact">Contact</a>
+            <a href="/shop/?lang=fr" aria-current="page">Boutique</a>
+            <a href="/weltlage/?lang=fr">Plus tu creuses …</a>
+            <a href="/shop/warenkorb">Panier (<span data-cart-count>0</span>)</a>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn" onclick="switchLanguage('sw')" aria-label="SW">SW</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('de')" aria-label="DE">DE</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('en')" aria-label="EN">EN</button>
+                <button type="button" class="lang-btn active" onclick="switchLanguage('fr')" aria-label="FR" aria-current="true">FR</button>
+            </div>
+            </nav>
+        </div>
+</template>
+<template data-shell="footer" data-lang="fr">
+    <footer>
+        <div class="container-shifted">
+            <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
+                <!-- Patreon Widget -->
+                <div class="patreon-widget">
+                    <iframe src="https://patreon.com/SalomonO" frameborder="0" width="100%" height="200" style="border-radius: 8px;"></iframe>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="social-icons">
+                    <a href="https://www.tiktok.com/@salomon.rocks" class="social-icon tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
+                        <span class="social-text">📱</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/19bWcdUGQK/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <span class="social-text">📘</span>
+                    </a>
+                    <a href="https://www.instagram.com/salomon.rocks/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <span class="social-text">📷</span>
+                    </a>
+                    <a href="https://www.youtube.com/@salomonowona" class="social-icon youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
+                        <span class="social-text">📺</span>
+                    </a>
+                    <a href="https://www.amazon.de/s?i=stripbooks&rh=p_27%3ASalomon%2BOwona&s=relevancerank&text=Salomon+Owona&ref=dp_byline_sr_book_1" class="social-icon amazon" target="_blank" rel="noopener noreferrer" title="E-Books">
+                        <span class="social-text">📦</span>
+                    </a>
+                </div>
+
+                <nav class="legal-links" aria-label="Mentions légales" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1rem;font-size:0.9rem;">
+                    <a href="/shop/?lang=fr" style="color:var(--accent);">Boutique</a>
+                    <a href="/fr/mentions-legales" style="color:var(--accent);">Mentions légales</a>
+                    <a href="/fr/confidentialite" style="color:var(--accent);">Confidentialité</a>
+                
+                    <a href="/shop/agb" style="color:var(--accent);">Conditions générales</a>
+                    <a href="/shop/widerruf" style="color:var(--accent);">Rétractation</a>
+                </nav>
+                <p>&copy; 1981-2026 Salomon Firmin Owona. Entre deux mondes.</p>
+            </div>
+        </div>
+    </footer>
+</template>
+<template data-shell="header" data-lang="sw">
+    <header>
+        <div class="nav-inner">
+            <a href="/#home" class="logo">Salomon Owona</a>
+
+            <div class="audio-controls">
+                <button type="button" class="play-btn" onclick="toggleArchiveRadio()" id="playIcon" aria-label="Cheza Salomon Radio" aria-pressed="false" data-label-play="Cheza Salomon Radio" data-label-pause="Simamisha Salomon Radio">▶</button>
+                <div class="track-info" id="trackName">Salomon Radio</div>
+            </div>
+            <button type="button" class="hamburger" id="navToggle" aria-label="Fungua menyu" aria-expanded="false" aria-controls="sidebar" data-label-open="Fungua menyu" data-label-close="Funga menyu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+</template>
+<template data-shell="nav" data-lang="sw">
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <button type="button" class="sidebar-close" onclick="document.getElementById('navToggle').click()" aria-label="Funga menyu">&times;</button>
+        <nav class="sidebar-nav">
+            <a href="/#home">Home</a>
+            <a href="/#about">Kuhusu mimi</a>
+            <a href="/#doing">Nafanya nini</a>
+            <a href="/#values">Maadili</a>
+            <a href="/#projects">Miradi</a>
+            <a href="/#buecher">Vitabu</a>
+            <a href="/#contact">Mawasiliano</a>
+            <a href="/shop/?lang=sw" aria-current="page">Duka</a>
+            <a href="/weltlage/?lang=sw">Unapozidi kuchimba …</a>
+            <a href="/shop/warenkorb">Kikapu (<span data-cart-count>0</span>)</a>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn active" onclick="switchLanguage('sw')" aria-label="SW" aria-current="true">SW</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('de')" aria-label="DE">DE</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('en')" aria-label="EN">EN</button>
+                <button type="button" class="lang-btn" onclick="switchLanguage('fr')" aria-label="FR">FR</button>
+            </div>
+        </nav>
+    </div>
+</template>
+<template data-shell="footer" data-lang="sw">
+    <footer>
+        <div class="container-shifted">
+            <div style="display: flex; flex-direction: column; gap: 2rem; align-items: center;">
+                <!-- Patreon Widget -->
+                <div class="patreon-widget">
+                    <iframe src="https://patreon.com/SalomonO" frameborder="0" width="100%" height="200" style="border-radius: 8px;"></iframe>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="social-icons">
+                    <a href="https://www.tiktok.com/@salomon.rocks" class="social-icon tiktok" target="_blank" rel="noopener noreferrer" title="TikTok">
+                        <span class="social-text">📱</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/19bWcdUGQK/" class="social-icon facebook" target="_blank" rel="noopener noreferrer" title="Facebook">
+                        <span class="social-text">📘</span>
+                    </a>
+                    <a href="https://www.instagram.com/salomon.rocks/" class="social-icon instagram" target="_blank" rel="noopener noreferrer" title="Instagram">
+                        <span class="social-text">📷</span>
+                    </a>
+                    <a href="https://www.youtube.com/@salomonowona" class="social-icon youtube" target="_blank" rel="noopener noreferrer" title="YouTube">
+                        <span class="social-text">📺</span>
+                    </a>
+                    <a href="https://www.amazon.de/s?i=stripbooks&rh=p_27%3ASalomon%2BOwona&s=relevancerank&text=Salomon+Owona&ref=dp_byline_sr_book_1" class="social-icon amazon" target="_blank" rel="noopener noreferrer" title="E-Books">
+                        <span class="social-text">📦</span>
+                    </a>
+                </div>
+
+                <nav class="legal-links" aria-label="Kisheria" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1rem;font-size:0.9rem;">
+                    <a href="/shop/?lang=sw" style="color:var(--accent);">Duka</a>
+                    <a href="/ilani-kisheria" style="color:var(--accent);">Ilani</a>
+                    <a href="/faragha" style="color:var(--accent);">Faragha</a>
+                
+                    <a href="/shop/agb" style="color:var(--accent);">Masharti</a>
+                    <a href="/shop/widerruf" style="color:var(--accent);">Kujitoa</a>
+                </nav>
+                <p>&copy; 1981-2026 Salomon Firmin Owona. Kati ya Ulimwengu Mbili.</p>
+            </div>
+        </div>
+    </footer>
+</template>
     <audio id="liveRadioPlayer" preload="none" playsinline style="display: none;"></audio>
     <script src="/radio-persist.js" defer></script>
+    <script src="/shop/i18n.js" defer></script>
+    <script src="/shop/lang.js" defer></script>
     <script src="/shop/shop.js" defer></script>
 <script>window.goatcounter={path:function(){return "/"+location.hostname.replace("www.","")+location.pathname}}</script><script data-goatcounter="https://stats.owona.de/count" async src="https://stats.owona.de/count.js"></script>
 </body>

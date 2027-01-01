@@ -1,0 +1,568 @@
+{
+ "ui": {
+  "ui.all": {
+   "de": "Alle",
+   "en": "All",
+   "fr": "Tous",
+   "sw": "Yote"
+  },
+  "ui.categories_label": {
+   "de": "Kategorien",
+   "en": "Categories",
+   "fr": "Catégories",
+   "sw": "Kategoria"
+  },
+  "ui.to_book": {
+   "de": "Zum Buch →",
+   "en": "View book →",
+   "fr": "Voir le livre →",
+   "sw": "Kwa kitabu →"
+  },
+  "ui.at_amazon": {
+   "de": "Bei Amazon",
+   "en": "At Amazon",
+   "fr": "Sur Amazon",
+   "sw": "Kwenye Amazon"
+  },
+  "ui.cover_alt": {
+   "de": "Cover: ",
+   "en": "Cover: ",
+   "fr": "Couverture : ",
+   "sw": "Jalada: "
+  },
+  "ui.home_crumb": {
+   "de": "Start",
+   "en": "Home",
+   "fr": "Accueil",
+   "sw": "Mwanzo"
+  },
+  "ui.shop": {
+   "de": "Shop",
+   "en": "Shop",
+   "fr": "Boutique",
+   "sw": "Duka"
+  },
+  "ui.lang_label": {
+   "de": "Sprache",
+   "en": "Language",
+   "fr": "Langue",
+   "sw": "Lugha"
+  },
+  "ui.nav_cart": {
+   "de": "Warenkorb",
+   "en": "Cart",
+   "fr": "Panier",
+   "sw": "Kikapu"
+  },
+  "ui.legal_agb": {
+   "de": "AGB",
+   "en": "Terms and Conditions",
+   "fr": "Conditions générales",
+   "sw": "Masharti"
+  },
+  "ui.legal_widerruf": {
+   "de": "Widerruf",
+   "en": "Withdrawal",
+   "fr": "Rétractation",
+   "sw": "Kujitoa"
+  },
+  "ui.index_desc": {
+   "de": "E-Books von Salomon Owona: Herkunft, Musik, Liebe, E-Commerce, Krypto, Vibe Coding, Geschichte und Afro-Mythologie. Zahlung per Karte (EUR) oder Mobile Money (XAF) – Verkauf startet nach Freigabe.",
+   "en": "E-books by Salomon Owona: origins, music, love, e-commerce, crypto, vibe coding, history and Afro mythology. Payment by card (EUR) or Mobile Money (XAF).",
+   "fr": "E-books de Salomon Owona : origines, musique, amour, e-commerce, crypto, vibe coding, histoire et mythologie afro. Paiement par carte (EUR) ou Mobile Money (XAF).",
+   "sw": "Vitabu vya kielektroniki vya Salomon Owona: asili, muziki, upendo, biashara mtandaoni, kripto, vibe coding, historia na hadithi za Kiafrika. Malipo kwa kadi (EUR) au Mobile Money (XAF)."
+  },
+  "ui.index_intro": {
+   "de": "E-Books von Salomon Owona. Nur Deutsch, nur wo eine geprüfte Datei vorliegt. Digitale Lieferungen per E-Mail, Zahlung wie im Shop von Owona Media: Karte über Stripe in Euro oder MTN/Orange Money über NotchPay in CFA-Franc.",
+   "en": "E-books by Salomon Owona. The books themselves are in German (one title in English); this shop speaks your language, the files stay as published. Digital delivery by e-mail, payment as in the Owona Media shop: card via Stripe in euros or MTN/Orange Money via NotchPay in CFA francs.",
+   "fr": "E-books de Salomon Owona. Les livres eux-mêmes sont en allemand (un titre en anglais) ; cette boutique parle votre langue, les fichiers restent tels que publiés. Livraison numérique par e-mail, paiement comme dans la boutique Owona Media : carte via Stripe en euros ou MTN/Orange Money via NotchPay en francs CFA.",
+   "sw": "Vitabu vya kielektroniki vya Salomon Owona. Vitabu vyenyewe viko kwa Kijerumani (kitabu kimoja kwa Kiingereza); duka hili linazungumza lugha yako, faili zinabaki kama zilivyochapishwa. Uwasilishaji wa kidijitali kwa barua pepe, malipo kama katika duka la Owona Media: kadi kupitia Stripe kwa euro au MTN/Orange Money kupitia NotchPay kwa faranga za CFA."
+  },
+  "ui.ai_own": {
+   "de": "Alle eigenen Titel: Mit Hilfe von KI erstellt.",
+   "en": "All own titles: created with the help of AI.",
+   "fr": "Tous les titres maison : créés avec l'aide de l'IA.",
+   "sw": "Vitabu vyote vya mwandishi: vimeundwa kwa msaada wa AI."
+  },
+  "ui.ai_badge": {
+   "de": "Mit Hilfe von KI erstellt",
+   "en": "Created with the help of AI",
+   "fr": "Créé avec l'aide de l'IA",
+   "sw": "Imeundwa kwa msaada wa AI"
+  },
+  "ui.categories_h2": {
+   "de": "Kategorien",
+   "en": "Categories",
+   "fr": "Catégories",
+   "sw": "Kategoria"
+  },
+  "ui.more_in_prep": {
+   "de": "Weitere Titel in Vorbereitung",
+   "en": "More titles in preparation",
+   "fr": "D'autres titres en préparation",
+   "sw": "Vitabu zaidi vinatayarishwa"
+  },
+  "ui.to_category": {
+   "de": "Zur Kategorie →",
+   "en": "To the category →",
+   "fr": "Vers la catégorie →",
+   "sw": "Kwa kategoria →"
+  },
+  "ui.own_titles": {
+   "de": "Eigene Titel",
+   "en": "Own titles",
+   "fr": "Titres maison",
+   "sw": "Vitabu vya mwandishi"
+  },
+  "ui.amazon_h2": {
+   "de": "Afro-Mythologie bei Amazon",
+   "en": "Afro Mythology at Amazon",
+   "fr": "Mythologie afro sur Amazon",
+   "sw": "Hadithi za Kiafrika kwenye Amazon"
+  },
+  "ui.amazon_note": {
+   "de": "Diese Titel haben keine eigene Shop-Datei; der Kauf erfolgt über Amazon.",
+   "en": "These titles have no shop file of their own; purchase is via Amazon.",
+   "fr": "Ces titres n'ont pas de fichier propre à la boutique ; l'achat se fait via Amazon.",
+   "sw": "Vitabu hivi havina faili yake dukani; ununuzi unafanywa kupitia Amazon."
+  },
+  "ui.cat_empty": {
+   "de": "In <strong>{name}</strong> sind noch keine eigenen Titel im Katalog. Weitere Bücher sind in Vorbereitung und erscheinen hier, sobald eine lektorierte deutsche Fassung vorliegt.",
+   "en": "There are no own titles in the catalogue yet in <strong>{name}</strong>. More books are in preparation and will appear here as soon as an edited German edition is available.",
+   "fr": "Il n'y a pas encore de titres maison au catalogue dans <strong>{name}</strong>. D'autres livres sont en préparation et paraîtront ici dès qu'une version allemande relue sera disponible.",
+   "sw": "Hakuna vitabu vya mwandishi bado kwenye orodha katika <strong>{name}</strong>. Vitabu zaidi vinatayarishwa na vitaonekana hapa mara tu toleo la Kijerumani lililohaririwa litakapopatikana."
+  },
+  "ui.afro_extra": {
+   "de": "Vier Mythologie-Titel sind über Amazon erhältlich: Horus, Ra, Eshus Algorithmus und Ala. Weitere Bücher auf der <a href=\"https://www.amazon.de/s?i=stripbooks&amp;rh=p_27%3ASalomon%2BOwona\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: var(--accent);\">Autorenseite bei Amazon</a>.",
+   "en": "Four mythology titles are available via Amazon: Horus, Ra, Eshus Algorithmus and Ala. More books on the <a href=\"https://www.amazon.de/s?i=stripbooks&amp;rh=p_27%3ASalomon%2BOwona\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: var(--accent);\">author's page at Amazon</a>.",
+   "fr": "Quatre titres de mythologie sont disponibles via Amazon : Horus, Ra, Eshus Algorithmus et Ala. D'autres livres sur la <a href=\"https://www.amazon.de/s?i=stripbooks&amp;rh=p_27%3ASalomon%2BOwona\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: var(--accent);\">page auteur chez Amazon</a>.",
+   "sw": "Vitabu vinne vya hadithi vinapatikana kupitia Amazon: Horus, Ra, Eshus Algorithmus na Ala. Vitabu zaidi kwenye <a href=\"https://www.amazon.de/s?i=stripbooks&amp;rh=p_27%3ASalomon%2BOwona\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: var(--accent);\">ukurasa wa mwandishi Amazon</a>."
+  },
+  "ui.add_to_cart": {
+   "de": "In den Warenkorb",
+   "en": "Add to cart",
+   "fr": "Ajouter au panier",
+   "sw": "Weka kwenye kikapu"
+  },
+  "ui.in_cart": {
+   "de": "Im Warenkorb",
+   "en": "In the cart",
+   "fr": "Dans le panier",
+   "sw": "Kwenye kikapu"
+  },
+  "ui.go_to_cart": {
+   "de": "Zum Warenkorb",
+   "en": "Go to cart",
+   "fr": "Aller au panier",
+   "sw": "Kwenda kwenye kikapu"
+  },
+  "ui.view_on_amazon": {
+   "de": "Bei Amazon ansehen",
+   "en": "View on Amazon",
+   "fr": "Voir sur Amazon",
+   "sw": "Tazama kwenye Amazon"
+  },
+  "ui.amazon_price_note": {
+   "de": "Preis und Lieferung bei Amazon.",
+   "en": "Price and delivery at Amazon.",
+   "fr": "Prix et livraison chez Amazon.",
+   "sw": "Bei na uwasilishaji kwenye Amazon."
+  },
+  "ui.not_buyable": {
+   "de": "Derzeit nicht kaufbar",
+   "en": "Not available for purchase at the moment",
+   "fr": "Non disponible à l'achat pour le moment",
+   "sw": "Hakinunuliki kwa sasa"
+  },
+  "ui.coming_soon": {
+   "de": "Coming soon",
+   "en": "Coming soon",
+   "fr": "Bientôt disponible",
+   "sw": "Kinakuja hivi karibuni"
+  },
+  "ui.about_book": {
+   "de": "Über dieses Buch",
+   "en": "About this book",
+   "fr": "À propos de ce livre",
+   "sw": "Kuhusu kitabu hiki"
+  },
+  "ui.contents": {
+   "de": "Inhalt",
+   "en": "Contents",
+   "fr": "Sommaire",
+   "sw": "Yaliyomo"
+  },
+  "ui.testmode_note": {
+   "de": "Im Testmodus wird nichts berechnet.",
+   "en": "In test mode, nothing is charged.",
+   "fr": "En mode test, rien n'est facturé.",
+   "sw": "Katika hali ya majaribio, hakuna malipo yanayotozwa."
+  },
+  "ui.cart": {
+   "de": "Warenkorb",
+   "en": "Cart",
+   "fr": "Panier",
+   "sw": "Kikapu"
+  },
+  "ui.cart_desc": {
+   "de": "Warenkorb im Shop von Salomon Owona.",
+   "en": "Cart in Salomon Owona's shop.",
+   "fr": "Panier dans la boutique de Salomon Owona.",
+   "sw": "Kikapu katika duka la Salomon Owona."
+  },
+  "ui.checkout": {
+   "de": "Kasse",
+   "en": "Checkout",
+   "fr": "Caisse",
+   "sw": "Malipo"
+  },
+  "ui.checkout_desc_live": {
+   "de": "Kasse im Shop von Salomon Owona. Zahlung mit Stripe (Euro) oder NotchPay (XAF).",
+   "en": "Checkout in Salomon Owona's shop. Payment with Stripe (euros) or NotchPay (XAF).",
+   "fr": "Caisse dans la boutique de Salomon Owona. Paiement avec Stripe (euros) ou NotchPay (XAF).",
+   "sw": "Malipo katika duka la Salomon Owona. Malipo kwa Stripe (euro) au NotchPay (XAF)."
+  },
+  "ui.checkout_desc_test": {
+   "de": "Kasse im Shop von Salomon Owona. Testmodus: keine echte Zahlung.",
+   "en": "Checkout in Salomon Owona's shop. Test mode: no real payment.",
+   "fr": "Caisse dans la boutique de Salomon Owona. Mode test : aucun paiement réel.",
+   "sw": "Malipo katika duka la Salomon Owona. Hali ya majaribio: hakuna malipo halisi."
+  },
+  "ui.pay_intro_live": {
+   "de": "Zahlung: Karte über Stripe in Euro oder MTN Mobile Money / Orange Money über NotchPay in CFA-Franc (XAF).",
+   "en": "Payment: card via Stripe in euros, or MTN Mobile Money / Orange Money via NotchPay in CFA francs (XAF).",
+   "fr": "Paiement : carte via Stripe en euros, ou MTN Mobile Money / Orange Money via NotchPay en francs CFA (XAF).",
+   "sw": "Malipo: kadi kupitia Stripe kwa euro, au MTN Mobile Money / Orange Money kupitia NotchPay kwa faranga za CFA (XAF)."
+  },
+  "ui.pay_intro_test": {
+   "de": "Zahlung wie im Shop von Owona Media: Karte über Stripe in Euro oder MTN Mobile Money / Orange Money über NotchPay in CFA-Franc (XAF). Im Testmodus wird der Ablauf nur simuliert.",
+   "en": "Payment as in the Owona Media shop: card via Stripe in euros, or MTN Mobile Money / Orange Money via NotchPay in CFA francs (XAF). In test mode, the process is only simulated.",
+   "fr": "Paiement comme dans la boutique Owona Media : carte via Stripe en euros, ou MTN Mobile Money / Orange Money via NotchPay en francs CFA (XAF). En mode test, le processus est seulement simulé.",
+   "sw": "Malipo kama katika duka la Owona Media: kadi kupitia Stripe kwa euro, au MTN Mobile Money / Orange Money kupitia NotchPay kwa faranga za CFA (XAF). Katika hali ya majaribio, mchakato unaigwa tu."
+  },
+  "ui.first_name": {
+   "de": "Vorname",
+   "en": "First name",
+   "fr": "Prénom",
+   "sw": "Jina la kwanza"
+  },
+  "ui.last_name": {
+   "de": "Nachname",
+   "en": "Last name",
+   "fr": "Nom",
+   "sw": "Jina la ukoo"
+  },
+  "ui.email_label": {
+   "de": "E-Mail (für den Download-Link)",
+   "en": "E-mail (for the download link)",
+   "fr": "E-mail (pour le lien de téléchargement)",
+   "sw": "Barua pepe (kwa kiungo cha kupakua)"
+  },
+  "ui.phone_label": {
+   "de": "Telefon (nötig für Mobile Money)",
+   "en": "Phone (required for Mobile Money)",
+   "fr": "Téléphone (nécessaire pour Mobile Money)",
+   "sw": "Simu (inahitajika kwa Mobile Money)"
+  },
+  "ui.pay_legend": {
+   "de": "Zahlungsart",
+   "en": "Payment method",
+   "fr": "Mode de paiement",
+   "sw": "Njia ya malipo"
+  },
+  "ui.pay_card": {
+   "de": "Karte über Stripe (Euro)",
+   "en": "Card via Stripe (euros)",
+   "fr": "Carte via Stripe (euros)",
+   "sw": "Kadi kupitia Stripe (euro)"
+  },
+  "ui.pay_momo": {
+   "de": "MTN / Orange Money über NotchPay (XAF)",
+   "en": "MTN / Orange Money via NotchPay (XAF)",
+   "fr": "MTN / Orange Money via NotchPay (XAF)",
+   "sw": "MTN / Orange Money kupitia NotchPay (XAF)"
+  },
+  "ui.channel_label": {
+   "de": "Netzwerk",
+   "en": "Network",
+   "fr": "Réseau",
+   "sw": "Mtandao"
+  },
+  "ui.channel_any": {
+   "de": "MTN oder Orange",
+   "en": "MTN or Orange",
+   "fr": "MTN ou Orange",
+   "sw": "MTN au Orange"
+  },
+  "ui.chk_agb_html": {
+   "de": "Ich habe die <a href=\"/shop/agb\" target=\"_blank\">AGB</a> gelesen und erkenne sie an.",
+   "en": "I have read the <a href=\"/shop/agb\" target=\"_blank\">Terms and Conditions</a> and accept them.",
+   "fr": "J'ai lu les <a href=\"/shop/agb\" target=\"_blank\">conditions générales</a> et je les accepte.",
+   "sw": "Nimesoma <a href=\"/shop/agb\" target=\"_blank\">Masharti</a> na ninayakubali."
+  },
+  "ui.chk_agb_draft_suffix": {
+   "de": " (Entwurf)",
+   "en": " (draft)",
+   "fr": " (projet)",
+   "sw": " (rasimu)"
+  },
+  "ui.chk_privacy_html": {
+   "de": "Ich habe die <a href=\"/datenschutz\" target=\"_blank\">Datenschutzhinweise</a> gelesen.",
+   "en": "I have read the <a href=\"/en/privacy\" target=\"_blank\">privacy notice</a>.",
+   "fr": "J'ai lu la <a href=\"/fr/confidentialite\" target=\"_blank\">notice de protection des données</a>.",
+   "sw": "Nimesoma <a href=\"/faragha\" target=\"_blank\">taarifa ya faragha</a>."
+  },
+  "ui.chk_widerruf_html": {
+   "de": "Ich stimme zu, dass mit der Erfüllung (Bereitstellung des E-Books) vor Ablauf der Widerrufsfrist begonnen wird, und mir ist bewusst, dass ich mein Widerrufsrecht mit Beginn der Erfüllung verliere. Hinweise: <a href=\"/shop/widerruf\" target=\"_blank\">Widerrufsbelehrung</a>.",
+   "en": "I agree that fulfilment (provision of the e-book) begins before the end of the withdrawal period, and I am aware that I lose my right of withdrawal once fulfilment begins. Details: <a href=\"/shop/widerruf\" target=\"_blank\">Withdrawal policy</a>.",
+   "fr": "J'accepte que l'exécution (la mise à disposition de l'e-book) commence avant la fin du délai de rétractation, et je sais que je perds mon droit de rétractation dès le début de l'exécution. Détails : <a href=\"/shop/widerruf\" target=\"_blank\">politique de rétractation</a>.",
+   "sw": "Ninakubali kwamba utekelezaji (kupewa kitabu) uanze kabla ya muda wa kujitoa kumalizika, na ninajua kwamba ninapoteza haki yangu ya kujitoa mara utekelezaji unapoanza. Maelezo: <a href=\"/shop/widerruf\" target=\"_blank\">Sera ya kujitoa</a>."
+  },
+  "ui.submit_live": {
+   "de": "Zahlungspflichtig bestellen",
+   "en": "Order with obligation to pay",
+   "fr": "Commander avec obligation de paiement",
+   "sw": "Agiza kwa wajibu wa kulipa"
+  },
+  "ui.submit_test": {
+   "de": "Testkauf simulieren",
+   "en": "Simulate test purchase",
+   "fr": "Simuler l'achat test",
+   "sw": "Iga ununuzi wa majaribio"
+  },
+  "ui.submit_test_note": {
+   "de": "Es wird keine Zahlung ausgeführt. Der echte Verkauf bleibt ausgeschaltet, bis der Shop freigegeben ist und die Zahlungswege auf dem Server für diese Marke eingerichtet sind.",
+   "en": "No payment is made. Real sales remain switched off until the shop is released and the payment methods are set up on the server for this brand.",
+   "fr": "Aucun paiement n'est effectué. La vente réelle reste désactivée jusqu'à ce que la boutique soit mise en ligne et que les moyens de paiement soient configurés sur le serveur pour cette marque.",
+   "sw": "Hakuna malipo yanayofanywa. Mauzo halisi yanabaki yamezimwa hadi duka litakapoidhinishwa na njia za malipo ziwe zimewekwa kwenye seva kwa chapa hii."
+  },
+  "ui.thanks_h1_live": {
+   "de": "Danke für deine Bestellung",
+   "en": "Thank you for your order",
+   "fr": "Merci pour votre commande",
+   "sw": "Asante kwa oda yako"
+  },
+  "ui.thanks_text_live": {
+   "de": "Wenn die Zahlung bestätigt ist, erhältst du den Download-Link per E-Mail an die angegebene Adresse.",
+   "en": "Once the payment is confirmed, you will receive the download link by e-mail at the address provided.",
+   "fr": "Une fois le paiement confirmé, vous recevrez le lien de téléchargement par e-mail à l'adresse indiquée.",
+   "sw": "Malipo yatakapothibitishwa, utapokea kiungo cha kupakua kwa barua pepe kwenye anwani uliyotoa."
+  },
+  "ui.thanks_h1_test": {
+   "de": "Testkauf abgeschlossen",
+   "en": "Test purchase completed",
+   "fr": "Achat test terminé",
+   "sw": "Ununuzi wa majaribio umekamilika"
+  },
+  "ui.thanks_text_test": {
+   "de": "Es wurde <strong>nichts berechnet</strong> und kein E-Book versendet. Der Ablauf der Kasse ist geprüft: Angaben, Einwilligungen und Warenkorb greifen.",
+   "en": "Nothing was <strong>charged</strong> and no e-book was sent. The checkout process has been checked: details, consents and cart work together.",
+   "fr": "Rien n'a été <strong>facturé</strong> et aucun e-book n'a été envoyé. Le processus de caisse est vérifié : les informations, les consentements et le panier fonctionnent ensemble.",
+   "sw": "Hakuna kilichotozwa na hakuna kitabu kilichotumwa. Mchakato wa malipo umekaguliwa: taarifa, idhini na kikapu vinafanya kazi pamoja."
+  },
+  "ui.thanks_text_test2": {
+   "de": "Sobald der Shop freigegeben ist, kommt nach einer echten Zahlung der Download-Link per E-Mail, so wie im Shop von Owona Media.",
+   "en": "Once the shop is released, the download link will arrive by e-mail after a real payment, just like in the Owona Media shop.",
+   "fr": "Dès que la boutique sera mise en ligne, le lien de téléchargement arrivera par e-mail après un paiement réel, comme dans la boutique Owona Media.",
+   "sw": "Duka litakapoidhinishwa, kiungo cha kupakua kitakuja kwa barua pepe baada ya malipo halisi, kama katika duka la Owona Media."
+  },
+  "ui.back_to_shop": {
+   "de": "Zurück zum Shop",
+   "en": "Back to the shop",
+   "fr": "Retour à la boutique",
+   "sw": "Rudi dukani"
+  },
+  "ui.thanks_desc_live": {
+   "de": "Bestellung im Shop von Salomon Owona.",
+   "en": "Order in Salomon Owona's shop.",
+   "fr": "Commande dans la boutique de Salomon Owona.",
+   "sw": "Oda katika duka la Salomon Owona."
+  },
+  "ui.thanks_desc_test": {
+   "de": "Testbestellung im Shop von Salomon Owona.",
+   "en": "Test order in Salomon Owona's shop.",
+   "fr": "Commande test dans la boutique de Salomon Owona.",
+   "sw": "Oda ya majaribio katika duka la Salomon Owona."
+  },
+  "ui.agb_title": {
+   "de": "AGB",
+   "en": "Terms and Conditions",
+   "fr": "Conditions générales",
+   "sw": "Masharti"
+  },
+  "ui.widerruf_title": {
+   "de": "Widerrufsbelehrung",
+   "en": "Withdrawal Policy",
+   "fr": "Politique de rétractation",
+   "sw": "Sera ya Kujitoa"
+  },
+  "ui.agb_desc": {
+   "de": "Allgemeine Geschäftsbedingungen des Shops von Salomon Owona.",
+   "en": "Terms and conditions of Salomon Owona's shop.",
+   "fr": "Conditions générales de la boutique de Salomon Owona.",
+   "sw": "Masharti ya jumla ya duka la Salomon Owona."
+  },
+  "ui.widerruf_desc": {
+   "de": "Widerrufsbelehrung für digitale Inhalte im Shop von Salomon Owona.",
+   "en": "Withdrawal policy for digital content in Salomon Owona's shop.",
+   "fr": "Politique de rétractation pour les contenus numériques dans la boutique de Salomon Owona.",
+   "sw": "Sera ya kujitoa kwa maudhui ya kidijitali katika duka la Salomon Owona."
+  },
+  "ui.test_banner_lead": {
+   "de": "Testmodus.",
+   "en": "Test mode.",
+   "fr": "Mode test.",
+   "sw": "Hali ya majaribio."
+  },
+  "ui.test_banner_text": {
+   "de": "Der Shop ist angelegt, verkauft aber noch nicht. Es wird nichts berechnet, und es geht keine Bestellung hinaus. Der Verkauf startet erst, wenn Salomon Owona den Shop ausdrücklich freigibt.",
+   "en": "The shop is set up but is not selling yet. Nothing is charged and no order goes out. Sales start only when Salomon Owona expressly releases the shop.",
+   "fr": "La boutique est créée, mais ne vend pas encore. Rien n'est facturé et aucune commande ne part. La vente ne commencera que lorsque Salomon Owona aura expressément mis la boutique en ligne.",
+   "sw": "Duka limeundwa lakini bado halijaanza kuuza. Hakuna kinachotozwa na hakuna oda inayotoka. Mauzo yataanza tu Salomon Owona atakapoidhinisha duka waziwazi."
+  },
+  "ui.langname.de": {
+   "de": "Deutsch",
+   "en": "German",
+   "fr": "allemand",
+   "sw": "Kijerumani"
+  },
+  "ui.langname.en": {
+   "de": "Englisch",
+   "en": "English",
+   "fr": "anglais",
+   "sw": "Kiingereza"
+  },
+  "js.cart_empty_html": {
+   "de": "Dein Warenkorb ist leer. <a href=\"/shop/\" style=\"color:var(--accent)\">Zum Shop →</a>",
+   "en": "Your cart is empty. <a href=\"/shop/\" style=\"color:var(--accent)\">To the shop →</a>",
+   "fr": "Votre panier est vide. <a href=\"/shop/\" style=\"color:var(--accent)\">Vers la boutique →</a>",
+   "sw": "Kikapu chako kiko tupu. <a href=\"/shop/\" style=\"color:var(--accent)\">Kwenda dukani →</a>"
+  },
+  "js.th_title": {
+   "de": "Titel",
+   "en": "Title",
+   "fr": "Titre",
+   "sw": "Kichwa"
+  },
+  "js.th_price": {
+   "de": "Preis",
+   "en": "Price",
+   "fr": "Prix",
+   "sw": "Bei"
+  },
+  "js.th_qty": {
+   "de": "Menge",
+   "en": "Quantity",
+   "fr": "Quantité",
+   "sw": "Kiasi"
+  },
+  "js.th_sum": {
+   "de": "Summe",
+   "en": "Total",
+   "fr": "Total",
+   "sw": "Jumla"
+  },
+  "js.remove": {
+   "de": "Entfernen",
+   "en": "Remove",
+   "fr": "Retirer",
+   "sw": "Ondoa"
+  },
+  "js.total": {
+   "de": "Gesamt:",
+   "en": "Total:",
+   "fr": "Total :",
+   "sw": "Jumla:"
+  },
+  "js.momo_approx": {
+   "de": " · ca. {xaf} bei Zahlung mit Mobile Money",
+   "en": " · approx. {xaf} when paying with Mobile Money",
+   "fr": " · env. {xaf} en payant avec Mobile Money",
+   "sw": " · takriban {xaf} ukilipa kwa Mobile Money"
+  },
+  "js.to_checkout": {
+   "de": "Zur Kasse",
+   "en": "Go to checkout",
+   "fr": "Aller à la caisse",
+   "sw": "Kwenda kulipa"
+  },
+  "js.clear_cart": {
+   "de": "Warenkorb leeren",
+   "en": "Empty cart",
+   "fr": "Vider le panier",
+   "sw": "Safisha kikapu"
+  },
+  "js.summary_empty_html": {
+   "de": "Kein Artikel im Warenkorb. <a href=\"/shop/\" style=\"color:var(--accent)\">Zum Shop →</a>",
+   "en": "No items in the cart. <a href=\"/shop/\" style=\"color:var(--accent)\">To the shop →</a>",
+   "fr": "Aucun article dans le panier. <a href=\"/shop/\" style=\"color:var(--accent)\">Vers la boutique →</a>",
+   "sw": "Hakuna bidhaa kwenye kikapu. <a href=\"/shop/\" style=\"color:var(--accent)\">Kwenda dukani →</a>"
+  },
+  "js.summary_momo": {
+   "de": " · ca. {xaf} bei Mobile Money (Kurs {rate} XAF/EUR, wie im Shop von Owona Media)",
+   "en": " · approx. {xaf} with Mobile Money (rate {rate} XAF/EUR, as in the Owona Media shop)",
+   "fr": " · env. {xaf} avec Mobile Money (taux {rate} XAF/EUR, comme dans la boutique Owona Media)",
+   "sw": " · takriban {xaf} kwa Mobile Money (kiwango {rate} XAF/EUR, kama katika duka la Owona Media)"
+  },
+  "js.err_empty": {
+   "de": "Der Warenkorb ist leer.",
+   "en": "The cart is empty.",
+   "fr": "Le panier est vide.",
+   "sw": "Kikapu kiko tupu."
+  },
+  "js.err_email": {
+   "de": "Bitte eine gültige E-Mail-Adresse angeben.",
+   "en": "Please enter a valid e-mail address.",
+   "fr": "Veuillez saisir une adresse e-mail valide.",
+   "sw": "Tafadhali weka anwani sahihi ya barua pepe."
+  },
+  "js.err_consents": {
+   "de": "Bitte AGB, Datenschutz und den Hinweis zum Widerrufsrecht bestätigen.",
+   "en": "Please confirm the Terms, the privacy notice and the withdrawal notice.",
+   "fr": "Veuillez confirmer les conditions générales, la notice de protection des données et l'avis de rétractation.",
+   "sw": "Tafadhali thibitisha Masharti, taarifa ya faragha na taarifa ya kujitoa."
+  },
+  "js.err_phone": {
+   "de": "Für Mobile Money bitte eine Telefonnummer angeben.",
+   "en": "For Mobile Money, please enter a phone number.",
+   "fr": "Pour Mobile Money, veuillez indiquer un numéro de téléphone.",
+   "sw": "Kwa Mobile Money, tafadhali weka nambari ya simu."
+  },
+  "js.err_checkout": {
+   "de": "Checkout fehlgeschlagen",
+   "en": "Checkout failed",
+   "fr": "Échec du paiement",
+   "sw": "Malipo yameshindwa"
+  },
+  "js.err_no_url": {
+   "de": "Keine Zahlungs-URL erhalten.",
+   "en": "No payment URL received.",
+   "fr": "Aucune URL de paiement reçue.",
+   "sw": "Hakuna kiungo cha malipo kilichopokelewa."
+  },
+  "js.err_checkout_suffix": {
+   "de": "Checkout fehlgeschlagen.",
+   "en": "Checkout failed.",
+   "fr": "Échec du paiement.",
+   "sw": "Malipo yameshindwa."
+  },
+  "ui.secure_payment_with": {
+   "de": "Sichere Zahlung mit",
+   "en": "Secure payment with",
+   "fr": "Paiement sécurisé avec",
+   "sw": "Malipo salama kwa"
+  }
+ },
+ "legal": {
+  "agb": {
+   "en": "<h1>Terms and Conditions</h1>\n<div class=\"values-box shop-draft\">As of 12 November 2026. Text based on the texts at owona.de, released by the provider for use in this shop. Not legal advice.</div>\n<p>As of 12 November 2026. Provider in the legal sense (only in this legal text): Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, Germany, e-mail: salomon@owona.de (publicly: Salomon Owona). The shop at salomonowona.com sells digital e-books.</p>\n<p><strong>Note: This translation is provided for convenience. The German version of these Terms and Conditions is the legally binding one.</strong></p>\n<h2>1. Scope</h2>\n<p>These Terms and Conditions apply to the purchase of digital content (e-books in EPUB format) via the shop at salomonowona.com. Deviating terms of the customer do not apply.</p>\n<h2>2. Conclusion of Contract</h2>\n<p>The presentation of the titles is non-binding. By submitting the order, the customer makes an offer. The contract is concluded when the payment has been successfully confirmed and the customer receives a confirmation by e-mail.</p>\n<h2>3. Prices and Payment</h2>\n<p>Prices are in euros including statutory VAT, where applicable, and are shown at the checkout. In addition, payment can be made via NotchPay with MTN Mobile Money or Orange Money in CFA francs (XAF); the conversion rate corresponds to the rate used in the Owona Media shop and is shown at the checkout as an estimate. Card and similar payments run via Stripe. The terms of the respective payment providers apply.</p>\n<h2>4. Delivery of Digital Content</h2>\n<p>After receipt of payment, the customer receives a time-limited download link by e-mail to the address provided. No delivery takes place on a physical data carrier.</p>\n<h2>5. Right of Use</h2>\n<p>The customer receives a simple, non-transferable right to use the e-book for their own personal use. Passing on, making publicly available or editing are not permitted, unless allowed by law (e.g. under the German Copyright Act, UrhG).</p>\n<h2>6. Right of Withdrawal</h2>\n<p>For digital content, the statutory withdrawal rules apply, as well as the exception described in the withdrawal policy, if the customer expressly agrees that fulfilment begins before the deadline expires and confirms that they lose their right of withdrawal once fulfilment begins. See <a href=\"/shop/widerruf\">Withdrawal Policy</a>.</p>\n<h2>7. AI Notice</h2>\n<p>The own titles offered are created with the help of AI. The notice appears on the product pages.</p>\n<h2>8. Liability</h2>\n<p>For intent and gross negligence, and for injury to life, body and health, statutory liability applies. In cases of slight negligence, liability is only for the breach of essential contractual obligations, limited to the foreseeable, contract-typical damage. Liability under the Product Liability Act remains unaffected.</p>\n<h2>9. Final Provisions</h2>\n<p>The law of the Federal Republic of Germany applies, excluding the UN Convention on Contracts for the International Sale of Goods. If the customer is a consumer, mandatory protective provisions of the state of their habitual residence remain unaffected. Should individual clauses be ineffective, the rest of the contract remains effective.</p>\n",
+   "fr": "<h1>Conditions générales</h1>\n<div class=\"values-box shop-draft\">Version du 12 novembre 2026. Texte basé sur les textes d'owona.de, mis à disposition par le prestataire pour une utilisation dans cette boutique. Ne constitue pas un conseil juridique.</div>\n<p>Version du 12 novembre 2026. Prestataire au sens juridique (uniquement dans ce texte juridique) : Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, Allemagne, e-mail : salomon@owona.de (publiquement : Salomon Owona). La boutique sur salomonowona.com vend des e-books numériques.</p>\n<p><strong>Remarque : cette traduction est fournie à titre d'information. Seule la version allemande de ces conditions générales fait foi.</strong></p>\n<h2>1. Champ d'application</h2>\n<p>Les présentes conditions générales s'appliquent à l'achat de contenus numériques (e-books au format EPUB) via la boutique sur salomonowona.com. Les conditions divergentes du client ne s'appliquent pas.</p>\n<h2>2. Conclusion du contrat</h2>\n<p>La présentation des titres est sans engagement. En envoyant la commande, le client fait une offre. Le contrat est conclu lorsque le paiement a été confirmé avec succès et que le client reçoit une confirmation par e-mail.</p>\n<h2>3. Prix et paiement</h2>\n<p>Les prix s'entendent en euros, TVA légale incluse lorsqu'elle s'applique, et sont affichés à la caisse. En outre, le paiement peut être effectué via NotchPay avec MTN Mobile Money ou Orange Money en francs CFA (XAF) ; le taux de conversion correspond à celui utilisé dans la boutique Owona Media et est affiché à la caisse à titre d'estimation. Les paiements par carte et paiements similaires passent par Stripe. Les conditions des prestataires de paiement respectifs s'appliquent.</p>\n<h2>4. Livraison de contenus numériques</h2>\n<p>Après réception du paiement, le client reçoit un lien de téléchargement à durée limitée par e-mail à l'adresse indiquée. Aucune livraison n'a lieu sur un support de données physique.</p>\n<h2>5. Droit d'utilisation</h2>\n<p>Le client reçoit un droit simple et non transférable d'utiliser l'e-book pour son usage personnel. La transmission, la mise à disposition du public ou la modification ne sont pas autorisées, sauf si la loi le permet (par ex. selon le droit d'auteur allemand, UrhG).</p>\n<h2>6. Droit de rétractation</h2>\n<p>Pour les contenus numériques, les règles légales de rétractation s'appliquent, ainsi que l'exception décrite dans la politique de rétractation, si le client accepte expressément que l'exécution commence avant l'expiration du délai et confirme qu'il perd son droit de rétractation dès le début de l'exécution. Voir la <a href=\"/shop/widerruf\">politique de rétractation</a>.</p>\n<h2>7. Mention IA</h2>\n<p>Les titres maison proposés sont créés avec l'aide de l'IA. La mention figure sur les pages produit.</p>\n<h2>8. Responsabilité</h2>\n<p>En cas de faute intentionnelle et de négligence grave, ainsi qu'en cas d'atteinte à la vie, au corps et à la santé, la responsabilité légale s'applique. En cas de négligence légère, la responsabilité ne s'applique qu'en cas de violation d'obligations contractuelles essentielles, limitée au dommage prévisible et typique du contrat. La responsabilité selon la loi sur la responsabilité du fait des produits reste inchangée.</p>\n<h2>9. Dispositions finales</h2>\n<p>Le droit de la République fédérale d'Allemagne s'applique, à l'exclusion de la Convention des Nations unies sur les contrats de vente internationale de marchandises. Si le client est un consommateur, les dispositions protectrices impératives de l'État de sa résidence habituelle restent inchangées. Si certaines clauses devaient être inefficaces, le reste du contrat reste valable.</p>\n",
+   "sw": "<h1>Masharti ya Jumla</h1>\n<div class=\"values-box shop-draft\">Kuanzia 12 Novemba 2026. Maandishi yanayotegemea maandishi ya owona.de, yaliyotolewa na mtoa huduma kwa matumizi katika duka hili. Si ushauri wa kisheria.</div>\n<p>Kuanzia 12 Novemba 2026. Mtoa huduma kwa maana ya kisheria (katika maandishi haya ya kisheria tu): Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, Ujerumani, barua pepe: salomon@owona.de (hadharani: Salomon Owona). Duka katika salomonowona.com linauza vitabu vya kielektroniki vya kidijitali.</p>\n<p><strong>Kumbuka: tafsiri hii imetolewa kwa urahisi wako. Toleo la Kijerumani la Masharti haya ndilo lenye nguvu za kisheria.</strong></p>\n<h2>1. Upeo wa Matumizi</h2>\n<p>Masharti haya yanatumika kwa ununuzi wa maudhui ya kidijitali (vitabu vya kielektroniki katika muundo wa EPUB) kupitia duka katika salomonowona.com. Masharti tofauti ya mteja hayatumiki.</p>\n<h2>2. Kufungwa kwa Mkataba</h2>\n<p>Uwasilishaji wa vitabu hauwi wa lazima. Kwa kutuma oda, mteja anatoa ofa. Mkataba unafungwa wakati malipo yamethibitishwa kwa mafanikio na mteja anapokea uthibitisho kwa barua pepe.</p>\n<h2>3. Bei na Malipo</h2>\n<p>Bei ni kwa euro zikiwa pamoja na VAT ya kisheria, inapohusika, na zinaonyeshwa wakati wa malipo. Aidha, malipo yanaweza kufanywa kupitia NotchPay kwa MTN Mobile Money au Orange Money kwa faranga za CFA (XAF); kiwango cha ubadilishaji kinalingana na kiwango kinachotumika katika duka la Owona Media na kinaonyeshwa wakati wa malipo kama makadirio. Malipo ya kadi na malipo kama hayo hufanywa kupitia Stripe. Masharti ya watoa huduma wa malipo husika yanatumika.</p>\n<h2>4. Uwasilishaji wa Maudhui ya Kidijitali</h2>\n<p>Baada ya kupokea malipo, mteja anapokea kiungo cha kupakua chenye muda mfupi kwa barua pepe kwenye anwani aliyotoa. Hakuna uwasilishaji kwenye kifaa cha kimwili cha data.</p>\n<h2>5. Haki ya Matumizi</h2>\n<p>Mteja anapokea haki rahisi, isiyohamishika ya kutumia kitabu kwa matumizi yake binafsi. Kugawa, kuweka wazi kwa umma au kuhariri hairuhusiwi, isipokuwa kama inaruhusiwa na sheria (k.m. chini ya Sheria ya Hakimiliki ya Ujerumani, UrhG).</p>\n<h2>6. Haki ya Kujitoa</h2>\n<p>Kwa maudhui ya kidijitali, sheria za kisheria za kujitoa zinatumika, pamoja na ubaguzi ulioelezewa katika sera ya kujitoa, ikiwa mteja anakubali waziwazi kwamba utekelezaji uanze kabla ya muda kumalizika na anathibitisha kwamba anapoteza haki yake ya kujitoa mara utekelezaji unapoanza. Tazama <a href=\"/shop/widerruf\">Sera ya Kujitoa</a>.</p>\n<h2>7. Taarifa ya AI</h2>\n<p>Vitabu vya mwandishi vinavyotolewa vimeundwa kwa msaada wa AI. Taarifa hiyo iko kwenye kurasa za bidhaa.</p>\n<h2>8. Dhima</h2>\n<p>Kwa makusudi na uzembe mkubwa, na kwa kuumia kwa maisha, mwili na afya, dhima ya kisheria inatumika. Kwa uzembe mdogo, dhima ni kwa kuvunja wajibu muhimu wa kimkataba tu, na imepunguzwa kwa uharibifu unaotabirika na wa kawaida wa kimkataba. Dhima chini ya Sheria ya Dhima ya Bidhaa inabaki bila kuathiriwa.</p>\n<h2>9. Masharti ya Mwisho</h2>\n<p>Sheria ya Jamhuri ya Shirikisho ya Ujerumani inatumika, ukiondoa Mkataba wa Umoja wa Mataifa wa Mauzo ya Kimataifa. Ikiwa mteja ni mtumiaji, masharti ya lazima ya ulinzi ya nchi ya makazi yake ya kawaida yanabaki bila kuathiriwa. Ikiwa vifungu binafsi havitakuwa na nguvu, mkataba uliobaki unabaki na nguvu.</p>\n"
+  },
+  "widerruf": {
+   "en": "<h1>Withdrawal Policy</h1>\n<div class=\"values-box shop-draft\">As of 12 November 2026. Text based on the texts at owona.de, released by the provider for use in this shop. Not legal advice.</div>\n<p>As of 12 November 2026. Entrepreneur: Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, Germany, salomon@owona.de.</p>\n<p><strong>Note: This translation is provided for convenience. The German version of this Withdrawal Policy is the legally binding one.</strong></p>\n<h2>Right of Withdrawal</h2>\n<p>You have the right to withdraw from this contract within fourteen days without giving any reason. The withdrawal period is fourteen days from the day of the conclusion of the contract.</p>\n<p>To exercise your right of withdrawal, you must inform us (Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, salomon@owona.de) by means of a clear statement (e.g. a letter or an e-mail) of your decision to withdraw from this contract. To meet the deadline, it is sufficient to send the communication in time.</p>\n<h2>Consequences of Withdrawal</h2>\n<p>If you withdraw from this contract, we will reimburse you for all payments we have received from you, without undue delay and at the latest within fourteen days from the day on which we received the notification of your withdrawal. For the reimbursement we will use the same means of payment that you used for the original transaction, unless expressly agreed otherwise with you; you will not incur any fees for this reimbursement.</p>\n<h2>Special Notes for Digital Content</h2>\n<p>The right of withdrawal expires for a contract for the delivery of digital content that is not delivered on a physical data carrier if the entrepreneur has begun with the fulfilment of the contract after the consumer</p>\n<ol>\n  <li>expressly agreed that the entrepreneur begins with the fulfilment of the contract before the expiry of the withdrawal period, and</li>\n  <li>confirmed their knowledge that they lose their right of withdrawal by their consent once fulfilment of the contract begins.</li>\n</ol>\n<p>At the checkout, this consent and confirmation are obtained before an e-book is provided. Without them, no delivery is made before the period expires.</p>\n<p>Model withdrawal form: To Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, salomon@owona.de. I/we hereby withdraw from the contract concluded by me/us for the purchase of the following digital content: … Ordered on … / Name / Address / Date / Signature (only for communication on paper).</p>\n",
+   "fr": "<h1>Politique de rétractation</h1>\n<div class=\"values-box shop-draft\">Version du 12 novembre 2026. Texte basé sur les textes d'owona.de, mis à disposition par le prestataire pour une utilisation dans cette boutique. Ne constitue pas un conseil juridique.</div>\n<p>Version du 12 novembre 2026. Entrepreneur : Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, Allemagne, salomon@owona.de.</p>\n<p><strong>Remarque : cette traduction est fournie à titre d'information. Seule la version allemande de cette politique de rétractation fait foi.</strong></p>\n<h2>Droit de rétractation</h2>\n<p>Vous avez le droit de vous rétracter de ce contrat dans un délai de quatorze jours sans donner de motif. Le délai de rétractation est de quatorze jours à compter du jour de la conclusion du contrat.</p>\n<p>Pour exercer votre droit de rétractation, vous devez nous informer (Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, salomon@owona.de) au moyen d'une déclaration claire (par ex. une lettre ou un e-mail) de votre décision de vous rétracter de ce contrat. Pour respecter le délai, il suffit d'envoyer la communication à temps.</p>\n<h2>Conséquences de la rétractation</h2>\n<p>Si vous vous rétractez de ce contrat, nous vous rembourserons tous les paiements que nous avons reçus de vous, sans délai indu et au plus tard dans les quatorze jours à compter du jour où nous avons reçu la notification de votre rétractation. Pour le remboursement, nous utiliserons le même moyen de paiement que celui que vous avez utilisé pour la transaction initiale, sauf accord exprès contraire avec vous ; aucun frais ne vous sera facturé pour ce remboursement.</p>\n<h2>Remarques particulières pour les contenus numériques</h2>\n<p>Le droit de rétractation s'éteint pour un contrat de livraison de contenus numériques qui ne sont pas livrés sur un support de données physique, si l'entrepreneur a commencé l'exécution du contrat après que le consommateur</p>\n<ol>\n  <li>a expressément accepté que l'entrepreneur commence l'exécution du contrat avant l'expiration du délai de rétractation, et</li>\n  <li>a confirmé sa connaissance du fait qu'il perd son droit de rétractation par son consentement dès le début de l'exécution du contrat.</li>\n</ol>\n<p>À la caisse, ce consentement et cette confirmation sont recueillis avant qu'un e-book ne soit mis à disposition. Sans eux, aucune livraison n'a lieu avant l'expiration du délai.</p>\n<p>Formulaire type de rétractation : À Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, salomon@owona.de. Je/nous me/nous rétracte/rétractons par la présente du contrat conclu par moi/nous pour l'achat des contenus numériques suivants : … Commandé le … / Nom / Adresse / Date / Signature (uniquement pour une communication sur papier).</p>\n",
+   "sw": "<h1>Sera ya Kujitoa</h1>\n<div class=\"values-box shop-draft\">Kuanzia 12 Novemba 2026. Maandishi yanayotegemea maandishi ya owona.de, yaliyotolewa na mtoa huduma kwa matumizi katika duka hili. Si ushauri wa kisheria.</div>\n<p>Kuanzia 12 Novemba 2026. Mjasiriamali: Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, Ujerumani, salomon@owona.de.</p>\n<p><strong>Kumbuka: tafsiri hii imetolewa kwa urahisi wako. Toleo la Kijerumani la Sera hii ya Kujitoa ndilo lenye nguvu za kisheria.</strong></p>\n<h2>Haki ya Kujitoa</h2>\n<p>Una haki ya kujitoa katika mkataba huu ndani ya siku kumi na nne bila kutoa sababu yoyote. Muda wa kujitoa ni siku kumi na nne kutoka siku ya kufungwa kwa mkataba.</p>\n<p>Kutumia haki yako ya kujitoa, lazima utujulishe (Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, salomon@owona.de) kwa taarifa wazi (k.m. barua au barua pepe) kuhusu uamuzi wako wa kujitoa katika mkataba huu. Ili kukidhi muda, inatosha kutuma taarifa hiyo kwa wakati.</p>\n<h2>Matokeo ya Kujitoa</h2>\n<p>Ukijitoa katika mkataba huu, tutakurejeshea malipo yote tuliyopokea kutoka kwako, bila kuchelewa na si zaidi ya siku kumi na nne kutoka siku tuliyopokea taarifa ya kujitoa kwako. Kwa urejeshaji tutatumia njia ile ile ya malipo uliyoitumia kwa muamala wa awali, isipokuwa kama imekubaliwa waziwazi vinginevyo na wewe; hutatozwa ada yoyote kwa urejeshaji huu.</p>\n<h2>Maelezo Maalum kwa Maudhui ya Kidijitali</h2>\n<p>Haki ya kujitoa inaisha kwa mkataba wa kuwasilisha maudhui ya kidijitali ambayo hayawasilishwi kwenye kifaa cha kimwili cha data, ikiwa mjasiriamali ameanza utekelezaji wa mkataba baada ya mtumiaji</p>\n<ol>\n  <li>kukubali waziwazi kwamba mjasiriamali anze utekelezaji wa mkataba kabla ya muda wa kujitoa kumalizika, na</li>\n  <li>kuthibitisha ufahamu wake kwamba anapoteza haki yake ya kujitoa kwa idhini yake mara utekelezaji wa mkataba unapoanza.</li>\n</ol>\n<p>Wakati wa malipo, idhini na uthibitisho huu hupatikana kabla ya kitabu kupewa. Bila hivyo, hakuna uwasilishaji unaofanywa kabla ya muda kumalizika.</p>\n<p>Fomu ya mfano ya kujitoa: Kwa Salomon Firmin Owona, Ahornstrasse 52, 68542 Heddesheim, salomon@owona.de. Kwa hii ninajitoa/tunajitoa kutoka mkataba uliofungwa na mimi/sisi kwa ununuzi wa maudhui yafuatayo ya kidijitali: … Iliagizwa tarehe … / Jina / Anwani / Tarehe / Saini (kwa taarifa kwenye karatasi tu).</p>\n"
+  }
+ }
+}

@@ -1,10 +1,25 @@
-/* Salomon Owona Shop – cart + test-mode checkout. No secrets. */
+/* Salomon Owona Shop – cart + test-mode checkout. No secrets.
+ * Texte und Formate folgen der Shop-Sprache (window.SO_LANG / SO_T aus
+ * shop/lang.js); ohne Sprachschicht bleibt alles deutsch wie bisher. */
 (function () {
   const KEY = "so-shop-cart-v1";
   const SHOP_LIVE = window.SO_SHOP && window.SO_SHOP.shopLive === true;
   const API_BASE = (window.SO_SHOP && window.SO_SHOP.apiBase) || "https://owona.de";
   const SHOP_ID = (window.SO_SHOP && window.SO_SHOP.shopId) || "salomonowona";
   const XAF = (window.SO_SHOP && window.SO_SHOP.xafRate) || 655;
+  const LANG = window.SO_LANG || "de";
+  const LOCALES = { de: "de-DE", en: "en-GB", fr: "fr-FR", sw: "sw-KE" };
+  const LOCALE = LOCALES[LANG] || "de-DE";
+
+  function T(key) {
+    return window.SO_T ? window.SO_T(key) : key;
+  }
+  function U(path) {
+    return window.SO_URL ? window.SO_URL(path) : path;
+  }
+  function localize(root) {
+    if (window.SO_LOCALIZE && root) window.SO_LOCALIZE(root);
+  }
 
   function products() {
     return (window.SO_SHOP && window.SO_SHOP.products) || [];
@@ -55,10 +70,10 @@
     save([]);
   }
   function euro(cents) {
-    return (cents / 100).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+    return (cents / 100).toLocaleString(LOCALE, { style: "currency", currency: "EUR" });
   }
   function xaf(cents) {
-    return Math.max(1, Math.round((cents / 100) * XAF)).toLocaleString("de-DE") + " XAF";
+    return Math.max(1, Math.round((cents / 100) * XAF)).toLocaleString(LOCALE) + " XAF";
   }
   function totalCents(cart) {
     return cart.reduce((s, i) => {
@@ -72,7 +87,8 @@
     if (!root) return;
     const cart = load();
     if (!cart.length) {
-      root.innerHTML = '<p class="shop-muted">Dein Warenkorb ist leer. <a href="/shop/" style="color:var(--accent)">Zum Shop →</a></p>';
+      root.innerHTML = '<p class="shop-muted">' + T("js.cart_empty_html") + "</p>";
+      localize(root);
       return;
     }
     let rows = "";
@@ -80,24 +96,24 @@
       const p = byId(item.id);
       if (!p) continue;
       rows += `<tr>
-        <td><a href="/shop/${p.slug}">${escapeHtml(p.title)}</a></td>
+        <td><a href="${U("/shop/" + p.slug)}">${escapeHtml(p.title)}</a></td>
         <td class="shop-price">${euro(p.priceCents)}</td>
-        <td><input type="number" min="0" max="9" value="${item.qty}" data-qty="${p.id}" aria-label="Menge"></td>
+        <td><input type="number" min="0" max="9" value="${item.qty}" data-qty="${p.id}" aria-label="${escapeHtml(T("js.th_qty"))}"></td>
         <td class="shop-price">${euro(p.priceCents * item.qty)}</td>
-        <td><button type="button" class="shop-text-btn" data-remove="${p.id}">Entfernen</button></td>
+        <td><button type="button" class="shop-text-btn" data-remove="${p.id}">${escapeHtml(T("js.remove"))}</button></td>
       </tr>`;
     }
     const t = totalCents(cart);
     root.innerHTML = `
       <table class="shop-cart">
-        <thead><tr><th>Titel</th><th>Preis</th><th>Menge</th><th>Summe</th><th></th></tr></thead>
+        <thead><tr><th>${escapeHtml(T("js.th_title"))}</th><th>${escapeHtml(T("js.th_price"))}</th><th>${escapeHtml(T("js.th_qty"))}</th><th>${escapeHtml(T("js.th_sum"))}</th><th></th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
-      <p><strong>Gesamt: <span class="shop-price">${euro(t)}</span></strong>
-        <span class="shop-muted"> · ca. ${xaf(t)} bei Zahlung mit Mobile Money</span></p>
+      <p><strong>${escapeHtml(T("js.total"))} <span class="shop-price">${euro(t)}</span></strong>
+        <span class="shop-muted">${escapeHtml(T("js.momo_approx").replace("{xaf}", xaf(t)))}</span></p>
       <div class="shop-actions">
-        <a class="contact-btn" href="/shop/kasse">Zur Kasse</a>
-        <button type="button" class="shop-text-btn" data-clear>Warenkorb leeren</button>
+        <a class="contact-btn" href="${U("/shop/kasse")}">${escapeHtml(T("js.to_checkout"))}</a>
+        <button type="button" class="shop-text-btn" data-clear>${escapeHtml(T("js.clear_cart"))}</button>
       </div>`;
     root.querySelectorAll("[data-qty]").forEach((el) => {
       el.addEventListener("change", () => {
@@ -128,7 +144,7 @@
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-add");
         if (add(id, 1)) {
-          btn.textContent = "Im Warenkorb";
+          btn.textContent = T("ui.in_cart");
           const go = document.getElementById("after-add");
           if (go) go.hidden = false;
         }
@@ -144,24 +160,24 @@
     if (err) err.textContent = "";
     const cart = load();
     if (!cart.length) {
-      if (err) err.textContent = "Der Warenkorb ist leer.";
+      if (err) err.textContent = T("js.err_empty");
       return;
     }
     const fd = new FormData(form);
     const email = String(fd.get("email") || "").trim();
     if (!email || !email.includes("@")) {
-      if (err) err.textContent = "Bitte eine gültige E-Mail-Adresse angeben.";
+      if (err) err.textContent = T("js.err_email");
       return;
     }
     if (!fd.get("agb") || !fd.get("privacy") || !fd.get("widerruf")) {
-      if (err) err.textContent = "Bitte AGB, Datenschutz und den Hinweis zum Widerrufsrecht bestätigen.";
+      if (err) err.textContent = T("js.err_consents");
       return;
     }
     const method = String(fd.get("pay") || "stripe");
     if (method === "momo") {
       const phone = String(fd.get("phone") || "").trim();
       if (phone.length < 8) {
-        if (err) err.textContent = "Für Mobile Money bitte eine Telefonnummer angeben.";
+        if (err) err.textContent = T("js.err_phone");
         return;
       }
     }
@@ -179,7 +195,8 @@
       };
       sessionStorage.setItem("so-shop-last-test-order", JSON.stringify(order));
       clear();
-      window.location.href = "/shop/danke?test=1";
+      const danke = U("/shop/danke");
+      window.location.href = danke + (danke.indexOf("?") >= 0 ? "&" : "?") + "test=1";
       return;
     }
 
@@ -196,9 +213,9 @@
         firstName: fd.get("firstName"),
         lastName: fd.get("lastName"),
         phone: fd.get("phone"),
-        lang: "de",
+        lang: LANG,
       },
-      lang: "de",
+      lang: LANG,
     };
     try {
       const url =
@@ -220,14 +237,14 @@
         body: JSON.stringify(body),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || "Checkout fehlgeschlagen");
+      if (!res.ok) throw new Error(data.error || T("js.err_checkout"));
       if (data.url) {
         window.location.href = data.url;
         return;
       }
-      throw new Error("Keine Zahlungs-URL erhalten.");
+      throw new Error(T("js.err_no_url"));
     } catch (e) {
-      if (err) err.textContent = e.message || "Checkout fehlgeschlagen.";
+      if (err) err.textContent = e.message || T("js.err_checkout_suffix");
       if (out) out.textContent = "";
     }
   }
@@ -237,7 +254,8 @@
     if (!el) return;
     const cart = load();
     if (!cart.length) {
-      el.innerHTML = '<p class="shop-muted">Kein Artikel im Warenkorb. <a href="/shop/" style="color:var(--accent)">Zum Shop →</a></p>';
+      el.innerHTML = '<p class="shop-muted">' + T("js.summary_empty_html") + "</p>";
+      localize(el);
       const form = document.getElementById("checkout-form");
       if (form) form.hidden = true;
       return;
@@ -251,8 +269,8 @@
       })
       .join("");
     el.innerHTML = `<ul class="shop-summary">${lines}</ul>
-      <p><strong>Gesamt: <span class="shop-price">${euro(t)}</span></strong>
-      <span class="shop-muted"> · ca. ${xaf(t)} bei Mobile Money (Kurs ${XAF} XAF/EUR, wie im Shop von Owona Media)</span></p>`;
+      <p><strong>${escapeHtml(T("js.total"))} <span class="shop-price">${euro(t)}</span></strong>
+      <span class="shop-muted">${escapeHtml(T("js.summary_momo").replace("{xaf}", xaf(t)).replace("{rate}", String(XAF)))}</span></p>`;
   }
 
   document.addEventListener("DOMContentLoaded", () => {
