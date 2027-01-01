@@ -239,3 +239,41 @@ a.contact-btn + button.contact-btn {
 .pl-chip { background: #fff; border-radius: 6px; height: 34px; padding: 0 0.55rem; display: inline-flex; align-items: center; justify-content: center; }
 .pl-chip img { height: 20px; width: auto; max-width: 92px; display: block; }
 .pl-chip.pl-text { color: #111; font-weight: 600; font-size: 0.85rem; }
+
+/* Sprachumschalter des Shops + Buchsprachen-Hinweis (Mehrsprachigkeit). */
+.shop-langbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.shop-langbar .lang-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.4rem 0.7rem;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.shop-langbar .lang-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+}
+.shop-langnote {
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 0.6rem 0.85rem;
+    margin: 1rem 0;
+    color: var(--text-main);
+    background: var(--bg-surface);
+    font-size: 0.95rem;
+}
+.shop-langnote[hidden] { display: none; }

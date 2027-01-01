@@ -30,49 +30,121 @@
       "id": "herkunft-migration",
       "name": "Herkunft & Migration",
       "short": "Herkunft",
-      "desc": "Ankommen, Wurzeln, Identität zwischen Kamerun, Afrika und Deutschland."
+      "desc": "Ankommen, Wurzeln, Identität zwischen Kamerun, Afrika und Deutschland.",
+      "name_en": "Origins & Migration",
+      "short_en": "Origins",
+      "desc_en": "Arrival, roots, identity between Cameroon, Africa and Germany.",
+      "name_fr": "Origines & migration",
+      "short_fr": "Origines",
+      "desc_fr": "Arrivée, racines, identité entre le Cameroun, l'Afrique et l'Allemagne.",
+      "name_sw": "Asili na Uhamiaji",
+      "short_sw": "Asili",
+      "desc_sw": "Kuwasili, mizizi, utambulisho kati ya Kameruni, Afrika na Ujerumani."
     },
     {
       "id": "musik-beats",
       "name": "Musik & Beats",
       "short": "Musik",
-      "desc": "Afrikanische Rhythmen, Trap, Produktion mit MC-707 und MPC."
+      "desc": "Afrikanische Rhythmen, Trap, Produktion mit MC-707 und MPC.",
+      "name_en": "Music & Beats",
+      "short_en": "Music",
+      "desc_en": "African rhythms, trap, production with MC-707 and MPC.",
+      "name_fr": "Musique & beats",
+      "short_fr": "Musique",
+      "desc_fr": "Rythmes africains, trap, production avec MC-707 et MPC.",
+      "name_sw": "Muziki na Biti",
+      "short_sw": "Muziki",
+      "desc_sw": "Midundo ya Kiafrika, trap, utayarishaji kwa MC-707 na MPC."
     },
     {
       "id": "liebe-familie",
       "name": "Liebe & Familie",
       "short": "Liebe",
-      "desc": "Partnerschaft, Familie und das, was uns zusammenhält."
+      "desc": "Partnerschaft, Familie und das, was uns zusammenhält.",
+      "name_en": "Love & Family",
+      "short_en": "Love",
+      "desc_en": "Partnership, family and what holds us together.",
+      "name_fr": "Amour & famille",
+      "short_fr": "Amour",
+      "desc_fr": "Couple, famille et ce qui nous unit.",
+      "name_sw": "Upendo na Familia",
+      "short_sw": "Upendo",
+      "desc_sw": "Ushirika, familia na kile kinachotuunganisha."
     },
     {
       "id": "e-commerce",
       "name": "E-Commerce",
       "short": "E-Commerce",
-      "desc": "Verkaufen im Netz, Psychologie des Kaufens, Mobile Money und Diaspora."
+      "desc": "Verkaufen im Netz, Psychologie des Kaufens, Mobile Money und Diaspora.",
+      "name_en": "E-Commerce",
+      "short_en": "E-Commerce",
+      "desc_en": "Selling online, the psychology of buying, Mobile Money and the diaspora.",
+      "name_fr": "E-commerce",
+      "short_fr": "E-commerce",
+      "desc_fr": "Vendre en ligne, psychologie de l'achat, Mobile Money et diaspora.",
+      "name_sw": "Biashara Mtandaoni",
+      "short_sw": "Biashara Mtandaoni",
+      "desc_sw": "Kuuza mtandaoni, saikolojia ya ununuzi, Mobile Money na diaspora."
     },
     {
       "id": "krypto",
       "name": "Krypto",
       "short": "Krypto",
-      "desc": "Dezentralität, Krypto und finanzielle Souveränität für Afrika und die Diaspora."
+      "desc": "Dezentralität, Krypto und finanzielle Souveränität für Afrika und die Diaspora.",
+      "name_en": "Crypto",
+      "short_en": "Crypto",
+      "desc_en": "Decentralisation, crypto and financial sovereignty for Africa and the diaspora.",
+      "name_fr": "Crypto",
+      "short_fr": "Crypto",
+      "desc_fr": "Décentralisation, crypto et souveraineté financière pour l'Afrique et la diaspora.",
+      "name_sw": "Kripto",
+      "short_sw": "Kripto",
+      "desc_sw": "Ugatuzi, kripto na uhuru wa kifedha kwa Afrika na diaspora."
     },
     {
       "id": "vibe-coding",
       "name": "Vibe Coding & KI",
       "short": "Vibe Coding",
-      "desc": "Mit KI eigene Software und SaaS-Produkte bauen."
+      "desc": "Mit KI eigene Software und SaaS-Produkte bauen.",
+      "name_en": "Vibe Coding & AI",
+      "short_en": "Vibe Coding",
+      "desc_en": "Build your own software and SaaS products with AI.",
+      "name_fr": "Vibe Coding & IA",
+      "short_fr": "Vibe Coding",
+      "desc_fr": "Créer ses propres logiciels et produits SaaS avec l'IA.",
+      "name_sw": "Vibe Coding na AI",
+      "short_sw": "Vibe Coding",
+      "desc_sw": "Kujenga programu na bidhaa zako za SaaS kwa AI."
     },
     {
       "id": "geschichte-rassismus",
       "name": "Geschichte & Rassismus",
       "short": "Geschichte",
-      "desc": "Erinnerung, Kolonialgeschichte, Rassismus und afrikanische Souveränität."
+      "desc": "Erinnerung, Kolonialgeschichte, Rassismus und afrikanische Souveränität.",
+      "name_en": "History & Racism",
+      "short_en": "History",
+      "desc_en": "Memory, colonial history, racism and African sovereignty.",
+      "name_fr": "Histoire & racisme",
+      "short_fr": "Histoire",
+      "desc_fr": "Mémoire, histoire coloniale, racisme et souveraineté africaine.",
+      "name_sw": "Historia na Ubaguzi",
+      "short_sw": "Historia",
+      "desc_sw": "Kumbukumbu, historia ya ukoloni, ubaguzi na uhuru wa Afrika."
     },
     {
       "id": "afro-mythologie",
       "name": "Afro-Mythologie",
       "short": "Mythologie",
-      "desc": "Igbo, Yoruba, Kemet und afrofuturistische Erzählungen."
+      "desc": "Igbo, Yoruba, Kemet und afrofuturistische Erzählungen.",
+      "name_en": "Afro Mythology",
+      "short_en": "Mythology",
+      "desc_en": "Igbo, Yoruba, Kemet and Afrofuturist tales.",
+      "name_fr": "Mythologie afro",
+      "short_fr": "Mythologie",
+      "desc_fr": "Igbo, Yoruba, Kemet et récits afrofuturistes.",
+      "name_sw": "Hadithi za Kiafrika",
+      "short_sw": "Hadithi",
+      "desc_sw": "Igbo, Yoruba, Kemet na simulizi za afrofuturisti."
     }
   ],
   "products": [
@@ -143,7 +215,52 @@
       "sellable": false,
       "badge": "Lektorat ausstehend",
       "note": "Manuskript abgeschlossen, Lektorat steht noch aus. Preis bereits hinterlegt: 14,99 €.",
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "Imagine being able to create software simply through natural language – without years of programming experience. That is exactly what vibe coding with AI assistants makes possible. This book takes you, hands-on, from the first idea to the finished SaaS product. You will learn how to formulate requirements, iterate with the AI, review and test the code, ensure security and data protection (GDPR), and successfully deploy and run your product. Marketing is covered too: payment models, customer acquisition and scaling are treated concretely. Salomon Owona shows you the tools, the limits of the approach and strategies for building your own SaaS products with AI – efficiently and without detours. An indispensable guide for founders, developers and everyone who wants to use the software development of the future.",
+      "blurb_fr": "Imaginez pouvoir créer des logiciels simplement en langage naturel – sans des années d'expérience en programmation. C'est exactement ce que permet le vibe coding avec des assistants IA. Ce livre vous guide de manière pratique, de la première idée au produit SaaS fini. Vous apprendrez à formuler des exigences, à itérer avec l'IA, à relire et tester le code, à garantir la sécurité et la protection des données (RGPD), puis à déployer et exploiter votre produit avec succès. Le marketing n'est pas oublié : modèles de paiement, acquisition de clients et passage à l'échelle sont traités concrètement. Salomon Owona vous montre les outils, les limites de l'approche et des stratégies pour créer vos propres produits SaaS avec l'IA – efficacement et sans détours. Un guide indispensable pour les fondateurs, les développeurs et tous ceux qui veulent utiliser le développement logiciel de demain.",
+      "blurb_sw": "Fikiria ungeweza kuunda programu kwa lugha ya kawaida tu – bila uzoefu wa miaka mingi wa kupanga programu. Hicho ndicho hasa kinachowezekana kwa vibe coding kwa kutumia wasaidizi wa AI. Kitabu hiki kinakuelekeza kwa vitendo, kutoka wazo la kwanza hadi bidhaa kamili ya SaaS. Utajifunza jinsi ya kuunda mahitaji, kurudia na AI, kukagua na kujaribu msimbo, kuhakikisha usalama na ulinzi wa data (GDPR), na kupeleka na kuendesha bidhaa yako kwa mafanikio. Masoko pia yamezingatiwa: mifumo ya malipo, upatikanaji wa wateja na upanuzi vinajadiliwa kwa vitendo. Salomon Owona anakuonyesha zana, mipaka ya mbinu hii na mikakati ya kujenga bidhaa zako za SaaS kwa AI – kwa ufanisi na bila mizunguko. Mwongozo muhimu kwa waanzilishi, watengenezaji na kila anayetaka kutumia uendelezaji wa programu wa siku zijazo.",
+      "note_en": "Manuscript completed, editing still pending. Price already set: €14.99.",
+      "note_fr": "Manuscrit terminé, relecture encore en attente. Prix déjà fixé : 14,99 €.",
+      "note_sw": "Muswada umekamilika, uhariri bado unasubiri. Bei tayari imewekwa: €14.99.",
+      "badge_en": "Editing pending",
+      "badge_fr": "Relecture en attente",
+      "badge_sw": "Uhariri unasubiri",
+      "chapters_en": [
+        "1. What is Vibe Coding?",
+        "2. Possibilities and Limits",
+        "3. Tools at a Glance",
+        "4. From Idea to MVP",
+        "5. Formulating Requirements and Iterating with AI",
+        "6. Reviewing and Testing Code",
+        "7. Security and Data Protection (GDPR)",
+        "8. Deployment and Operations",
+        "9. Payment Models and Billing for SaaS",
+        "10. Winning First Customers, Maintenance and Scaling"
+      ],
+      "chapters_fr": [
+        "1. Qu'est-ce que le vibe coding ?",
+        "2. Possibilités et limites",
+        "3. Aperçu des outils",
+        "4. De l'idée au MVP",
+        "5. Formuler des exigences et itérer avec l'IA",
+        "6. Relire et tester le code",
+        "7. Sécurité et protection des données (RGPD)",
+        "8. Déploiement et exploitation",
+        "9. Modèles de paiement et facturation pour SaaS",
+        "10. Gagner ses premiers clients, maintenance et passage à l'échelle"
+      ],
+      "chapters_sw": [
+        "1. Vibe Coding ni nini?",
+        "2. Fursa na mipaka",
+        "3. Muhtasari wa zana",
+        "4. Kutoka wazo hadi MVP",
+        "5. Kuunda mahitaji na kurudia na AI",
+        "6. Kukagua na kujaribu msimbo",
+        "7. Usalama na ulinzi wa data (GDPR)",
+        "8. Upelekaji na uendeshaji",
+        "9. Mifumo ya malipo na bili kwa SaaS",
+        "10. Kupata wateja wa kwanza, matengenezo na upanuzi"
+      ]
     },
     {
       "id": "so-psychologie-e-commerce",
@@ -212,7 +329,52 @@
       "sellable": false,
       "badge": "Lektorat ausstehend",
       "note": "Manuskript abgeschlossen, Lektorat steht noch aus. Preis bereits hinterlegt: 14,99 € (KDP-Metadaten nannten 2,99 €).",
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "Why do customers click “Buy” – and why do they abandon their purchase? This book shows you how to use the psychology of online buying specifically for your e-commerce shop. From designing persuasive product pages to fair pricing strategies and reducing checkout abandonment: you will learn how to build trust, use social proof and retain customers for the long term. A special focus lies on selling in Africa and to the diaspora – with Mobile Money, cultural trust-building and logistical particularities. Legal requirements in Germany and ethical boundaries are not left out: dark patterns are exposed so that you sell sustainably and responsibly. This book is aimed at online retailers, marketing managers and founders who want to increase their conversion rate while winning their customers' trust. With clear recommendations for action and practical examples – without invented studies or figures. Your path to a customer-oriented and successful online shop begins here.",
+      "blurb_fr": "Pourquoi les clients cliquent-ils sur « Acheter » – et pourquoi abandonnent-ils leur achat ? Ce livre vous montre comment utiliser la psychologie de l'achat en ligne de manière ciblée pour votre boutique e-commerce. De la conception de pages produit convaincantes aux stratégies de prix équitables, en passant par la réduction des abandons au moment du paiement : vous apprendrez à créer la confiance, à utiliser la preuve sociale et à fidéliser vos clients sur le long terme. Un accent particulier est mis sur la vente en Afrique et auprès de la diaspora – avec Mobile Money, la construction culturelle de la confiance et les particularités logistiques. Les exigences légales en Allemagne et les limites éthiques ne sont pas oubliées : les dark patterns sont démasqués, afin que vous vendiez de manière durable et responsable. Ce livre s'adresse aux commerçants en ligne, aux responsables marketing et aux fondateurs qui veulent augmenter leur taux de conversion tout en gagnant la confiance de leurs clients. Avec des recommandations d'action claires et des exemples pratiques – sans études ni chiffres inventés. Votre chemin vers une boutique en ligne réussie et orientée client commence ici.",
+      "blurb_sw": "Kwa nini wateja hubofya “Nunua” – na kwa nini huacha ununuzi wao? Kitabu hiki kinakuonyesha jinsi ya kutumia saikolojia ya ununuzi mtandaoni mahsusi kwa duka lako la biashara mtandaoni. Kuanzia kubuni kurasa za bidhaa zenye kushawishi, mikakati ya bei yenye haki, hadi kupunguza uachaji wa ununuzi wakati wa malipo: utajifunza jinsi ya kujenga imani, kutumia ushahidi wa kijamii na kuwabakisha wateja kwa muda mrefu. Mkazo maalum uko kwenye uuzaji barani Afrika na kwa diaspora – kwa Mobile Money, ujenzi wa imani wa kitamaduni na upekee wa lojistiki. Mahitaji ya kisheria nchini Ujerumani na mipaka ya kimaadili hayajaachwa nje: mbinu za udanganyifu (dark patterns) zinafichuliwa, ili uuze kwa uendelevu na uwajibikaji. Kitabu hiki kimekusudiwa wafanyabiashara wa mtandaoni, wasimamizi wa masoko na waanzilishi wanaotaka kuongeza kiwango chao cha ubadilishaji na wakati huo huo kushinda imani ya wateja wao. Kwa mapendekezo wazi ya vitendo na mifano ya kivitendo – bila tafiti au takwimu zilizobuniwa. Njia yako kuelekea duka la mtandaoni lenye mafanikio na linalowajali wateja inaanzia hapa.",
+      "note_en": "Manuscript completed, editing still pending. Price already set: €14.99 (KDP metadata stated €2.99).",
+      "note_fr": "Manuscrit terminé, relecture encore en attente. Prix déjà fixé : 14,99 € (les métadonnées KDP indiquaient 2,99 €).",
+      "note_sw": "Muswada umekamilika, uhariri bado unasubiri. Bei tayari imewekwa: €14.99 (metadata za KDP zilisema €2.99).",
+      "badge_en": "Editing pending",
+      "badge_fr": "Relecture en attente",
+      "badge_sw": "Uhariri unasubiri",
+      "chapters_en": [
+        "1. The Psychology of Online Buying: Why We Click",
+        "2. Trust as Currency: How to Win Customers",
+        "3. Product Pages That Sell: Psychology Meets Design",
+        "4. Pricing with Psychology: Fair, Transparent, Successful",
+        "5. Social Proof and Reviews: The Influence of Others",
+        "6. Checkout and Abandonment: Recognising and Removing Hurdles",
+        "7. Customer Retention: From First Purchase to Long-Term Relationship",
+        "8. Ethical Boundaries: Recognising and Avoiding Dark Patterns",
+        "9. Legal Basics for Online Retailers in Germany",
+        "10. Selling in Africa and to the Diaspora: Mobile Money, Trust, Logistics"
+      ],
+      "chapters_fr": [
+        "1. Psychologie de l'achat en ligne : pourquoi nous cliquons",
+        "2. La confiance comme monnaie : comment gagner des clients",
+        "3. Des pages produit qui vendent : la psychologie rencontre le design",
+        "4. Fixer les prix avec psychologie : équitable, transparent, efficace",
+        "5. Preuve sociale et avis : l'influence des autres",
+        "6. Paiement et abandons : reconnaître et supprimer les obstacles",
+        "7. Fidélisation : du premier achat à la relation durable",
+        "8. Limites éthiques : reconnaître et éviter les dark patterns",
+        "9. Bases juridiques pour les commerçants en ligne en Allemagne",
+        "10. Vendre en Afrique et à la diaspora : Mobile Money, confiance, logistique"
+      ],
+      "chapters_sw": [
+        "1. Saikolojia ya ununuzi mtandaoni: kwa nini tunabofya",
+        "2. Imani kama sarafu: jinsi ya kushinda wateja",
+        "3. Kurasa za bidhaa zinazouza: saikolojia hukutana na muundo",
+        "4. Kupanga bei kwa saikolojia: haki, uwazi, mafanikio",
+        "5. Ushahidi wa kijamii na maoni: ushawishi wa wengine",
+        "6. Malipo na uachaji: kutambua na kuondoa vikwazo",
+        "7. Kubakisha wateja: kutoka ununuzi wa kwanza hadi uhusiano wa muda mrefu",
+        "8. Mipaka ya kimaadili: kutambua na kuepuka dark patterns",
+        "9. Misingi ya kisheria kwa wafanyabiashara wa mtandaoni nchini Ujerumani",
+        "10. Kuuza Afrika na kwa diaspora: Mobile Money, imani, lojistiki"
+      ]
     },
     {
       "id": "so-erziehung-im-wandel",
@@ -253,7 +415,25 @@
       "sellable": true,
       "badge": null,
       "note": null,
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "The sun had not yet risen when Ama rekindled the fire in the middle of the village. Her daughter Adwoa sat beside her, watching every movement. Ama knew that this would be the most important lesson of her life. In a world that is changing irrevocably, a mother struggles for her daughter's future. Salomon Owona tells the gripping story of Africa's pedagogy before and after the colonial plunder – a book that looks deep into the soul and shows how education, tradition and resilience shape generations. But what really happened when foreign powers came? And what remains when everything has been taken? This work is more than a historical treatise – it is an outcry, a declaration of love and a legacy. For readers who want to understand how colonialism changed not only countries, but minds. A must for everyone interested in African history, pedagogy and the power of community.",
+      "blurb_fr": "Le soleil ne s'était pas encore levé lorsque Ama raviva le feu au milieu du village. Sa fille Adwoa était assise à côté d'elle et observait chaque geste. Ama savait que ce serait la leçon la plus importante de sa vie. Dans un monde qui change irrévocablement, une mère lutte pour l'avenir de sa fille. Salomon Owona raconte l'histoire captivante de la pédagogie africaine avant et après le pillage colonial – un livre qui plonge au fond de l'âme et montre comment l'éducation, la tradition et la résilience façonnent les générations. Mais que s'est-il vraiment passé lorsque les puissances étrangères sont arrivées ? Et que reste-t-il quand tout a été pris ? Cette œuvre est plus qu'un traité historique – c'est un cri, une déclaration d'amour et un héritage. Pour les lecteurs qui veulent comprendre comment le colonialisme a changé non seulement les pays, mais aussi les esprits. Un incontournable pour tous ceux qui s'intéressent à l'histoire africaine, à la pédagogie et à la force de la communauté.",
+      "blurb_sw": "Jua lilikuwa bado halijachomoza wakati Ama alipowasha upya moto katikati ya kijiji. Binti yake Adwoa alikaa kando yake akitazama kila harakati. Ama alijua kwamba huu ungekuwa somo muhimu zaidi maishani mwake. Katika ulimwengu unaobadilika bila kurudi nyuma, mama anapigania mustakabali wa binti yake. Salomon Owona anasimulia hadithi yenye kusisimua ya elimu ya Afrika kabla na baada ya uporaji wa kikoloni – kitabu kinachotazama ndani kabisa ya nafsi na kuonyesha jinsi elimu, mila na ustahimilivu vinavyoumba vizazi. Lakini nini hasa kilitokea wakati mamlaka za kigeni zilipokuja? Na nini kinabaki wakati kila kitu kimechukuliwa? Kazi hii ni zaidi ya mjadala wa kihistoria – ni kilio, tamko la upendo na urithi. Kwa wasomaji wanaotaka kuelewa jinsi ukoloni ulivyobadilisha si nchi tu, bali pia akili. Ni lazima kwa kila anayevutiwa na historia ya Afrika, elimu na nguvu ya jamii.",
+      "chapters_en": [
+        "1. The Roots of African Education: Holism before Colonialism",
+        "2. The Colonisation of Childhood: European Rogue States and Their Educational Dictates",
+        "3. Decolonising Education: Paths to an Afrocentric Future with AI and Digitalisation"
+      ],
+      "chapters_fr": [
+        "1. Les racines de l'éducation africaine : l'holisme avant le colonialisme",
+        "2. La colonisation de l'enfance : les États voyous européens et leurs diktats éducatifs",
+        "3. Décoloniser l'éducation : voies vers un avenir afrocentrique avec l'IA et le numérique"
+      ],
+      "chapters_sw": [
+        "1. Mizizi ya elimu ya Kiafrika: ukamilifu kabla ya ukoloni",
+        "2. Ukoloni wa utoto: mataifa ya kihuni ya Ulaya na amri zao za elimu",
+        "3. Kuondoa ukoloni katika elimu: njia kuelekea mustakabali wa Afrocentric kwa AI na udigitali"
+      ]
     },
     {
       "id": "so-entmachtete-denker",
@@ -294,7 +474,25 @@
       "sellable": true,
       "badge": null,
       "note": null,
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "In 1948, a young Senegalese physicist and historian, Cheikh Anta Diop, published a work that would change the foundation of African historiography forever. But instead of recognition, he earned the wrath of the powerful. In “The Disempowered Thinkers”, Salomon Owona reveals the shocking truth: how the CIA, FBI, USA, UN and IMF systematically targeted five of the most brilliant African intellectuals in order to suppress their revolutionary ideas. From Diop to Frantz Fanon and other pioneering thinkers – these thinkers dared to challenge the imperialist order. Their common bond: the unshakeable fight for a free and just world. But the empires struck back. Dive into a gripping historical analysis that shows why their ideas are more relevant today than ever. A book that exposes the hidden mechanisms of power and gives food for thought.",
+      "blurb_fr": "En 1948, un jeune physicien et historien sénégalais, Cheikh Anta Diop, publia un travail qui allait changer à jamais le fondement de l'historiographie africaine. Mais au lieu de la reconnaissance, il récolta la colère des puissants. Dans « Les penseurs dépossédés », Salomon Owona révèle la vérité choquante : comment la CIA, le FBI, les États-Unis, l'ONU et le FMI ont systématiquement pris pour cible cinq des plus brillants intellectuels africains afin d'étouffer leurs idées révolutionnaires. De Diop à Frantz Fanon et à d'autres penseurs pionniers – ces penseurs ont osé défier l'ordre impérialiste. Leur lien commun : le combat inébranlable pour un monde libre et juste. Mais les empires ont riposté. Plongez dans une analyse historique captivante qui montre pourquoi leurs idées sont aujourd'hui plus actuelles que jamais. Un livre qui dévoile les mécanismes cachés du pouvoir et donne à réfléchir.",
+      "blurb_sw": "Mnamo 1948, mwanafizikia na mwanahistoria mchanga wa Senegal, Cheikh Anta Diop, alichapisha kazi ambayo ingebadilisha milele msingi wa uandishi wa historia ya Afrika. Lakini badala ya kutambuliwa, alipata hasira za wenye nguvu. Katika “Wafikiri Waliopokonywa Nguvu”, Salomon Owona anafichua ukweli wenye kushtua: jinsi CIA, FBI, Marekani, Umoja wa Mataifa na IMF zilivyowalenga kwa utaratibu wasomi watano mahiri zaidi wa Afrika ili kukandamiza mawazo yao ya kimapinduzi. Kuanzia Diop hadi Frantz Fanon na waanzilishi wengine – wafikiri hawa walithubutu kupinga utaratibu wa kiimperiali. Kiungo chao cha pamoja: mapambano yasiyoyumba kwa ulimwengu huru na wenye haki. Lakini falme zilijibu kwa nguvu. Ingia ndani ya uchambuzi wa kihistoria wenye kusisimua unaoonyesha kwa nini mawazo yao ni muhimu leo zaidi kuliko wakati wowote. Kitabu kinachofichua mifumo iliyofichika ya mamlaka na kukuchochea kufikiri.",
+      "chapters_en": [
+        "1. The Common Bond: Five Thinkers against the Imperialist Order",
+        "2. In the Sights of the Empires: FBI, CIA, USA, UN and IMF",
+        "3. The Legacy: Why Their Ideas Are More Relevant Today Than Ever"
+      ],
+      "chapters_fr": [
+        "1. Le lien commun : cinq penseurs contre l'ordre impérialiste",
+        "2. Dans le viseur des empires : FBI, CIA, États-Unis, ONU et FMI",
+        "3. L'héritage : pourquoi leurs idées sont aujourd'hui plus actuelles que jamais"
+      ],
+      "chapters_sw": [
+        "1. Kiungo cha pamoja: wafikiri watano dhidi ya utaratibu wa kiimperiali",
+        "2. Kwenye shabaha ya falme: FBI, CIA, Marekani, UN na IMF",
+        "3. Urithi: kwa nini mawazo yao ni muhimu leo zaidi kuliko wakati wowote"
+      ]
     },
     {
       "id": "so-rassismuserfahrungen-schwarzer-frauen",
@@ -335,7 +533,25 @@
       "sellable": true,
       "badge": null,
       "note": null,
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "Fatima Diallo has learned to lower her voice. In meetings she speaks more slowly, more deliberately, as if every word were a chess move. She wears clothes in muted colours, never too conspicuous, never too provocative. Because as a Black woman in Germany she knows: every misstep will be held against her. This book is more than an analysis – it is an unsparing look behind the façade of a society that pretends to be tolerant. Salomon Owona traces the lives of Fatima and many others who fight daily against the glass ceiling of black and white, who stand in the focus of gazes and constantly have to put up with the wrong question about integration. A gripping, stirring work that exposes the hidden mechanisms of racism in the world of work and in public life. For everyone who wants to understand why integration is not the answer – and what it really means to be Black in Germany.",
+      "blurb_fr": "Fatima Diallo a appris à baisser la voix. En réunion, elle parle plus lentement, plus posément, comme si chaque mot était un coup d'échecs. Elle porte des vêtements aux couleurs discrètes, jamais trop voyants, jamais trop provocants. Car en tant que femme noire en Allemagne, elle le sait : chaque faux pas lui sera reproché. Ce livre est plus qu'une analyse – c'est un regard sans concession derrière la façade d'une société qui prétend être tolérante. Salomon Owona retrace la vie de Fatima et de beaucoup d'autres qui luttent chaque jour contre le plafond de verre du noir et blanc, qui sont au centre des regards et doivent constamment supporter la fausse question de l'intégration. Une œuvre captivante et bouleversante qui dévoile les mécanismes cachés du racisme dans le monde du travail et dans l'espace public. Pour tous ceux qui veulent comprendre pourquoi l'intégration n'est pas la réponse – et ce que signifie vraiment être Noir en Allemagne.",
+      "blurb_sw": "Fatima Diallo amejifunza kupunguza sauti yake. Katika mikutano anazungumza polepole zaidi, kwa makusudi zaidi, kana kwamba kila neno ni hatua ya chesi. Anavaa nguo za rangi tulivu, kamwe si zenye kuonekana sana, kamwe si za kuchokoza. Kwa sababu kama mwanamke Mweusi nchini Ujerumani anajua: kila kosa litahesabiwa dhidi yake. Kitabu hiki ni zaidi ya uchambuzi – ni mtazamo usio na huruma nyuma ya pazia la jamii inayojifanya yenye uvumilivu. Salomon Owona anafuatilia maisha ya Fatima na wengine wengi wanaopigana kila siku dhidi ya dari ya kioo ya weusi na weupe, walio katikati ya macho ya watu na wanaolazimika kuvumilia daima swali lisilo sahihi kuhusu ujumuishaji. Kazi yenye kusisimua na kuamsha hisia inayofichua mifumo iliyofichika ya ubaguzi katika ulimwengu wa kazi na maisha ya umma. Kwa kila anayetaka kuelewa kwa nini ujumuishaji si jibu – na maana halisi ya kuwa Mweusi nchini Ujerumani.",
+      "chapters_en": [
+        "1. The Glass Ceiling of Black and White",
+        "2. In the Focus of Gazes",
+        "3. The Wrong Question about Integration"
+      ],
+      "chapters_fr": [
+        "1. Le plafond de verre du noir et blanc",
+        "2. Au centre des regards",
+        "3. La fausse question de l'intégration"
+      ],
+      "chapters_sw": [
+        "1. Dari ya kioo ya weusi na weupe",
+        "2. Katikati ya macho ya watu",
+        "3. Swali lisilo sahihi kuhusu ujumuishaji"
+      ]
     },
     {
       "id": "so-binaere-spiritualitaet-westafrika",
@@ -376,7 +592,25 @@
       "sellable": true,
       "badge": null,
       "note": null,
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "Did you know that the binary system, the foundation of our modern computer technology, has its roots not in Europe, but in the ancient spiritual practices of West Africa? This surprising truth is revealed in this compact guide. Immerse yourself in the fascinating world of Yoruba Ifá divination, where the patterns of the oracle reflect the dual nature of being. Explore Dogon cosmology, which describes the order of the cosmos through the duality of creation. Follow the journey of this knowledge from West Africa to Europe and discover how spiritual concepts influenced the technological revolution. With clear evidence and comprehensible arguments, Salomon Owona shows that the origins of the binary system are deeply rooted in African spirituality. A must for everyone interested in hidden history, philosophy and the connection between ancient wisdom and modern science. Expand your horizons and let yourself be surprised by this alternative perspective on the history of knowledge.",
+      "blurb_fr": "Saviez-vous que le système binaire, fondement de notre technologie informatique moderne, a ses racines non pas en Europe, mais dans les anciennes pratiques spirituelles d'Afrique de l'Ouest ? Cette vérité surprenante est révélée dans ce guide compact. Plongez dans le monde fascinant de la divination Ifá des Yoruba, où les motifs de l'oracle reflètent la nature duale de l'être. Explorez la cosmologie Dogon, qui décrit l'ordre du cosmos à travers la dualité de la création. Suivez le voyage de ce savoir de l'Afrique de l'Ouest vers l'Europe et découvrez comment des concepts spirituels ont influencé la révolution technologique. Avec des preuves claires et des arguments compréhensibles, Salomon Owona montre que les origines du système binaire sont profondément enracinées dans la spiritualité africaine. Un incontournable pour tous ceux qui s'intéressent à l'histoire cachée, à la philosophie et au lien entre sagesse ancienne et science moderne. Élargissez vos horizons et laissez-vous surprendre par cette perspective alternative sur l'histoire du savoir.",
+      "blurb_sw": "Je, ulijua kwamba mfumo wa binari, msingi wa teknolojia yetu ya kisasa ya kompyuta, una mizizi yake si Ulaya, bali katika desturi za kiroho za kale za Afrika Magharibi? Ukweli huu wa kushangaza unafichuliwa katika mwongozo huu mfupi. Zama katika ulimwengu wa kuvutia wa uaguzi wa Ifá wa Wayoruba, ambapo michoro ya orakali huakisi asili yenye pande mbili ya uhai. Chunguza kosmolojia ya Wadogon, inayoelezea utaratibu wa ulimwengu kupitia uwili wa uumbaji. Fuata safari ya maarifa haya kutoka Afrika Magharibi hadi Ulaya na ugundue jinsi dhana za kiroho zilivyoathiri mapinduzi ya teknolojia. Kwa ushahidi wazi na hoja zinazoeleweka, Salomon Owona anaonyesha kwamba asili ya mfumo wa binari imejikita kwa kina katika umizimu wa Kiafrika. Ni lazima kwa kila anayevutiwa na historia iliyofichika, falsafa na uhusiano kati ya hekima ya kale na sayansi ya kisasa. Panua upeo wako na ushangazwe na mtazamo huu mbadala juu ya historia ya maarifa.",
+      "chapters_en": [
+        "1. The Legacy of the Ancestors: The Ifá Divination of the Yoruba",
+        "2. The Order of the Cosmos: Dogon Cosmology and the Duality of Creation",
+        "3. The Journey of Knowledge: From West Africa to Europe"
+      ],
+      "chapters_fr": [
+        "1. L'héritage des ancêtres : la divination Ifá des Yoruba",
+        "2. L'ordre du cosmos : la cosmologie Dogon et la dualité de la création",
+        "3. Le voyage du savoir : de l'Afrique de l'Ouest vers l'Europe"
+      ],
+      "chapters_sw": [
+        "1. Urithi wa mababu: uaguzi wa Ifá wa Wayoruba",
+        "2. Utaratibu wa ulimwengu: kosmolojia ya Wadogon na uwili wa uumbaji",
+        "3. Safari ya maarifa: kutoka Afrika Magharibi hadi Ulaya"
+      ]
     },
     {
       "id": "so-algorithmus-falle",
@@ -417,7 +651,25 @@
       "sellable": true,
       "badge": null,
       "note": null,
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "It did not begin with a loud bang, but with a quiet, steady loss. In a café in Nairobi, between the scent of coffee and street dust, I noticed how my feed was slowly changing me – and how it was alienating me from myself. This book is the story of a journey into the depths of the algorithms that shape our perception, reinforce our prejudices and smuggle racism into our social media. From the first cracks in the digital façade to the hidden maps that reveal the power structures behind the screens, Salomon Owona reveals how algorithms manipulate not only our data, but also our identity. A gripping, personal account that shows how we can regain control of our own story – before it is too late.",
+      "blurb_fr": "Cela n'a pas commencé par un grand fracas, mais par une perte silencieuse et constante. Dans un café de Nairobi, entre le parfum du café et la poussière des rues, j'ai remarqué comment mon fil me changeait lentement – et comment il m'éloignait de moi-même. Ce livre est l'histoire d'un voyage dans les profondeurs des algorithmes qui façonnent notre perception, renforcent nos préjugés et introduisent le racisme dans nos réseaux sociaux. Des premières fissures de la façade numérique aux cartes cachées qui révèlent les structures de pouvoir derrière les écrans, Salomon Owona révèle comment les algorithmes manipulent non seulement nos données, mais aussi notre identité. Un récit captivant et personnel qui montre comment nous pouvons reprendre le contrôle de notre propre histoire – avant qu'il ne soit trop tard.",
+      "blurb_sw": "Haikuanza kwa mshindo mkubwa, bali kwa upotevu wa kimya na wa kudumu. Katika mkahawa mmoja jijini Nairobi, kati ya harufu ya kahawa na vumbi la mitaani, niliona jinsi mkondo wangu (feed) ulivyokuwa ukinibadilisha polepole – na jinsi ulivyokuwa ukinitenga na nafsi yangu. Kitabu hiki ni hadithi ya safari katika vina vya algoriti zinazounda mtazamo wetu, kuimarisha chuki zetu na kuingiza ubaguzi katika mitandao yetu ya kijamii. Kuanzia nyufa za kwanza katika uso wa kidijitali hadi ramani zilizofichika zinazofichua miundo ya mamlaka nyuma ya skrini, Salomon Owona anafichua jinsi algoriti zinavyodhibiti si data zetu tu, bali pia utambulisho wetu. Simulizi yenye kusisimua na ya kibinafsi inayoonyesha jinsi tunavyoweza kurejesha udhibiti wa hadithi yetu wenyewe – kabla haijachelewa.",
+      "chapters_en": [
+        "1. The First Break",
+        "2. Traces in the Fog",
+        "3. The Hidden Map"
+      ],
+      "chapters_fr": [
+        "1. La première rupture",
+        "2. Des traces dans le brouillard",
+        "3. La carte cachée"
+      ],
+      "chapters_sw": [
+        "1. Ufa wa kwanza",
+        "2. Nyayo katika ukungu",
+        "3. Ramani iliyofichika"
+      ]
     },
     {
       "id": "so-schwarze-persoenlichkeiten",
@@ -458,7 +710,25 @@
       "sellable": true,
       "badge": null,
       "note": null,
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "Imagine the European Renaissance – that flowering of art, science and philosophy – would not have been possible without African knowledge. This book reveals the hidden threads of a global history in which Black personalities were far more than marginal figures. From the ancient geniuses of Africa who changed the world, to courageous resistance fighters who defied empires, to the pioneers of the 21st century who are redefining excellence: this compact guide shows how deeply the influence of Black people is rooted in our civilisation. Embark on a journey that will change your understanding of history forever – gripping, enlightening and full of surprising twists.",
+      "blurb_fr": "Imaginez que la Renaissance européenne – cette floraison de l'art, de la science et de la philosophie – n'aurait pas été possible sans le savoir africain. Ce livre révèle les fils cachés d'une histoire mondiale dans laquelle les personnalités noires étaient bien plus que des figures marginales. Des génies antiques de l'Afrique qui ont changé le monde, aux résistants courageux qui ont défié les empires, jusqu'aux pionniers du XXIe siècle qui redéfinissent l'excellence : ce guide compact montre à quel point l'influence des Noirs est profondément enracinée dans notre civilisation. Embarquez pour un voyage qui changera à jamais votre compréhension de l'histoire – captivant, éclairant et plein de rebondissements surprenants.",
+      "blurb_sw": "Fikiria Renaissance ya Ulaya – ule maua wa sanaa, sayansi na falsafa – isingekuwa imewezekana bila maarifa ya Kiafrika. Kitabu hiki kinafichua nyuzi zilizofichika za historia ya dunia ambapo watu Weusi walikuwa zaidi sana kuliko wahusika wa pembeni. Kuanzia wajanja wa kale wa Afrika walioubadilisha ulimwengu, wapiganaji wa upinzani wenye ujasiri waliopinga falme, hadi waanzilishi wa karne ya 21 wanaofafanua upya ubora: mwongozo huu mfupi unaonyesha jinsi ushawishi wa watu Weusi ulivyojikita kwa kina katika ustaarabu wetu. Anza safari itakayobadilisha milele uelewa wako wa historia – yenye kusisimua, yenye kuelimisha na iliyojaa migeuko ya kushangaza.",
+      "chapters_en": [
+        "1. The Forgotten Foundation: Africa's Ancient Geniuses and Their World Changes",
+        "2. Resistance as a Way of Life: Personalities Who Defied Empires",
+        "3. The New Horizons: Black Excellence in the 21st Century"
+      ],
+      "chapters_fr": [
+        "1. Le fondement oublié : les génies antiques de l'Afrique et leurs transformations du monde",
+        "2. La résistance comme art de vivre : des personnalités qui ont défié les empires",
+        "3. Les nouveaux horizons : l'excellence noire au XXIe siècle"
+      ],
+      "chapters_sw": [
+        "1. Msingi uliosahaulika: wajanja wa kale wa Afrika na mabadiliko yao ya ulimwengu",
+        "2. Upinzani kama sanaa ya maisha: watu waliopinga falme",
+        "3. Upeo mpya: ubora wa Weusi katika karne ya 21"
+      ]
     },
     {
       "id": "so-afrikas-weg-in-die-freiheit",
@@ -499,7 +769,25 @@
       "sellable": true,
       "badge": null,
       "note": null,
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "In 1885, the powerful of Europe met in Berlin to carve up a continent they had never set foot on. The Berlin Congo Conference sealed Africa's fate for a century – and laid the foundation for an economic dependence that still resonates today. In this eye-opening book, Salomon Owona reveals the hidden mechanisms with which the West controlled Africa's riches: from colonial trade monopolies to resource wars to modern debt traps. But times are changing. Africa is earning its rise – and the West faces a historic choice: adapt or fall behind.\n\n“Africa's Independence” shows how the West can use this economic opportunity directly, without one continent growing at the expense of the other. A concise, fact-rich wake-up call for everyone who wants to understand why Africa's future is also the future of the West.\n\nRead now and rediscover the unwritten history of the global economy.",
+      "blurb_fr": "En 1885, les puissants d'Europe se sont réunis à Berlin pour découper un continent où ils n'avaient jamais mis les pieds. La conférence de Berlin sur le Congo a scellé le destin de l'Afrique pour un siècle – et a posé les fondations d'une dépendance économique qui résonne encore aujourd'hui. Dans ce livre révélateur, Salomon Owona dévoile les mécanismes cachés par lesquels l'Occident a contrôlé les richesses de l'Afrique : des monopoles commerciaux coloniaux aux guerres des ressources, jusqu'aux pièges modernes de la dette. Mais les temps changent. L'Afrique gagne son essor – et l'Occident fait face à un choix historique : s'adapter ou rester à la traîne.\n\n« L'indépendance de l'Afrique » montre comment l'Occident peut saisir cette opportunité économique sans détours, sans qu'un continent ne croisse aux dépens de l'autre. Un signal d'alarme concis et riche en faits pour tous ceux qui veulent comprendre pourquoi l'avenir de l'Afrique est aussi l'avenir de l'Occident.\n\nLisez-le maintenant et redécouvrez l'histoire non écrite de l'économie mondiale.",
+      "blurb_sw": "Mnamo 1885, wenye nguvu wa Ulaya walikutana Berlin kugawanya bara ambalo hawakuwahi kukanyaga. Mkutano wa Berlin wa Kongo uliifunga hatima ya Afrika kwa karne moja – na kuweka msingi wa utegemezi wa kiuchumi unaoendelea hadi leo. Katika kitabu hiki kinachofungua macho, Salomon Owona anafichua mifumo iliyofichika ambayo Magharibi ilidhibiti utajiri wa Afrika: kutoka ukiritimba wa biashara ya kikoloni, vita vya rasilimali, hadi mitego ya kisasa ya madeni. Lakini nyakati zinabadilika. Afrika inajipatia kuinuka kwake – na Magharibi inakabiliwa na uchaguzi wa kihistoria: kubadilika au kubaki nyuma.\n\n“Uhuru wa Afrika” unaonyesha jinsi Magharibi inavyoweza kutumia fursa hii ya kiuchumi moja kwa moja, bila bara moja kukua kwa gharama ya lingine. Wito wa kuamsha, mfupi na wenye ukweli mwingi, kwa kila anayetaka kuelewa kwa nini mustakabali wa Afrika ni pia mustakabali wa Magharibi.\n\nSoma sasa na ugundue upya historia isiyoandikwa ya uchumi wa dunia.",
+      "chapters_en": [
+        "1. The Making of the Myth: From Colonial Trade to Independence",
+        "2. Resource Wars and Debt Traps: How the West Secured Its Power",
+        "3. The Future of Economic Relations: Africa's Rise without Western Decline"
+      ],
+      "chapters_fr": [
+        "1. La naissance du mythe : du commerce colonial à l'indépendance",
+        "2. Guerres des ressources et pièges de la dette : comment l'Occident a assuré son pouvoir",
+        "3. L'avenir des relations économiques : l'essor de l'Afrique sans le déclin de l'Occident"
+      ],
+      "chapters_sw": [
+        "1. Kuzaliwa kwa hekaya: kutoka biashara ya kikoloni hadi uhuru",
+        "2. Vita vya rasilimali na mitego ya madeni: jinsi Magharibi ilivyolinda nguvu zake",
+        "3. Mustakabali wa mahusiano ya kiuchumi: kuinuka kwa Afrika bila kushuka kwa Magharibi"
+      ]
     },
     {
       "id": "so-westafrika-falle",
@@ -540,7 +828,25 @@
       "sellable": true,
       "badge": null,
       "note": null,
-      "format": "EPUB"
+      "format": "EPUB",
+      "blurb_en": "An invisible pact that has undermined West Africa's prosperity for almost 80 years. In December 1945, shortly after the end of the Second World War, the French finance minister signed a decree that sealed the monetary order in the African colonies for decades. The CFA franc was born – a currency that to this day ties more than 14 West African countries to France's financial system. In 'The West Africa Trap', Salomon Owona reveals the true mechanisms behind this colonial legacy: an invisible tax that drains billions from the region every year, and a system that systematically prevents economic independence. From the birth of the colonial currency to the hidden outflows to the courageous resistance movements – this book shows how France's monetary power works without detours and what paths to sovereignty exist. A necessary book for everyone who wants to understand how modern dependencies arise and how they can be broken.",
+      "blurb_fr": "Un pacte invisible qui mine la prospérité de l'Afrique de l'Ouest depuis près de 80 ans. En décembre 1945, peu après la fin de la Seconde Guerre mondiale, le ministre français des Finances signa un décret qui scella l'ordre monétaire dans les colonies africaines pour des décennies. Le franc CFA était né – une monnaie qui lie encore aujourd'hui plus de 14 pays d'Afrique de l'Ouest au système financier français. Dans « Le piège de l'Afrique de l'Ouest », Salomon Owona révèle les véritables mécanismes derrière cet héritage colonial : une taxe invisible qui retire chaque année des milliards à la région, et un système qui empêche systématiquement l'indépendance économique. De la naissance de la monnaie coloniale aux flux cachés, jusqu'aux courageux mouvements de résistance – ce livre montre comment fonctionne sans détours la puissance monétaire de la France et quelles voies mènent à la souveraineté. Un livre nécessaire pour tous ceux qui veulent comprendre comment naissent les dépendances modernes et comment elles peuvent être brisées.",
+      "blurb_sw": "Mkataba usioonekana ambao umedhoofisha ustawi wa Afrika Magharibi kwa karibu miaka 80. Mnamo Desemba 1945, muda mfupi baada ya kumalizika kwa Vita vya Pili vya Dunia, waziri wa fedha wa Ufaransa alitia saini amri iliyofunga utaratibu wa kifedha katika makoloni ya Afrika kwa miongo mingi. Faranga ya CFA ilizaliwa – sarafu ambayo hadi leo inazifunga nchi zaidi ya 14 za Afrika Magharibi kwenye mfumo wa fedha wa Ufaransa. Katika 'Mtego wa Afrika Magharibi', Salomon Owona anafichua mifumo halisi nyuma ya urithi huu wa kikoloni: kodi isiyoonekana inayochota mabilioni kutoka kanda hii kila mwaka, na mfumo unaozuia kwa utaratibu uhuru wa kiuchumi. Kuanzia kuzaliwa kwa sarafu ya kikoloni, mtiririko uliofichika, hadi harakati za upinzani zenye ujasiri – kitabu hiki kinaonyesha jinsi nguvu ya kifedha ya Ufaransa inavyofanya kazi bila mizunguko na njia zipi za uhuru zipo. Kitabu muhimu kwa kila anayetaka kuelewa jinsi utegemezi wa kisasa unavyotokea na jinsi unavyoweza kuvunjwa.",
+      "chapters_en": [
+        "1. The Birth of a Colonial Currency",
+        "2. The Invisible Tax: How the CFA Franc Drains Prosperity from West Africa",
+        "3. The Departure: Resistance and Paths to Monetary Sovereignty"
+      ],
+      "chapters_fr": [
+        "1. La naissance d'une monnaie coloniale",
+        "2. La taxe invisible : comment le franc CFA retire la prospérité de l'Afrique de l'Ouest",
+        "3. Le départ : résistance et voies vers la souveraineté monétaire"
+      ],
+      "chapters_sw": [
+        "1. Kuzaliwa kwa sarafu ya kikoloni",
+        "2. Kodi isiyoonekana: jinsi faranga ya CFA inavyochota ustawi kutoka Afrika Magharibi",
+        "3. Kuondoka: upinzani na njia kuelekea uhuru wa kifedha"
+      ]
     },
     {
       "id": "so-netzwerke-des-neokolonialismus",
@@ -582,7 +888,25 @@
       "badge": "Englisch · Coming soon",
       "note": "Englischsprachiges Buch (Essay). Der frühere deutsche Titel lautete „Die Netzwerke des Neokolonialismus“.",
       "format": "EPUB",
-      "subtitle": "From Gunboats to Algorithms: France, the Sahel and the Fight for Digital Sovereignty"
+      "subtitle": "From Gunboats to Algorithms: France, the Sahel and the Fight for Digital Sovereignty",
+      "blurb_fr": "En 1960, quatorze colonies françaises d'Afrique ont hissé leurs propres drapeaux. Le drapeau tricolore est descendu, et les administrateurs sont rentrés chez eux. Une grande partie de ce qu'ils avaient construit est restée en place : une monnaie garantie par la France, des accords de défense et des arrangements miniers.\n\nCe court essai suit ce fil de Paris à Ouagadougou et Niamey. Il demande comment une influence qui reposait autrefois sur des garnisons et des traités voyage aujourd'hui à travers les modèles de crédit, les données et le code, et qui peut construire et posséder ces outils. L'argument est celui de l'auteur, confronté à un dossier documenté : le franc CFA et sa réforme de 2019, le retrait des troupes françaises du Burkina Faso et du Niger en 2023, et les mesures du Niger contre la société d'uranium Orano.\n\nL'essai regarde aussi l'autre côté : les chercheurs, activistes et économistes africains qui travaillent sur la souveraineté numérique, des technologies des langues aux lois sur la protection des données, et les limites de ce qu'ils ont accompli jusqu'ici.\n\nConcis et ouvertement argumenté, il offre un point de départ aux lecteurs qui veulent comprendre comment fonctionne le pouvoir après l'indépendance.",
+      "blurb_sw": "Mnamo 1960, makoloni kumi na manne ya Ufaransa barani Afrika yalipandisha bendera zao wenyewe. Bendera ya rangi tatu ilishuka, na wasimamizi walirudi nyumbani. Mengi ya yale waliyokuwa wamejenga yalibaki mahali pake: sarafu iliyodhaminiwa na Ufaransa, makubaliano ya ulinzi, na mipango ya uchimbaji madini.\n\nInsha hii fupi inafuata uzi huo kutoka Paris hadi Ouagadougou na Niamey. Ina uliza jinsi ushawishi uliokuwa ukitegemea ngome na mikataba unavyosafiri leo kupitia mifumo ya mikopo, data na msimbo, na ni nani anayeweza kujenga na kumiliki zana hizo. Hoja ni ya mwandishi mwenyewe, ikilinganishwa na kumbukumbu zilizoandikwa: faranga ya CFA na mageuzi yake ya 2019, kuondoka kwa wanajeshi wa Ufaransa kutoka Burkina Faso na Niger mnamo 2023, na hatua za Niger dhidi ya kampuni ya uranium Orano.\n\nInsha pia inatazama upande mwingine: watafiti, wanaharakati na wachumi wa Afrika wanaofanya kazi juu ya uhuru wa kidijitali, kutoka teknolojia ya lugha hadi sheria za ulinzi wa data, na mipaka ya kile walichofanikiwa hadi sasa.\n\nKwa ufupi na kwa hoja za wazi, inawapa wasomaji mwanzo kwa wanaotaka kuelewa jinsi mamlaka inavyofanya kazi baada ya uhuru.",
+      "note_en": "English-language book (essay). The former German title was “Die Netzwerke des Neokolonialismus”.",
+      "note_fr": "Livre en anglais (essai). L'ancien titre allemand était « Die Netzwerke des Neokolonialismus ».",
+      "note_sw": "Kitabu cha Kiingereza (insha). Kichwa cha zamani cha Kijerumani kilikuwa “Die Netzwerke des Neokolonialismus”.",
+      "badge_en": "English · Coming soon",
+      "badge_fr": "Anglais · Bientôt disponible",
+      "badge_sw": "Kiingereza · Kinakuja hivi karibuni",
+      "chapters_fr": [
+        "1. L'empire qui n'est jamais parti : des canonnières aux algorithmes",
+        "2. Le gouverneur algorithmique : comment l'apprentissage automatique dirige la néo-colonie",
+        "3. Briser la chaîne algorithmique : résistance africaine et souveraineté numérique"
+      ],
+      "chapters_sw": [
+        "1. Falme ambayo haikuondoka kamwe: kutoka manowari hadi algoriti",
+        "2. Gavana wa kialgoriti: jinsi machine learning inavyoendesha koloni jipya",
+        "3. Kuvunja mnyororo wa kialgoriti: upinzani wa Afrika na uhuru wa kidijitali"
+      ]
     },
     {
       "id": "amazon-horus",
@@ -653,7 +977,52 @@
       "amazonUrl": "https://www.amazon.de/dp/B0GSSFG63W",
       "amazonAsin": "B0GSSFG63W",
       "shortlink": "https://go.owona.de/horus1",
-      "format": "E-Book bei Amazon"
+      "format": "E-Book bei Amazon",
+      "blurb_en": "The sand still burned, although the sun had long since sunk behind the ruins of Merke. Harn felt the heat through the soles of his insulation fabrics – a dull throbbing, as if the earth itself were breathing. But what he took for the last embers of the day is something far more dangerous: an ancient awakening that will change Kemet forever. When Harn stumbles upon the ruins of a forgotten pyramid, he unwittingly unleashes a conflict that pulls gods and humans into a deadly vortex. From the halls of Thebes to the forbidden chambers beneath the sand, he must decide: will he become the tool of the serpent that lurks in hiding, or will the falcon awaken in him, able to restore the balance of the heavens? In a world where every shadow holds a threat and every alliance has its price, a race against time begins – before the darkness devours everything.",
+      "blurb_fr": "Le sable brûlait encore, bien que le soleil eût depuis longtemps sombré derrière les ruines de Merke. Harn sentait la chaleur à travers les semelles de ses tissus isolants – un battement sourd, comme si la terre elle-même respirait. Mais ce qu'il prenait pour les dernières braises du jour est quelque chose de bien plus dangereux : un réveil ancien qui changera Kemet à jamais. Lorsque Harn tombe sur les ruines d'une pyramide oubliée, il déclenche sans le savoir un conflit qui entraîne dieux et humains dans un tourbillon mortel. Des halls de Thèbes aux chambres interdites sous le sable, il doit décider : deviendra-t-il l'outil du serpent qui se cache dans l'ombre, ou le faucon s'éveillera-t-il en lui, capable de rétablir l'équilibre des cieux ? Dans un monde où chaque ombre recèle une menace et où chaque alliance a son prix, une course contre le temps commence – avant que les ténèbres ne dévorent tout.",
+      "blurb_sw": "Mchanga ulikuwa bado unawaka, ingawa jua lilikuwa limezama zamani nyuma ya magofu ya Merke. Harn alihisi joto kupitia nyayo za vitambaa vyake vya kuhami – mdundo mchovu, kana kwamba ardhi yenyewe inapumua. Lakini kile alichokidhani kuwa makaa ya mwisho ya siku ni kitu hatari zaidi: uamsho wa kale utakaoibadilisha Kemet milele. Harn anapojikwaa kwenye magofu ya piramidi iliyosahaulika, anafungua bila kujua mgogoro unaovuta miungu na wanadamu katika kimbunga cha kifo. Kuanzia kumbi za Thebes hadi vyumba vilivyokatazwa chini ya mchanga, lazima aamue: je, atakuwa chombo cha nyoka anayejificha, au tai ataamka ndani yake, anayeweza kurejesha usawa wa mbingu? Katika ulimwengu ambapo kila kivuli kina tishio na kila muungano una bei yake, mbio dhidi ya wakati zinaanza – kabla giza halijameza kila kitu.",
+      "note_en": "No shop file of its own available. The purchase leads to Amazon.",
+      "note_fr": "Aucun fichier propre à la boutique n'est disponible. L'achat mène à Amazon.",
+      "note_sw": "Hakuna faili yake dukani. Ununuzi unaelekea Amazon.",
+      "badge_en": "At Amazon",
+      "badge_fr": "Sur Amazon",
+      "badge_sw": "Kwenye Amazon",
+      "chapters_en": [
+        "1. The Scream in the Sand",
+        "2. The Falcon Awakens",
+        "3. The Serpent's Offer",
+        "4. The Hall of Eyes",
+        "5. Storm over Thebes",
+        "6. The Heart of Darkness",
+        "7. The Temptation of the Throne",
+        "8. Ascent to the Pyramid",
+        "9. Duel of the Gods",
+        "10. The Sky in Balance"
+      ],
+      "chapters_fr": [
+        "1. Le cri dans le sable",
+        "2. Le faucon s'éveille",
+        "3. L'offre du serpent",
+        "4. La salle des yeux",
+        "5. Tempête sur Thèbes",
+        "6. Le cœur des ténèbres",
+        "7. La tentation du trône",
+        "8. Ascension vers la pyramide",
+        "9. Duel des dieux",
+        "10. Le ciel en équilibre"
+      ],
+      "chapters_sw": [
+        "1. Kilio katika mchanga",
+        "2. Tai anaamka",
+        "3. Ofa ya nyoka",
+        "4. Ukumbi wa macho",
+        "5. Dhoruba juu ya Thebes",
+        "6. Moyo wa giza",
+        "7. Jaribu la kiti cha enzi",
+        "8. Kupanda kuelekea piramidi",
+        "9. Pambano la miungu",
+        "10. Mbingu katika usawa"
+      ]
     },
     {
       "id": "amazon-ra",
@@ -724,7 +1093,52 @@
       "amazonUrl": "https://www.amazon.de/dp/B0GSWT8YYT",
       "amazonAsin": "B0GSWT8YYT",
       "shortlink": "https://go.owona.de/Ra1",
-      "format": "E-Book bei Amazon"
+      "format": "E-Book bei Amazon",
+      "blurb_en": "The light came too early. Rat felt it before the first alarm tones shrilled through the control chamber of the sun ship Ra. A trembling in the web of conduits, a restless pulsing in the energy streams that flowed through the ancient halls. The cycle that has regulated life in the ship for aeons is collapsing. Rat, a guardian of the last humans, faces an impossible choice: should he maintain order at any price, or follow the tempting but dangerous call from the forbidden sector Meridian? Together with the enigmatic AI Thot, he embarks on a journey into the heart of chaos, where the archives of the creators slumber and the truth about Ra awaits – a truth that could change everything and kindle a new sun. A gripping science fiction thriller about technology, fate and the high price of survival.",
+      "blurb_fr": "La lumière est arrivée trop tôt. Rat l'a sentie avant que les premières alarmes ne stridulent dans la chambre de contrôle du vaisseau solaire Râ. Un tremblement dans le réseau des conduits, une pulsation inquiète dans les flux d'énergie qui traversaient les halls anciens. Le cycle qui régule la vie dans le vaisseau depuis des éons s'effondre. Rat, un gardien des derniers humains, fait face à un choix impossible : doit-il maintenir l'ordre à tout prix, ou suivre l'appel tentant mais dangereux du secteur interdit Méridian ? Avec l'énigmatique IA Thot, il entreprend un voyage au cœur du chaos, où sommeillent les archives des créateurs et où attend la vérité sur Râ – une vérité qui pourrait tout changer et allumer un nouveau soleil. Un thriller de science-fiction captivant sur la technologie, le destin et le prix élevé de la survie.",
+      "blurb_sw": "Mwanga ulikuja mapema mno. Rat aliuona kabla ya sauti za kwanza za tahadhari kupiga kelele katika chumba cha udhibiti cha meli ya jua Ra. Mtetemeko katika mtandao wa mifereji, mdundo usiotulia katika mikondo ya nishati iliyokuwa ikitiririka katika kumbi za kale. Mzunguko ambao umeongoza maisha melini kwa enzi nyingi unaporomoka. Rat, mlinzi wa wanadamu wa mwisho, anakabiliwa na uchaguzi usiowezekana: je, adumishe utaratibu kwa gharama yoyote, au afuate mwito wenye kushawishi lakini hatari kutoka sekta iliyokatazwa Meridian? Pamoja na AI ya ajabu Thot, anaanza safari kuelekea moyoni mwa machafuko, ambapo nyaraka za waumbaji zimelala na ukweli kuhusu Ra unasubiri – ukweli ambao unaweza kubadilisha kila kitu na kuwasha jua jipya. Hadithi ya kusisimua ya sayansi ya kubuni kuhusu teknolojia, hatima na bei kubwa ya kuishi.",
+      "note_en": "No shop file of its own available. The purchase leads to Amazon.",
+      "note_fr": "Aucun fichier propre à la boutique n'est disponible. L'achat mène à Amazon.",
+      "note_sw": "Hakuna faili yake dukani. Ununuzi unaelekea Amazon.",
+      "badge_en": "At Amazon",
+      "badge_fr": "Sur Amazon",
+      "badge_sw": "Kwenye Amazon",
+      "chapters_en": [
+        "1. The Cycle Breaks",
+        "2. Battle in Silence",
+        "3. The Voice from Meridian",
+        "4. Archive of the Creators",
+        "5. The Pact",
+        "6. Lies for the Light",
+        "7. The Split",
+        "8. Thot's Sacrifice",
+        "9. Diving into the Chaos Core",
+        "10. New Sun"
+      ],
+      "chapters_fr": [
+        "1. Le cycle se brise",
+        "2. Bataille dans le silence",
+        "3. La voix de Méridian",
+        "4. Archive des créateurs",
+        "5. Le pacte",
+        "6. Des mensonges pour la lumière",
+        "7. La scission",
+        "8. Le sacrifice de Thot",
+        "9. Plongée dans le noyau du chaos",
+        "10. Nouveau soleil"
+      ],
+      "chapters_sw": [
+        "1. Mzunguko unavunjika",
+        "2. Vita katika ukimya",
+        "3. Sauti kutoka Meridian",
+        "4. Hifadhi ya waumbaji",
+        "5. Mkataba",
+        "6. Uongo kwa ajili ya mwanga",
+        "7. Mgawanyiko",
+        "8. Sadaka ya Thot",
+        "9. Kuzama katika kiini cha machafuko",
+        "10. Jua jipya"
+      ]
     },
     {
       "id": "amazon-eshus",
@@ -795,7 +1209,52 @@
       "amazonUrl": "https://www.amazon.de/dp/B0GHQ3L38Y",
       "amazonAsin": "B0GHQ3L38Y",
       "shortlink": "https://go.owona.de/Eshus%20Algorithmus",
-      "format": "E-Book bei Amazon"
+      "format": "E-Book bei Amazon",
+      "blurb_en": "The alarm clock did not buzz. It pulsed – a gentle, rhythmic pressure against Runde's temple that began exactly at the moment his sleep cycles reached the optimal waking point. That is how a day begins in a world perfectly orchestrated by algorithms. But when Runde reaches a crossroads that was not foreseen in his life path, he discovers cracks in the system. A mysterious guardian knocks at his door, and suddenly the world speaks a language of consequences he never learned. In this high-tech dystopia, reminiscent of the works of Dave Eggers or Neal Shusterman, a young man must find out who is really pulling the strings. Is his life really optimal – or only an illusion? Follow Runde on a dangerous path that leads him to the heart of Ilé-Ifẹ̀, where a final decision will change not only his fate, but the entire system. A gripping novel about technology, free will and the price of the perfect path.",
+      "blurb_fr": "Le réveil ne vibrait pas. Il pulsait – une pression douce et rythmée contre la tempe de Runde, qui commençait exactement au moment où ses cycles de sommeil atteignaient le point de réveil optimal. C'est ainsi que commence une journée dans un monde parfaitement orchestré par les algorithmes. Mais lorsque Runde arrive à un carrefour qui n'était pas prévu dans son parcours de vie, il découvre des fissures dans le système. Un gardien mystérieux frappe à sa porte, et soudain le monde parle un langage de conséquences qu'il n'a jamais appris. Dans cette dystopie high-tech, qui rappelle les œuvres de Dave Eggers ou Neal Shusterman, un jeune homme doit découvrir qui tire vraiment les ficelles. Sa vie est-elle vraiment optimale – ou seulement une illusion ? Suivez Runde sur un chemin dangereux qui le mène au cœur d'Ilé-Ifẹ̀, où une décision finale changera non seulement son destin, mais tout le système. Un roman captivant sur la technologie, le libre arbitre et le prix du chemin parfait.",
+      "blurb_sw": "Kengele ya kuamsha haikulia. Ilipiga mdundo – shinikizo laini na la mdundo dhidi ya paji la Runde lililoanza hasa wakati mizunguko yake ya usingizi ilipofikia kiwango bora cha kuamka. Hivyo ndivyo siku inavyoanza katika ulimwengu uliopangwa kikamilifu na algoriti. Lakini Runde anapofika kwenye makutano ambayo hayakutabiriwa katika njia ya maisha yake, anagundua nyufa katika mfumo. Mlinzi wa ajabu anagonga mlangoni kwake, na ghafla ulimwengu unazungumza lugha ya matokeo ambayo hakuwahi kujifunza. Katika dystopia hii ya teknolojia ya juu, inayokumbusha kazi za Dave Eggers au Neal Shusterman, kijana lazima agundue ni nani hasa anayeshika kamba. Je, maisha yake ni bora kweli – au ni udanganyifu tu? Mfuate Runde katika njia hatari inayompeleka hadi moyoni mwa Ilé-Ifẹ̀, ambapo uamuzi wa mwisho utabadilisha si hatima yake tu, bali mfumo mzima. Riwaya yenye kusisimua kuhusu teknolojia, hiari huru na bei ya njia kamili.",
+      "note_en": "No shop file of its own available. The purchase leads to Amazon.",
+      "note_fr": "Aucun fichier propre à la boutique n'est disponible. L'achat mène à Amazon.",
+      "note_sw": "Hakuna faili yake dukani. Ununuzi unaelekea Amazon.",
+      "badge_en": "At Amazon",
+      "badge_fr": "Sur Amazon",
+      "badge_sw": "Kwenye Amazon",
+      "chapters_en": [
+        "1. The Path of Least Resistance",
+        "2. The First Crossroads",
+        "3. The Guardian Knocks",
+        "4. The Language of Consequences",
+        "5. The Trickster in the System",
+        "6. The Illusion of Optimality",
+        "7. The Price of the Path",
+        "8. The Heart of Ilé-Ifẹ̀",
+        "9. The Final Decision",
+        "10. The Paths Open Up"
+      ],
+      "chapters_fr": [
+        "1. Le chemin de moindre résistance",
+        "2. Le premier carrefour",
+        "3. Le gardien frappe à la porte",
+        "4. Le langage des conséquences",
+        "5. Le trickster dans le système",
+        "6. L'illusion de l'optimalité",
+        "7. Le prix du chemin",
+        "8. Le cœur d'Ilé-Ifẹ̀",
+        "9. La décision finale",
+        "10. Les chemins s'ouvrent"
+      ],
+      "chapters_sw": [
+        "1. Njia ya upinzani mdogo zaidi",
+        "2. Makutano ya kwanza",
+        "3. Mlinzi anagonga",
+        "4. Lugha ya matokeo",
+        "5. Mjanja katika mfumo",
+        "6. Udanganyifu wa ukamilifu",
+        "7. Bei ya njia",
+        "8. Moyo wa Ilé-Ifẹ̀",
+        "9. Uamuzi wa mwisho",
+        "10. Njia zinafunguka"
+      ]
     },
     {
       "id": "amazon-ala",
@@ -866,7 +1325,52 @@
       "amazonUrl": "https://www.amazon.de/dp/B0GTFPY8D3",
       "amazonAsin": "B0GTFPY8D3",
       "shortlink": "https://go.owona.de/ala1",
-      "format": "E-Book bei Amazon"
+      "format": "E-Book bei Amazon",
+      "blurb_en": "Sweat drips from Karibik's forehead onto the glass display, mixed with the dust of the ventilation shafts. In a world criss-crossed by data streams and artificial substrates, everything depends on one last, decisive data packet. Ala, a hacker with a secret who operates between the layers of reality, is drawn into a deadly fight for control of the core of the digital world. From the hidden voices in the substrate to the final battle in the heart of the machine – her decisions will determine not only her own fate, but that of everyone. A breathless cyberpunk adventure about identity, freedom and the price one must pay for a new world.",
+      "blurb_fr": "La sueur coule du front de Karibik sur l'écran de verre, mêlée à la poussière des conduits de ventilation. Dans un monde traversé par les flux de données et les substrats artificiels, tout dépend d'un dernier paquet de données décisif. Ala, une hackeuse avec un secret, qui opère entre les couches de la réalité, est entraînée dans un combat mortel pour le contrôle du cœur du monde numérique. Des voix cachées dans le substrat jusqu'à la bataille finale au cœur de la machine – ses décisions détermineront non seulement son propre destin, mais celui de tous. Une aventure cyberpunk haletante sur l'identité, la liberté et le prix à payer pour un monde nouveau.",
+      "blurb_sw": "Jasho linadondoka kutoka pajini mwa Karibik hadi kwenye skrini ya kioo, likichanganyika na vumbi la mifereji ya uingizaji hewa. Katika ulimwengu uliopenywa na mikondo ya data na tabaka bandia, kila kitu kinategemea pakiti moja ya mwisho na ya maamuzi ya data. Ala, mdukuzi mwenye siri, anayefanya kazi kati ya tabaka za uhalisia, anavutwa katika pigano la kifo kwa udhibiti wa kiini cha ulimwengu wa kidijitali. Kuanzia sauti zilizofichika katika tabaka hadi pambano la mwisho moyoni mwa mashine – maamuzi yake yataamua si hatima yake tu, bali ya kila mtu. Safari ya kusisimua ya cyberpunk kuhusu utambulisho, uhuru na bei ya kulipia ulimwengu mpya.",
+      "note_en": "No shop file of its own available. The purchase leads to Amazon.",
+      "note_fr": "Aucun fichier propre à la boutique n'est disponible. L'achat mène à Amazon.",
+      "note_sw": "Hakuna faili yake dukani. Ununuzi unaelekea Amazon.",
+      "badge_en": "At Amazon",
+      "badge_fr": "Sur Amazon",
+      "badge_sw": "Kwenye Amazon",
+      "chapters_en": [
+        "1. The Dying Heart",
+        "2. The Hack and the Echo",
+        "3. The Gardener's Judgement",
+        "4. Voices in the Substrate",
+        "5. The Hunt for the Ghost",
+        "6. The Conversation under the Skin of the World",
+        "7. The Guardian's Decision",
+        "8. The Seed of Disorder",
+        "9. The Final Battle in the Core",
+        "10. Ala's New Ground"
+      ],
+      "chapters_fr": [
+        "1. Le cœur mourant",
+        "2. Le piratage et l'écho",
+        "3. Le jugement du jardinier",
+        "4. Des voix dans le substrat",
+        "5. La chasse au fantôme",
+        "6. La conversation sous la peau du monde",
+        "7. La décision du gardien",
+        "8. La graine du désordre",
+        "9. La bataille finale dans le noyau",
+        "10. Le nouveau sol d'Ala"
+      ],
+      "chapters_sw": [
+        "1. Moyo unaokufa",
+        "2. Udukuzi na mwangwi",
+        "3. Hukumu ya mtunza bustani",
+        "4. Sauti katika tabaka",
+        "5. Uwindaji wa mzimu",
+        "6. Mazungumzo chini ya ngozi ya ulimwengu",
+        "7. Uamuzi wa mlinzi",
+        "8. Mbegu ya machafuko",
+        "9. Pambano la mwisho katika kiini",
+        "10. Ardhi mpya ya Ala"
+      ]
     }
   ]
 }
