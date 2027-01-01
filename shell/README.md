@@ -9,7 +9,7 @@ in `tokens.css`. Ein Generator setzt die Bausteine in die Seiten ein.
 | `header.<lang>.html` | Kopfzeile (Logo, Radio-Steuerung, Menü-Knopf) |
 | `nav.<lang>.html` | Sidebar (Anker-Navigation, Bereiche, Sprachumschalter) |
 | `footer.<lang>.html` | Fußzeile (Social-Links, Rechts-Links, Copyright) |
-| `tokens.css` | Design-Tokens (`:root`): Farben, Schriften, Flächen |
+| `tokens.css` | Design-Tokens (`:root`): Farben, Schriften, Flächen; dazu die Regel für den Schließen-Knopf der Sidebar (`.sidebar-close`) |
 
 Sprachen: `sw` (Startseite `/`), `de`, `en`, `fr`.
 
